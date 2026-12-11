@@ -1,6 +1,5 @@
 
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "../globals.css";
 
 import { AppProvider } from "@/providers";
@@ -8,18 +7,6 @@ import { ThemeProvider } from "@/providers/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { NextIntlClientProvider } from "next-intl";
 import { notFound } from "next/navigation";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
 
 const locales = ["en", "am", "or"] as const;
 
@@ -44,7 +31,7 @@ export const metadata: Metadata = {
   applicationName: "Adama Trade SMS Management System",
 
   description:
-    "An official digital SMS communication and campaign management platform for Adama City Administration Trade Office. Manage trader records, Excel imports, annual campaign periods, SMS announcements, payment reminders, manual paid-status updates, scheduled notifications, delivery tracking, and administrative reports.",
+    "An official digital SMS communication and campaign management platform for Adama City Administration Trade Office. Manage trader records, Excel imports, annual campaign periods, SMS announcements, payment reminders, scheduled notifications, delivery tracking, and administrative reports.",
 
   keywords: [
     "Adama City",
@@ -64,7 +51,6 @@ export const metadata: Metadata = {
     "SMS Delivery Tracking",
     "SMS Gateway Integration",
     "Annual Campaign Management",
-    "Manual Paid Status Management",
     "Excel Trader Import",
     "Subcity Management",
     "Woreda Management",
@@ -110,7 +96,7 @@ export const metadata: Metadata = {
     siteName: "Adama Trade SMS Management System",
     title: "Adama Trade SMS Management System",
     description:
-      "A centralized SMS communication platform for Adama City Trade Office, supporting trader management, annual SMS campaigns, payment reminders, scheduled notifications, manual paid-status tracking, and delivery monitoring.",
+      "A centralized SMS communication platform for Adama City Trade Office, supporting trader management, annual SMS campaigns, payment reminders, scheduled notifications, and delivery monitoring.",
     url: "https://sms.adamacity.gov.et",
   },
 
@@ -147,7 +133,7 @@ export default async function RootLayout({
     <html
       lang={locale}
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className="h-full antialiased"
     >
       <body
         suppressHydrationWarning
