@@ -1,11 +1,10 @@
 
-import { api, initializeCsrf } from "@/lib/api/api-client";
+import { api } from "@/lib/api/api-client";
 import { normalizeApiError } from "@/lib/api/api-error";
 
 import type { ApiResponse } from "@/lib/api/api-types";
 
 import type {
-  ConfirmImportRequest,
   ImportBatch,
   ImportFilters,
   ImportRow,
@@ -16,6 +15,8 @@ import type {
 export const importService = {
   /**
    * Retrieve paginated import batches.
+   *
+   * GET /api/v1/imports
    */
   async getImports(
     filters: ImportFilters = {},
@@ -35,6 +36,8 @@ export const importService = {
 
   /**
    * Retrieve one import batch.
+   *
+   * GET /api/v1/imports/{importId}
    */
   async getImport(
     importId: string,
@@ -51,9 +54,8 @@ export const importService = {
   },
 
   /**
-   * Retrieve paginated rows for an import preview.
+   * Retrieve paginated rows for an import batch.
    *
-   * Requires:
    * GET /api/v1/imports/{importId}/rows
    */
   async getImportRows(
@@ -66,30 +68,6 @@ export const importService = {
       >(`/imports/${importId}/rows`, {
         params: filters,
       });
-
-      return response.data;
-    } catch (error) {
-      throw normalizeApiError(error);
-    }
-  },
-
-  /**
-   * Confirm an import batch and start queued processing.
-   *
-   * Requires:
-   * POST /api/v1/imports/{importId}/confirm
-   */
-  async confirmImport(
-    importId: string,
-    payload: ConfirmImportRequest,
-  ): Promise<ApiResponse<ImportBatch>> {
-    try {
-      await initializeCsrf();
-
-      const response = await api.post<ApiResponse<ImportBatch>>(
-        `/imports/${importId}/confirm`,
-        payload,
-      );
 
       return response.data;
     } catch (error) {

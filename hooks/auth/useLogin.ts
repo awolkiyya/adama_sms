@@ -5,6 +5,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useDispatch } from "react-redux";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import axios from "axios";
 
 import { authService } from "@/services/auth.service";
 import { setAuth } from "@/lib/store/slices/user.slice";
@@ -13,7 +14,6 @@ import type {
   LoginRequest,
   LoginResponse,
 } from "@/types/auth";
-import axios from "axios";
 
 // ------------------------------------------------------
 // ERROR HELPER
@@ -37,8 +37,8 @@ const getErrorMessage = (
         .flat()
         .find((value) => typeof value === "string");
 
-      if (firstError) {
-        return firstError as string;
+      if (typeof firstError === "string") {
+        return firstError;
       }
     }
   }
@@ -59,15 +59,14 @@ export const useLogin = () => {
   const router = useRouter();
 
   return useMutation<LoginResponse, unknown, LoginRequest>({
-    mutationFn: authService.login,
+    mutationFn: (credentials) => authService.login(credentials),
 
     onSuccess: (response) => {
-      const { user, token } = response.data;
+      const { user } = response.data;
 
       dispatch(
         setAuth({
           user,
-          token,
         }),
       );
 

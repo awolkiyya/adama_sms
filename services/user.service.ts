@@ -3,14 +3,8 @@ import { api } from "@/lib/api/api-client";
 import { normalizeApiError } from "@/lib/api/api-error";
 import { getResponseData } from "@/lib/api/api-response";
 import { ApiResponse, PaginationMeta } from "@/lib/api/api-types";
+import { AuthUser } from "@/types/auth";
 
-import type {
-  AuthUser,
-  CreateUserRequest,
-  UpdateUserRequest,
-  UserQueryParams,
-  UserResponse,
-} from "@/types/auth";
 
 // ------------------------------------------------------
 // TYPES
@@ -58,98 +52,98 @@ export const UserService = {
   // GET USERS
   // ----------------------------------------------------
 
-  async getUsers(
-    params: UserQueryParams = {}
-  ): Promise<UserListResponse> {
-    try {
-      const response = await api.get<UserListResponse>(
-        "/users",
-        { params }
-      );
+  // async getUsers(
+  //   params: UserQueryParams = {}
+  // ): Promise<UserListResponse> {
+  //   try {
+  //     const response = await api.get<UserListResponse>(
+  //       "/users",
+  //       { params }
+  //     );
 
-      return response.data;
-    } catch (error) {
-      throw normalizeApiError(error);
-    }
-  },
+  //     return response.data;
+  //   } catch (error) {
+  //     throw normalizeApiError(error);
+  //   }
+  // },
 
   // ----------------------------------------------------
   // GET SINGLE USER
   // ----------------------------------------------------
 
-  async getUser(
-    id: string | number
-  ): Promise<UserResponse> {
-    try {
-      const response = await api.get<ApiResponse<UserResponse>>(
-        `/users/${id}`
-      );
+  // async getUser(
+  //   id: string | number
+  // ): Promise<UserResponse> {
+  //   try {
+  //     const response = await api.get<ApiResponse<UserResponse>>(
+  //       `/users/${id}`
+  //     );
 
-      return getResponseData(response);
-    } catch (error) {
-      throw normalizeApiError(error);
-    }
-  },
+  //     return getResponseData(response);
+  //   } catch (error) {
+  //     throw normalizeApiError(error);
+  //   }
+  // },
 
   // ----------------------------------------------------
   // CREATE USER
   // ----------------------------------------------------
 
-  async createUser(
-    data: CreateUserRequest
-  ): Promise<AuthUser> {
-    try {
-      const response = await api.post<ApiResponse<AuthUser>>(
-        "/users",
-        data
-      );
+  // async createUser(
+  //   data: CreateUserRequest
+  // ): Promise<AuthUser> {
+  //   try {
+  //     const response = await api.post<ApiResponse<AuthUser>>(
+  //       "/users",
+  //       data
+  //     );
 
-      return getResponseData(response);
-    } catch (error) {
-      throw normalizeApiError(error);
-    }
-  },
+  //     return getResponseData(response);
+  //   } catch (error) {
+  //     throw normalizeApiError(error);
+  //   }
+  // },
 
   // ----------------------------------------------------
   // UPDATE USER
   // JSON OR MULTIPART
   // ----------------------------------------------------
 
-  async updateUser(
-    id: string | number,
-    data: UpdateUserRequest | FormData
-  ): Promise<AuthUser> {
-    try {
-      if (data instanceof FormData) {
-        const formData = new FormData();
+  // async updateUser(
+  //   id: string | number,
+  //   data: UpdateUserRequest | FormData
+  // ): Promise<AuthUser> {
+  //   try {
+  //     if (data instanceof FormData) {
+  //       const formData = new FormData();
 
-        data.forEach((value, key) => {
-          formData.append(key, value);
-        });
+  //       data.forEach((value, key) => {
+  //         formData.append(key, value);
+  //       });
 
-        // Laravel multipart method spoofing.
-        if (!formData.has("_method")) {
-          formData.append("_method", "PUT");
-        }
+  //       // Laravel multipart method spoofing.
+  //       if (!formData.has("_method")) {
+  //         formData.append("_method", "PUT");
+  //       }
 
-        const response = await api.post<ApiResponse<AuthUser>>(
-          `/users/${id}`,
-          formData
-        );
+  //       const response = await api.post<ApiResponse<AuthUser>>(
+  //         `/users/${id}`,
+  //         formData
+  //       );
 
-        return getResponseData(response);
-      }
+  //       return getResponseData(response);
+  //     }
 
-      const response = await api.put<ApiResponse<AuthUser>>(
-        `/users/${id}`,
-        data
-      );
+  //     const response = await api.put<ApiResponse<AuthUser>>(
+  //       `/users/${id}`,
+  //       data
+  //     );
 
-      return getResponseData(response);
-    } catch (error) {
-      throw normalizeApiError(error);
-    }
-  },
+  //     return getResponseData(response);
+  //   } catch (error) {
+  //     throw normalizeApiError(error);
+  //   }
+  // },
 
   // ----------------------------------------------------
   // UPDATE PASSWORD

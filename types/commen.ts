@@ -1,7 +1,7 @@
 
 import type { LucideIcon } from "lucide-react";
 import type { ComponentType } from "react";
-import type { PermissionAction } from "./auth";
+import { PermissionAction } from "./permission";
 
 export interface NavPermission {
   resource: string;
