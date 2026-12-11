@@ -1,5 +1,7 @@
-
 services:
+  # ==================================================
+  # NEXT.JS APPLICATION
+  # ==================================================
   app:
     image: ${IMAGE:?IMAGE is required}
     container_name: adama-trade-sms-web
@@ -14,8 +16,7 @@ services:
       NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:?NEXT_PUBLIC_API_URL is required}
       NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:?NEXT_PUBLIC_APP_URL is required}
 
-    # Only allow Nginx on this server to access Next.js.
-    # Public users access the application through Nginx on port 80.
+    # Next.js is accessible only through local Nginx.
     ports:
       - "127.0.0.1:3000:3000"
 

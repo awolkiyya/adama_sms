@@ -29,6 +29,10 @@ const nextConfig: NextConfig = {
   // Security
   poweredByHeader: false,
 
+
+  // Development only
+  allowedDevOrigins: ["192.168.3.1", "172.25.10.74","192.168.1.208","192.168.8.121"],
+
   // Laravel API and Sanctum proxy
   async rewrites() {
     return [
