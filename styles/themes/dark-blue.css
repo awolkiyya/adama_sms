@@ -1,0 +1,128 @@
+:root {
+  /* ================================================
+     LIGHT THEME
+  ================================================ */
+
+  /* Surfaces */
+  --background: oklch(0.983 0.004 135);
+  --foreground: oklch(0.272 0.022 148);
+
+  --card: oklch(0.998 0.002 135);
+  --card-foreground: oklch(0.272 0.022 148);
+
+  --popover: oklch(0.998 0.002 135);
+  --popover-foreground: oklch(0.272 0.022 148);
+
+  /* Brand: Revenue Office Orange */
+  --primary: oklch(0.598 0.131 57);
+  --primary-foreground: oklch(0.995 0.002 95);
+
+  /* Secondary: Growth Green */
+  --secondary: oklch(0.568 0.136 141);
+  --secondary-foreground: oklch(0.995 0.002 95);
+
+  /* Muted surfaces */
+  --muted: oklch(0.950 0.012 135);
+  --muted-foreground: oklch(0.490 0.025 145);
+
+  /* Accent: Soft Green */
+  --accent: oklch(0.940 0.045 130);
+  --accent-foreground: oklch(0.350 0.085 145);
+
+  /* Destructive */
+  --destructive: oklch(0.577 0.245 27.325);
+
+  /* Borders and controls */
+  --border: oklch(0.927 0.015 132);
+  --input: oklch(0.927 0.015 132);
+  --ring: oklch(0.598 0.131 57);
+
+  /* Charts: Orange, green, and supporting colors */
+  --chart-1: oklch(0.598 0.131 57);
+  --chart-2: oklch(0.568 0.136 141);
+  --chart-3: oklch(0.767 0.147 127);
+  --chart-4: oklch(0.751 0.135 64);
+  --chart-5: oklch(0.453 0.106 146);
+
+  /* Shape */
+  --radius: 0.625rem;
+
+  /* Sidebar: Deep Green */
+  --sidebar: oklch(0.310 0.050 145);
+  --sidebar-foreground: oklch(0.965 0.009 135);
+
+  --sidebar-primary: oklch(0.751 0.135 64);
+  --sidebar-primary-foreground: oklch(0.272 0.022 148);
+
+  --sidebar-accent: oklch(0.390 0.065 145);
+  --sidebar-accent-foreground: oklch(0.965 0.009 135);
+
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: oklch(0.751 0.135 64);
+
+  /* Particle background */
+  --particle-color: #438A39;
+}
+
+/* ================================================
+   DARK THEME
+================================================ */
+
+.dark {
+  /* Surfaces */
+  --background: oklch(0.214 0.013 150);
+  --foreground: oklch(0.965 0.009 135);
+
+  --card: oklch(0.272 0.022 148);
+  --card-foreground: oklch(0.965 0.009 135);
+
+  --popover: oklch(0.272 0.022 148);
+  --popover-foreground: oklch(0.965 0.009 135);
+
+  /* Brand: Bright Orange */
+  --primary: oklch(0.751 0.135 64);
+  --primary-foreground: oklch(0.272 0.022 148);
+
+  /* Secondary: Bright Green */
+  --secondary: oklch(0.767 0.147 127);
+  --secondary-foreground: oklch(0.272 0.022 148);
+
+  /* Muted surfaces */
+  --muted: oklch(0.325 0.027 147);
+  --muted-foreground: oklch(0.800 0.025 139);
+
+  /* Accent */
+  --accent: oklch(0.350 0.055 145);
+  --accent-foreground: oklch(0.965 0.009 135);
+
+  /* Destructive */
+  --destructive: oklch(0.704 0.191 22.216);
+
+  /* Borders and controls */
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.751 0.135 64);
+
+  /* Charts */
+  --chart-1: oklch(0.751 0.135 64);
+  --chart-2: oklch(0.767 0.147 127);
+  --chart-3: oklch(0.568 0.136 141);
+  --chart-4: oklch(0.598 0.131 57);
+  --chart-5: oklch(0.800 0.025 139);
+
+  /* Sidebar */
+  --sidebar: oklch(0.180 0.020 148);
+  --sidebar-foreground: oklch(0.965 0.009 135);
+
+  --sidebar-primary: oklch(0.751 0.135 64);
+  --sidebar-primary-foreground: oklch(0.272 0.022 148);
+
+  --sidebar-accent: oklch(0.325 0.027 147);
+  --sidebar-accent-foreground: oklch(0.965 0.009 135);
+
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: oklch(0.751 0.135 64);
+
+  /* Particle background */
+  --particle-color: #9AC455;
+}

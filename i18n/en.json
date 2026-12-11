@@ -1,0 +1,1147 @@
+
+{
+  "system": {
+    "title": "Adama Trade SMS",
+    "full_title": "Adama City Trade SMS Management System",
+    "organization": "Adama City Trade Office"
+  },
+  "nav": {
+    "user": {
+      "settings": "Settings",
+      "notifications": "Notifications",
+      "logout": "Logout"
+    }
+  },
+  "landing": {
+    "banner": {
+      "message": "Welcome to the Adama City Trade SMS Management System.",
+      "feedback": "Share feedback"
+    },
+    "navbar": {
+      "logo": "Adama Trade SMS",
+      "services": "Services",
+      "about": "About",
+      "contact": "Contact",
+      "sign_in": "Sign In",
+      "office_system": "Office System"
+    },
+    "hero": {
+      "badge": "Digital communication for Adama City traders",
+      "title": "Modern Trader Communication Management",
+      "description": "Manage trader information, organize SMS campaigns, communicate important announcements, and monitor message delivery through one centralized platform.",
+      "office_button": "Access Management System"
+    },
+    "features": {
+      "title": "System Capabilities",
+      "description": "A centralized platform designed to improve communication and administrative efficiency.",
+      "traders": {
+        "title": "Trader Management",
+        "description": "Register, import, update, and manage trader information using unique Tax Identification Numbers."
+      },
+      "campaigns": {
+        "title": "SMS Campaign Management",
+        "description": "Create and manage announcements, reminders, deadlines, and official trader communications."
+      },
+      "communication": {
+        "title": "Automated Communication",
+        "description": "Schedule SMS messages and communicate important information to registered traders."
+      },
+      "monitoring": {
+        "title": "Delivery Monitoring",
+        "description": "Monitor SMS submission, delivery statuses, failures, and communication performance."
+      },
+      "soon": "More capabilities will be introduced progressively."
+    },
+    "about": {
+      "title": "Digital Communication for Better Trade Administration",
+      "description": "The Adama City Trade SMS Management System provides a centralized platform for managing trader information and official SMS communications. It supports transparent administrative processes, organized communication campaigns, and reliable delivery monitoring."
+    },
+    "footer": {
+      "copyright": "Adama City Trade Office. All rights reserved.",
+      "report_issue": "Report an issue or suggest a feature"
+    }
+  },
+  "auth": {
+    "welcome": "Welcome Back",
+    "description": "Sign in to access the Adama City Trade SMS Management System.",
+    "fields": {
+      "email": "Email Address",
+      "password": "Password"
+    },
+    "actions": {
+      "login": "Sign In Securely",
+      "logging_in": "Signing in...",
+      "logout": "Sign Out",
+      "forgot_password": "Forgot Password?"
+    },
+    "messages": {
+      "login_success": "Welcome back!",
+      "login_failed": "Unable to sign in. Please check your credentials.",
+      "logout_success": "You have been signed out successfully.",
+      "session_expired": "Your session has expired. Please sign in again."
+    }
+  },
+
+    "navigation": {
+      "dashboard": "Dashboard",
+      "trader_management": "Trader Management",
+      "all_traders": "All Traders",
+      "annual_periods": "Annual Periods",
+      "annual_traders": "Annual Trader Status",
+      "data_imports": "Data Imports",
+      "import_history": "Import History",
+      "new_import": "New Import",
+      "sms_management": "SMS Management",
+      "sms_campaigns": "SMS Campaigns",
+      "sms_templates": "SMS Templates",
+      "sms_recipients": "SMS Recipients",
+      "sms_monitoring": "Delivery Monitoring",
+      "notification_settings": "Notification Settings",
+      "reports": "Reports",
+      "administration": "Administration",
+      "users": "Users",
+      "roles_and_permissions": "Roles & Permissions",
+      "audit_logs": "Audit Logs",
+      "system_settings": "System Settings",
+      "profile": "My Profile",
+      "notifications": "Notifications"
+    },  
+
+  "dashboard": {
+    "title": "Dashboard",
+    "description": "Overview of traders, annual registrations, payments, and SMS activity.",
+    "welcome": "Welcome back, {name}",
+    "overview": "System Overview",
+    "today": "Today",
+    "this_week": "This Week",
+    "this_month": "This Month",
+    "this_year": "This Year",
+    "select_period": "Select annual period",
+    "cards": {
+      "total_traders": "Total Traders",
+      "total_traders_description": "Master trader records",
+      "annual_traders": "Annual Traders",
+      "annual_traders_description": "Registered in selected period",
+      "paid_traders": "Paid Traders",
+      "paid_traders_description": "Payment confirmed",
+      "messages_sent": "SMS Submitted",
+      "messages_sent_description": "Accepted by SMS gateway",
+      "active_traders": "Active Traders",
+      "total_campaigns": "Total Campaigns",
+      "active_campaigns": "Active Campaigns",
+      "messages_delivered": "Messages Delivered",
+      "pending_messages": "Pending Messages",
+      "failed_messages": "Failed Messages"
+    },
+    "charts": {
+      "sms_activity": "SMS Communication Activity",
+      "sms_activity_description": "Overview of SMS submissions and delivery activity over time.",
+      "campaign_performance": "Campaign Performance",
+      "campaign_performance_description": "Compare campaign activity and communication results.",
+      "trader_distribution": "Trader Distribution",
+      "trader_distribution_description": "Distribution of registered traders across administrative units.",
+      "delivery_status": "Message Delivery Status",
+      "delivery_status_description": "Distribution of SMS messages by delivery status."
+    },
+    "recent_campaigns": {
+      "title": "Recent Campaigns",
+      "description": "Recently generated and executed SMS campaigns.",
+      "view_all": "View All Campaigns",
+      "empty_title": "No campaigns yet",
+      "empty_description": "Your SMS campaigns will appear here."
+    },
+    "recent_activity": {
+      "title": "Recent Activity",
+      "description": "Recent administrative and communication activities.",
+      "empty_title": "No recent activity",
+      "empty_description": "System activities will appear here."
+    },
+    "workflow": {
+      "title": "Getting Started",
+      "description": "Follow the essential steps to manage annual trader records, payment updates, and SMS notifications.",
+      "step": "Step {number}",
+      "annual_period": {
+        "title": "Annual Period",
+        "description": "Create and activate the annual trading period."
+      },
+      "master_import": {
+        "title": "Import Master Traders",
+        "description": "Import official trader records for the selected annual period."
+      },
+      "payment_import": {
+        "title": "Import Payment Updates",
+        "description": "Import authoritative paid trader records to update payment statuses."
+      },
+      "sms_campaigns": {
+        "title": "SMS Campaigns",
+        "description": "Monitor automatically generated payment reminders and penalty notifications."
+      },
+      "reports": {
+        "title": "Reports",
+        "description": "Review annual statistics, payment progress, and SMS submission results."
+      },
+      "important": "Important: Import the latest authoritative payment-status records before sending payment reminders. Payment statuses are updated automatically through imports, not manually."
+    }
+  },
+
+  "traders": {
+    "title": "All Traders",
+    "description": "View and search all registered master trader records.",
+    "registered_traders": "registered traders",
+    "records_title": "Trader Records",
+    "matching_records": "matching records",
+    "search_description": "Search traders by owner name, TIN, business name, or phone number.",
+    "search_placeholder": "Search name, TIN, business, or phone...",
+    "loading": "Loading traders...",
+    "error_title": "Unable to load trader records.",
+    "unexpected_error": "An unexpected error occurred.",
+    "try_again": "Try again",
+    "empty_title": "No traders found",
+    "empty_search": "No trader records match your current search.",
+    "empty_records": "There are currently no registered trader records.",
+    "clear_search": "Clear search",
+    "owner_not_provided": "Owner not provided",
+    "columns": {
+      "number": "#",
+      "trader": "Trader",
+      "tin": "TIN",
+      "business_name": "Business Name",
+      "phone_number": "Phone Number",
+      "last_imported": "Last Imported",
+      "actions": "Actions"
+    },
+    "actions": {
+      "for_trader": "Actions for {name}",
+      "view_details": "View details"
+    }
+  },
+
+  "annual_periods": {
+    "title": "Annual Periods",
+    "description": "Manage annual periods, monitor payment progress, and organize SMS notification schedules.",
+    "create_period": "Create Annual Period",
+    "loading": "Loading annual periods...",
+    "status": {
+      "draft": "Draft",
+      "active": "Active",
+      "closed": "Closed",
+      "archived": "Archived"
+    },
+    "deadline": {
+      "overdue": "Overdue by {count} days",
+      "due_today": "Due today",
+      "days_left": "{count} days left"
+    },
+    "progress": {
+      "no_records": "No trader records",
+      "paid_count": "{count} paid",
+      "aria_label": "{name} payment progress"
+    },
+    "actions": {
+      "for_period": "Actions for {name}",
+      "period_actions": "Period Actions",
+      "view_details": "View details",
+      "edit_period": "Edit period",
+      "activate_period": "Activate period",
+      "close_period": "Close period",
+      "archive_period": "Archive period"
+    },
+    "form": {
+      "optional": "Optional",
+      "annual_year": "Annual Year",
+      "annual_year_hint": "Starting year of the annual period.",
+      "year_placeholder": "e.g. 2019",
+      "period_name": "Period Name",
+      "name_placeholder": "e.g. 2019/2020",
+      "start_date": "Start Date",
+      "start_date_hint": "Opening date (Ethiopian calendar).",
+      "start_date_placeholder": "Select start date",
+      "end_date": "End Date / Payment Deadline",
+      "end_date_hint": "Final payment deadline (Ethiopian calendar). Must be on or after the start date.",
+      "end_date_placeholder": "Select end date",
+      "description": "Description",
+      "description_placeholder": "Enter a description...",
+      "create_title": "Create Annual Period",
+      "edit_title": "Edit Annual Period",
+      "create_description": "Create a new annual period for organizing trader imports and SMS notifications.",
+      "edit_description": "Update the draft annual period information.",
+      "draft_notice": "New periods start as drafts. Activate the period when it is ready for use.",
+      "creating": "Creating...",
+      "saving": "Saving...",
+      "create_button": "Create Period",
+      "save_button": "Save Changes"
+    },
+    "details": {
+      "title": "Annual Period Details",
+      "description": "Annual period configuration and payment statistics.",
+      "year": "Year: {year}",
+      "start_date": "Start Date",
+      "payment_deadline": "Payment Deadline",
+      "description_label": "Description",
+      "statistics_title": "Annual Period Statistics",
+      "total_traders": "Total annual traders",
+      "active_traders": "Active annual traders",
+      "paid_traders": "Paid",
+      "unpaid_traders": "Unpaid",
+      "statistics_unavailable": "Annual period statistics are not available in this response.",
+      "sms_period_title": "Annual SMS period",
+      "sms_period_description": "This period provides the annual date context used by imports and SMS notification scheduling. Activating or closing a period does not send SMS messages by itself."
+    },
+    "confirm": {
+      "activate": {
+        "title": "Activate Annual Period",
+        "description": "Confirm that you want to activate this annual period.",
+        "warning": "Only one annual period can be active at a time. The current active period must be closed before activating another. Activating a period does not send SMS messages automatically.",
+        "confirm": "Activate Period",
+        "pending": "Activating..."
+      },
+      "close": {
+        "title": "Close Annual Period",
+        "description": "Confirm that you want to close this annual period.",
+        "warning": "Closing this period prevents further changes to its period configuration. Historical records and SMS campaign history will be preserved. The server only allows closure after the payment deadline has passed.",
+        "confirm": "Close Period",
+        "pending": "Closing...",
+        "deadline_warning": "The payment deadline has not passed yet. The server will reject this request until the deadline has passed."
+      },
+      "archive": {
+        "title": "Archive Annual Period",
+        "description": "Confirm that you want to archive this closed period.",
+        "warning": "Archived periods are retained for historical reference and reporting. Their records will not be deleted.",
+        "confirm": "Archive Period",
+        "pending": "Archiving..."
+      }
+    },
+    "validation": {
+      "required": "Please complete all required fields.",
+      "year": "Please enter a valid annual year.",
+      "dates": "Please select valid dates.",
+      "deadline": "The payment deadline cannot be before the start date."
+    },
+    "filters": {
+      "status": "Status",
+      "all_statuses": "All statuses"
+    },
+    "columns": {
+      "annual_period": "Annual Period",
+      "start_date": "Start Date",
+      "payment_deadline": "Payment Deadline",
+      "total_traders": "Total Traders",
+      "payment_progress": "Payment Progress",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "summary": {
+      "total_periods": "Total Periods",
+      "all_periods": "All annual periods",
+      "active_periods": "Active Periods",
+      "currently_active": "Currently active periods",
+      "draft_periods": "Draft Periods",
+      "not_activated": "Not yet activated",
+      "closed_periods": "Closed Periods",
+      "completed_periods": "Completed annual periods"
+    },
+    "records": {
+      "title": "Annual Period Records",
+      "description": "Search and filter annual periods and monitor payment progress.",
+      "matching_records": "{count} matching records",
+      "updating": "Updating...",
+      "search_placeholder": "Search period name or year...",
+      "saving_changes": "Saving annual period changes..."
+    },
+    "empty": {
+      "title": "No annual periods found",
+      "filtered": "No annual periods match your current search or filters.",
+      "no_records": "There are currently no annual periods."
+    },
+    "errors": {
+      "load_title": "Unable to load annual periods",
+      "unexpected": "Something went wrong. Please try again."
+    },
+    "common": {
+      "cancel": "Cancel",
+      "close": "Close",
+      "try_again": "Try Again",
+      "clear_filters": "Clear filters"
+    }
+  },
+
+    "imports": {
+      "title": "Import History",
+      "description": "Review trader and payment data imports and their processing results.",
+      "new_import": "New Import",
+      "summary": {
+        "total": "Total Imports",
+        "total_description": "All matching import batches",
+        "completed": "Completed",
+        "failed": "Failed",
+        "in_progress": "In Progress",
+        "on_this_page": "On this page",
+        "in_progress_description": "Validating or processing on this page"
+      },
+      "records": {
+        "title": "Import Batches",
+        "updating": "Updating...",
+        "matching_one": "matching record",
+        "matching_other": "matching records",
+        "description": "Search, filter, and sort previous imports by batch, file, type, mode, period, or status.",
+        "server_filters": "Filters are applied by the server.",
+        "clear_filters": "Clear filters",
+        "loading": "Loading import records...",
+        "empty_title": "No import records found",
+        "empty_filtered": "No imports match your current search and filters. Try adjusting them.",
+        "empty": "Import batches will appear here after files have been uploaded."
+      },
+      "columns": {
+        "number": "#",
+        "batch_file": "Batch / File",
+        "import_type": "Import Type",
+        "mode": "Mode",
+        "annual_period": "Annual Period",
+        "results": "Results",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "types": {
+        "master": "Master Traders",
+        "paid": "Paid Traders"
+      },
+      "modes": {
+        "full": "Full Import",
+        "incremental": "Incremental"
+      },
+      "statuses": {
+        "VALIDATING": "Validating",
+        "PROCESSING": "Processing",
+        "COMPLETED": "Completed",
+        "FAILED": "Failed",
+        "CANCELLED": "Cancelled"
+      },
+      "results": {
+        "successful": "successful",
+        "failed": "failed",
+        "total": "total",
+        "skipped": "Skipped",
+        "pending": "rows are still pending processing."
+      },
+      "filters": {
+        "type": "Import Type",
+        "all_types": "All import types",
+        "mode": "Import Mode",
+        "all_modes": "All import modes",
+        "status": "Status",
+        "all_statuses": "All statuses",
+        "search": "Search batch or annual period..."
+      },
+      "actions": {
+        "view_details": "View details",
+        "try_again": "Try again",
+        "close": "Close"
+      },
+      "errors": {
+        "load_title": "Unable to load import records",
+        "load_fallback": "An unexpected error occurred while loading imports."
+      },
+      "details": {
+        "title": "Import Details",
+        "description": "Review the information and processing results for this import batch.",
+        "batch_number": "Batch Number",
+        "file_name": "File Name",
+        "import_type": "Import Type",
+        "import_mode": "Import Mode",
+        "annual_period": "Annual Period",
+        "imported_by": "Imported By",
+        "total_rows": "Total Rows",
+        "imported_at": "Imported At",
+        "completed_at": "Completed At",
+        "calendar_timezone": "Ethiopian calendar · Addis Ababa time",
+        "file_upload": "File Upload",
+        "file_size": "File Size",
+        "upload_status": "Upload Status",
+        "uploaded_chunks": "Uploaded Chunks",
+        "upload_progress": "Upload Progress",
+        "checksum": "SHA-256 Checksum",
+        "processing_results": "Processing Results",
+        "total": "Total",
+        "successful": "Successful",
+        "failed": "Failed",
+        "skipped": "Skipped",
+        "pending_message": "{count} rows are still pending processing.",
+        "unknown_file": "Unknown file",
+        "unknown_user": "Unknown user",
+        "no_period": "—",
+        "no_value": "—"
+      },
+      "messages": {
+        "validating": "The uploaded file is currently being validated. Valid rows will be processed automatically after validation and staging finish.",
+        "processing": "This import is being processed automatically. The processing counters update as rows are handled.",
+        "completed": "Import processing has completed.",
+        "failed_title": "Import failed",
+        "failed_fallback": "Review the import error and correct the source file before importing again.",
+        "cancelled": "This import batch was cancelled.",
+        "paid_import": "A PAID import updates payment status only for matching traders in this annual period. Traders missing from the file remain unchanged.",
+        "additional_error": "Additional error information"
+      },
+          "create": {
+            "title": "New Import",
+            "description": "Register traders and update annual payment confirmations.",
+            "back_to_imports": "Back to imports",
+            "loading_periods": "Loading annual periods...",
+            "try_again": "Try Again",
+            "period_error": {
+              "title": "Unable to load annual periods."
+            },
+            "no_active_period": {
+              "title": "No active annual period",
+              "description": "An active annual period is required before importing trader records. Activate an annual period first.",
+              "link": "View annual periods"
+            },
+            "workflow": {
+              "title": "Annual Import Workflow",
+              "description": "The Trade Office provides the master trader list and official payment confirmation lists separately.",
+              "register": {
+                "title": "1. Register Traders",
+                "description": "Import the master trader list. New annual trader memberships start as UNPAID. Existing PAID records are preserved during master re-imports."
+              },
+              "payment": {
+                "title": "2. Confirm Payments",
+                "description": "Import official PAID lists. Matching annual trader records become PAID. Missing TINs remain unchanged."
+              },
+              "notice": "The system does not process payments. Payment status is updated only through official Trade Office imports. Traders absent from a PAID import are not automatically changed."
+            },
+            "configuration": {
+              "title": "Import Configuration",
+              "description": "Select the annual period, import type, and mode.",
+              "annual_period": "Annual Period",
+              "payment_deadline": "Payment deadline",
+              "not_set": "Not set",
+              "import_type": "Import Type",
+              "import_mode": "Import Mode"
+            },
+            "types": {
+              "master": {
+                "title": "Master Traders",
+                "description": "Register traders and update permanent trader information using the official master list."
+              },
+              "paid": {
+                "title": "Paid Traders",
+                "description": "Confirm payment using official PAID trader lists."
+              }
+            },
+            "modes": {
+              "incremental": "Incremental",
+              "full": "Full"
+            },
+            "mode_descriptions": {
+              "full": "Treat the uploaded file as a complete official list. Missing records are not automatically changed.",
+              "incremental": "Only records included in the uploaded file will be processed. Missing records remain unchanged."
+            },
+            "rules": {
+              "title": "Import Rules",
+              "master": {
+                "tin": "TIN is the primary trader identifier.",
+                "new_memberships": "New annual memberships start as UNPAID.",
+                "paid_preserved": "Existing PAID confirmations are preserved.",
+                "missing_unchanged": "Missing traders are not automatically removed."
+              },
+              "paid": {
+                "matching_tin": "Only matching existing TINs are updated.",
+                "mark_paid": "Matching annual trader records become PAID.",
+                "unmatched": "Unmatched TINs are reported in the import results.",
+                "missing_unchanged": "Missing traders retain their current payment status."
+              }
+            },
+            "upload": {
+              "title": "Upload File",
+              "description": "Supported formats: XLSX and CSV. There is no client-side file-size limit.",
+              "drop_title": "Drag and drop your file here",
+              "supported_formats": "XLSX or CSV",
+              "browse_files": "Browse Files",
+              "remove_file": "Remove selected file",
+              "keep_page_open": "Keep this page open while the upload and automatic import processing run.",
+              "session_id": "Upload session"
+            },
+            "upload_status": {
+              "initializing": "Initializing upload...",
+              "uploading_chunks": "Uploading chunk {current} of {total}",
+              "assembling": "Assembling uploaded file...",
+              "completing": "Completing upload...",
+              "validating": "Validating imported records...",
+              "processing": "Processing valid records automatically...",
+              "starting_processing": "Starting automatic import processing...",
+              "completed": "Import completed successfully.",
+              "failed": "Import operation failed."
+            },
+            "validation": {
+              "unsupported_format": "Only Excel (.xlsx) and CSV (.csv) files are supported.",
+              "empty_file": "The selected file is empty."
+            },
+            "errors": {
+              "unexpected": "An unexpected error occurred. Please try again.",
+              "operation_failed_title": "Import operation failed",
+              "assembly_failed": "Upload assembly failed: {status}",
+              "assembly_timeout": "Upload assembly is taking longer than expected. Return to the imports page and check the upload.",
+              "processing_failed": "Import processing failed: {status}",
+              "processing_timeout": "Import processing is taking longer than expected. You can check its progress from the imports page.",
+              "upload_session_unavailable": "This upload session is {status}. Remove the file and start a new upload.",
+              "missing_batch_id": "The file was assembled, but the server did not return an import batch ID. Check the upload assembly service."
+            },
+            "actions": {
+              "cancel": "Cancel",
+              "processing": "Processing...",
+              "import_completed": "Import Completed",
+              "upload_and_import": "Upload and Import",
+              "view_imports": "View Imports"
+            },
+            "batch": {
+              "processing_title": "Processing import records",
+              "validating_title": "Validating import records",
+              "preparing_title": "Preparing import",
+              "batch_id": "Batch",
+              "batch_number": "Batch number",
+              "failed_title": "Import {status}",
+              "failed_description": "The import could not be completed. Check the batch details for more information.",
+              "statistics": {
+                "total": "Total",
+                "valid": "Valid",
+                "processed": "Processed",
+                "failed": "Failed"
+              }
+            },
+            "statuses": {
+              "FAILED": "failed",
+              "CANCELLED": "cancelled"
+            },
+            "status_messages": {
+              "validating": "The system is validating the uploaded records.",
+              "processing": "Validated records are being processed automatically.",
+              "completed": "All valid records have finished processing.",
+              "failed": "The import could not be completed. Review the error details.",
+              "cancelled": "This import was cancelled.",
+              "preparing": "The import is being prepared."
+            }
+          }
+        },    
+
+
+
+
+
+  "administrative_units": {
+    "title": "Administrative Units",
+    "description": "Manage the City, Subcity, and Wereda hierarchy in one place.",
+    "city": "City",
+    "subcity": "Subcity",
+    "wereda": "Wereda",
+    "kebele": "Kebele",
+    "name": "Unit Name",
+    "code": "Unit Code",
+    "level": "Administrative Level",
+    "parent": "Parent Administrative Unit",
+    "add_unit": "Add Administrative Unit",
+    "edit_unit": "Edit Administrative Unit",
+    "view_unit": "View Administrative Unit",
+    "delete_unit": "Delete Administrative Unit",
+    "search": "Search administrative units...",
+    "all_levels": "All Levels",
+    "select_level": "Select Administrative Level",
+    "select_parent": "Select Parent Unit",
+    "no_parent": "No Parent (City)",
+    "status": "Status",
+    "active": "Active",
+    "inactive": "Inactive",
+    "hierarchy": "Administrative Hierarchy",
+    "children": "Child Units",
+    "messages": {
+      "created": "Administrative unit created successfully.",
+      "updated": "Administrative unit updated successfully.",
+      "deleted": "Administrative unit deleted successfully.",
+      "no_units": "No administrative units found.",
+      "invalid_parent": "The selected parent unit is not valid for this administrative level.",
+      "cannot_delete": "This unit cannot be deleted because it has child units or associated records."
+    },
+    "information": {
+      "title": "Administrative Hierarchy",
+      "description": "A City can contain multiple Subcities, and each Subcity can contain multiple Weredas. All levels are managed in one administrative units table."
+    }
+  },
+  "campaignPeriods": {
+    "title": "Annual Periods",
+    "description": "Manage annual trader registration and payment-status periods.",
+    "create": "Create Annual Period",
+    "edit": "Edit Annual Period",
+    "current": "Current Period",
+    "year": "Period Year",
+    "name": "Period Name",
+    "start_date": "Start Date",
+    "end_date": "End Date",
+    "description_field": "Description",
+    "status": "Period Status",
+    "statuses": {
+      "draft": "Draft",
+      "active": "Active",
+      "completed": "Completed",
+      "archived": "Archived"
+    },
+    "messages": {
+      "created": "Annual period created successfully.",
+      "updated": "Annual period updated successfully.",
+      "activated": "Annual period activated successfully.",
+      "completed": "Annual period completed successfully.",
+      "no_periods": "No annual periods found."
+    },
+    "information": {
+      "title": "Annual Period Information",
+      "description": "Each trader has one payment status per annual period. A new period starts with an unknown payment status, independent of previous years."
+    }
+  },
+  "campaigns": {
+    "title": "SMS Campaigns",
+    "description": "Create, manage, and monitor official SMS communication campaigns.",
+    "create": "Create Campaign",
+    "edit": "Edit Campaign",
+    "view": "View Campaign",
+    "delete": "Delete Campaign",
+    "duplicate": "Duplicate Campaign",
+    "send": "Send Campaign",
+    "schedule": "Schedule Campaign",
+    "cancel": "Cancel Campaign",
+    "search": "Search campaigns...",
+    "clear_filters": "Clear Filters",
+    "fields": {
+      "name": "Campaign Name",
+      "code": "Campaign Code",
+      "type": "Campaign Type",
+      "period": "Annual Period",
+      "subject": "Subject",
+      "message": "SMS Message",
+      "description": "Description",
+      "start_date": "Start Date",
+      "end_date": "End Date",
+      "scheduled_at": "Scheduled Date and Time",
+      "created_by": "Created By",
+      "target_recipients": "Target Recipients"
+    },
+    "types": {
+      "announcement": "Announcement",
+      "reminder": "Reminder",
+      "deadline": "Deadline Notification",
+      "penalty": "Penalty Notification"
+    },
+    "statuses": {
+      "draft": "Draft",
+      "scheduled": "Scheduled",
+      "queued": "Queued",
+      "processing": "Processing",
+      "sending": "Sending",
+      "completed": "Completed",
+      "partially_completed": "Partially Completed",
+      "failed": "Failed",
+      "cancelled": "Cancelled"
+    },
+    "recipients": {
+      "title": "Campaign Recipients",
+      "description": "Select traders who should receive this communication.",
+      "all_traders": "All Eligible Traders",
+      "by_location": "Filter by Administrative Unit",
+      "by_license_status": "Filter by License Status",
+      "by_payment_status": "Filter by Payment Status",
+      "paid": "Paid",
+      "unpaid": "Unpaid",
+      "excluded": "Excluded Recipients",
+      "selected": "Selected Recipients",
+      "total": "Total Recipients",
+      "search": "Search recipients...",
+      "empty": "No recipients match the selected criteria."
+    },
+    "statistics": {
+      "total_recipients": "Total Recipients",
+      "submitted": "Submitted",
+      "delivered": "Delivered",
+      "pending": "Pending",
+      "failed": "Failed",
+      "delivery_rate": "Delivery Rate"
+    },
+    "messages": {
+      "created": "Campaign created successfully.",
+      "updated": "Campaign updated successfully.",
+      "scheduled": "Campaign scheduled successfully.",
+      "sent": "Campaign submitted for sending.",
+      "cancelled": "Campaign cancelled successfully.",
+      "no_campaigns": "No campaigns found.",
+      "message_required": "SMS message is required.",
+      "no_recipients": "Select at least one recipient.",
+      "cannot_edit": "This campaign can no longer be edited.",
+      "send_confirmation": "Are you sure you want to send this campaign to the selected recipients?"
+    },
+    "information": {
+      "title": "Campaign Information",
+      "description": "Campaigns are communication tools. Payment status is maintained separately by authorized officers and is not automatically verified by SMS delivery."
+    }
+  },
+  "paymentStatuses": {
+    "title": "Annual Trader Status",
+    "description": "Maintain the manually confirmed payment status of traders for each annual period.",
+    "search": "Search by trader name or TIN...",
+    "period": "Annual Period",
+    "status": "Payment Status",
+    "mark_paid": "Mark as Paid",
+    "mark_unpaid": "Mark as Unpaid",
+    "paid_at": "Marked Paid At",
+    "marked_by": "Marked By",
+    "notes": "Administrative Notes",
+    "statuses": {
+      "paid": "Paid",
+      "unpaid": "Unpaid",
+      "not_recorded": "Unknown"
+    },
+    "messages": {
+      "updated": "Trader payment status updated successfully.",
+      "paid": "Trader marked as paid.",
+      "unpaid": "Trader marked as unpaid.",
+      "no_records": "No payment status records found.",
+      "confirmation": "Confirm that the trader's payment has been verified before updating this status."
+    },
+    "information": {
+      "title": "Manual Payment Status",
+      "description": "This system does not process or verify payments. Authorized officers manually update payment status based on official confirmation. A new annual period starts with an unknown status."
+    }
+  },
+  "templates": {
+    "title": "SMS Templates",
+    "description": "Create and manage reusable SMS message templates.",
+    "create": "Create Template",
+    "edit": "Edit Template",
+    "delete": "Delete Template",
+    "preview": "Preview Message",
+    "fields": {
+      "name": "Template Name",
+      "code": "Template Code",
+      "type": "Template Type",
+      "message": "Message Content",
+      "description": "Description",
+      "language": "Language",
+      "is_active": "Active"
+    },
+    "variables": {
+      "title": "Available Variables",
+      "description": "Use supported placeholders to personalize messages.",
+      "trader_name": "Trader Name",
+      "business_name": "Business Name",
+      "tin": "Tax Identification Number",
+      "phone_number": "Phone Number",
+      "campaign_period": "Annual Period",
+      "deadline": "Deadline Date"
+    },
+    "messages": {
+      "created": "SMS template created successfully.",
+      "updated": "SMS template updated successfully.",
+      "deleted": "SMS template deleted successfully.",
+      "no_templates": "No SMS templates found."
+    }
+  },
+  "schedules": {
+    "title": "Scheduled Messages",
+    "description": "Manage scheduled SMS campaigns and communication activities.",
+    "create": "Create Schedule",
+    "edit": "Edit Schedule",
+    "schedule_now": "Schedule Campaign",
+    "scheduled_at": "Scheduled Date and Time",
+    "timezone": "Time Zone",
+    "status": "Schedule Status",
+    "statuses": {
+      "pending": "Pending",
+      "scheduled": "Scheduled",
+      "processing": "Processing",
+      "completed": "Completed",
+      "failed": "Failed",
+      "cancelled": "Cancelled"
+    },
+    "messages": {
+      "created": "Schedule created successfully.",
+      "updated": "Schedule updated successfully.",
+      "cancelled": "Schedule cancelled successfully.",
+      "no_schedules": "No scheduled messages found."
+    }
+  },
+  "delivery": {
+    "title": "SMS Delivery Monitoring",
+    "description": "Monitor SMS gateway submissions, delivery confirmations, and failed messages.",
+    "search": "Search by phone number, trader, or message...",
+    "refresh": "Refresh Status",
+    "export": "Export Delivery Logs",
+    "fields": {
+      "trader": "Trader",
+      "phone_number": "Recipient Phone",
+      "message": "Message",
+      "campaign": "Campaign",
+      "gateway_reference": "Gateway Reference",
+      "submitted_at": "Submitted At",
+      "delivered_at": "Delivered At",
+      "status": "Delivery Status",
+      "failure_reason": "Failure Reason"
+    },
+    "statuses": {
+      "queued": "Queued",
+      "submitted": "Submitted to Gateway",
+      "delivered": "Delivered",
+      "failed": "Failed",
+      "rejected": "Rejected",
+      "unknown": "Unknown"
+    },
+    "statistics": {
+      "total": "Total Messages",
+      "queued": "Queued",
+      "submitted": "Submitted",
+      "delivered": "Delivered",
+      "failed": "Failed",
+      "delivery_rate": "Delivery Rate"
+    },
+    "messages": {
+      "no_logs": "No delivery records found.",
+      "refresh_success": "Delivery statuses refreshed successfully.",
+      "refresh_failed": "Unable to refresh delivery statuses."
+    },
+    "information": {
+      "title": "Submission vs. Delivery",
+      "description": "A submitted message has been accepted by the SMS gateway. A delivered message has received a delivery confirmation. These statuses are not interchangeable."
+    }
+  },
+  "reports": {
+    "title": "Reports",
+    "description": "Access and analyze trader records, campaign activity, payment-status records, and SMS delivery performance.",
+    "report_directory": "Report Directory",
+    "search_reports": "Search reports...",
+    "clear_filters": "Clear Filters",
+    "view_report": "View Report",
+    "export_report": "Export Report",
+    "all_reports": "All Reports",
+    "traders": "Traders",
+    "campaigns": "Campaigns",
+    "communication": "Communication",
+    "administration": "Administration",
+    "trader_report": "Trader Report",
+    "trader_report_description": "Review registered traders, business information, license statuses, and administrative distribution.",
+    "campaign_report": "Campaign Performance Report",
+    "campaign_report_description": "Analyze campaign activity, target recipients, submitted messages, and delivery performance.",
+    "delivery_report": "SMS Delivery Report",
+    "delivery_report_description": "Review submitted, delivered, pending, and failed SMS messages across communication campaigns.",
+    "payment_status_report": "Trader Payment Status Report",
+    "payment_status_report_description": "Review manually maintained paid, unpaid, and unknown trader statuses for selected annual periods.",
+    "administrative_report": "Administrative Distribution Report",
+    "administrative_report_description": "Analyze trader distribution and communication activity across city, subcity, and wereda administrative units.",
+    "import_report": "Trader Import Report",
+    "import_report_description": "Review trader data imports, validation results, successful records, and rejected records.",
+    "audit_report": "Audit Activity Report",
+    "audit_report_description": "Review administrative actions and important system activities.",
+    "no_reports_found": "No Reports Found",
+    "no_reports_found_description": "No reports match your search or selected category. Try another search term or clear the filters."
+  },
+  "users": {
+    "title": "User Management",
+    "description": "Manage system users and their administrative access.",
+    "create": "Create User",
+    "edit": "Edit User",
+    "view": "View User",
+    "delete": "Delete User",
+    "search": "Search users...",
+    "fields": {
+      "name": "Full Name",
+      "email": "Email Address",
+      "phone": "Phone Number",
+      "role": "Assigned Role",
+      "administrative_unit": "Administrative Unit",
+      "status": "Account Status",
+      "last_login": "Last Login"
+    },
+    "statuses": {
+      "active": "Active",
+      "inactive": "Inactive",
+      "suspended": "Suspended",
+      "blocked": "Blocked"
+    },
+    "messages": {
+      "created": "User created successfully.",
+      "updated": "User updated successfully.",
+      "deleted": "User deleted successfully.",
+      "no_users": "No users found."
+    }
+  },
+  "roles": {
+    "title": "Role Management",
+    "description": "Manage user roles and their assigned permissions.",
+    "create": "Create Role",
+    "edit": "Edit Role",
+    "delete": "Delete Role",
+    "name": "Role Name",
+    "description_field": "Description",
+    "permissions": "Assigned Permissions",
+    "assign_permissions": "Assign Permissions",
+    "messages": {
+      "created": "Role created successfully.",
+      "updated": "Role updated successfully.",
+      "deleted": "Role deleted successfully.",
+      "no_roles": "No roles found."
+    }
+  },
+  "settings": {
+    "title": "System Settings",
+    "description": "Configure system preferences and communication settings.",
+    "general": {
+      "title": "General Settings",
+      "description": "Manage basic system information.",
+      "system_name": "System Name",
+      "organization": "Organization",
+      "timezone": "Time Zone",
+      "default_language": "Default Language"
+    },
+    "sms_gateway": {
+      "title": "SMS Gateway Settings",
+      "description": "Configure the external SMS gateway connection.",
+      "provider": "Gateway Provider",
+      "base_url": "Gateway URL",
+      "sender_id": "Sender ID",
+      "username": "Gateway Username",
+      "password": "Gateway Password",
+      "connection_status": "Connection Status",
+      "test_connection": "Test Connection",
+      "connected": "Connected",
+      "disconnected": "Disconnected",
+      "testing": "Testing Connection..."
+    },
+    "messages": {
+      "saved": "Settings saved successfully.",
+      "save_failed": "Unable to save settings.",
+      "connection_success": "SMS gateway connection successful.",
+      "connection_failed": "Unable to connect to the SMS gateway."
+    }
+  },
+  "auditLogs": {
+    "title": "Audit Logs",
+    "description": "Review important user actions and system activities.",
+    "search": "Search audit logs...",
+    "fields": {
+      "user": "User",
+      "action": "Action",
+      "module": "Module",
+      "description": "Description",
+      "ip_address": "IP Address",
+      "timestamp": "Date and Time",
+      "old_values": "Previous Values",
+      "new_values": "New Values"
+    },
+    "messages": {
+      "no_logs": "No audit records found."
+    }
+  },
+  "profile": {
+    "title": "My Profile",
+    "description": "View and update your account information.",
+    "personal_information": "Personal Information",
+    "change_password": "Change Password",
+    "name": "Full Name",
+    "email": "Email Address",
+    "phone": "Phone Number",
+    "role": "Role",
+    "administrative_unit": "Administrative Unit",
+    "current_password": "Current Password",
+    "new_password": "New Password",
+    "confirm_password": "Confirm New Password",
+    "update_profile": "Update Profile",
+    "update_password": "Update Password",
+    "messages": {
+      "profile_updated": "Profile updated successfully.",
+      "password_updated": "Password updated successfully.",
+      "password_mismatch": "New password confirmation does not match."
+    }
+  },
+  "common": {
+    "actions": "Actions",
+    "search": "Search",
+    "filter": "Filter",
+    "filters": "Filters",
+    "apply_filters": "Apply Filters",
+    "clear": "Clear",
+    "reset": "Reset",
+    "save": "Save",
+    "saving": "Saving...",
+    "cancel": "Cancel",
+    "close": "Close",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "edit": "Edit",
+    "view": "View",
+    "create": "Create",
+    "update": "Update",
+    "submit": "Submit",
+    "export": "Export",
+    "import": "Import",
+    "download": "Download",
+    "upload": "Upload",
+    "refresh": "Refresh",
+    "loading": "Loading...",
+    "processing": "Processing...",
+    "no_data": "No data available.",
+    "no_results": "No results found.",
+    "select_option": "Select an option",
+    "select_date": "Select date",
+    "all": "All",
+    "yes": "Yes",
+    "no": "No",
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "active": "Active",
+    "inactive": "Inactive",
+    "success": "Success",
+    "error": "Error",
+    "warning": "Warning",
+    "information": "Information",
+    "required": "Required",
+    "optional": "Optional",
+    "from": "From",
+    "to": "To",
+    "date": "Date",
+    "time": "Time",
+    "status": "Status",
+    "description": "Description",
+    "name": "Name",
+    "total": "Total",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page",
+    "of": "of",
+    "showing": "Showing {from}–{to} of {total} records",
+    "select_all": "Select All",
+    "selected": "{count} selected",
+    "copy": "Copy",
+    "copied": "Copied to clipboard.",
+    "back": "Back",
+    "continue": "Continue",
+    "details": "Details",
+    "more": "More",
+    "less": "Less",
+    "unknown": "Unknown"
+  },
+  "validation": {
+    "required": "{field} is required.",
+    "email": "Please enter a valid email address.",
+    "min_length": "{field} must contain at least {min} characters.",
+    "max_length": "{field} must not exceed {max} characters.",
+    "invalid_phone": "Please enter a valid phone number.",
+    "invalid_tin": "Please enter a valid TIN.",
+    "password_mismatch": "Password confirmation does not match.",
+    "invalid_date_range": "The end date must be after the start date.",
+    "file_required": "Please select a file.",
+    "invalid_file": "The selected file format is not supported."
+  },
+  "errors": {
+    "general": "Something went wrong. Please try again.",
+    "network": "Unable to connect to the server. Check your internet connection.",
+    "unauthorized": "You are not authorized to perform this action.",
+    "forbidden": "You do not have permission to access this resource.",
+    "not_found": "The requested resource could not be found.",
+    "server": "A server error occurred. Please try again later.",
+    "session_expired": "Your session has expired. Please sign in again.",
+    "validation": "Please check the information you entered.",
+    "duplicate": "This record already exists."
+  }
+}

@@ -1,0 +1,17 @@
+services:
+  app:
+    env_file:
+      - ../../.env.staging
+
+    deploy:
+      replicas: 1
+
+    networks:
+      app-network:
+        aliases:
+          - staging-app
+
+networks:
+  app-network:
+    external: true
+    name: my-next-staging_app-network

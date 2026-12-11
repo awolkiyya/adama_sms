@@ -1,0 +1,1146 @@
+
+{
+  "system": {
+    "title": "የአዳማ ነጋዴዎች የኤስኤምኤስ መልዕክት አስተዳደር",
+    "full_title": "የአዳማ ከተማ ንግድ ጽሕፈት ቤት የኤስኤምኤስ መልዕክት አስተዳደር ስርዓት",
+    "organization": "የአዳማ ከተማ ንግድ ጽሕፈት ቤት"
+  },
+    "nav": {
+      "user": {
+        "settings": "ቅንብሮች",
+        "notifications": "ማሳወቂያዎች",
+        "logout": "ውጣ"
+      }
+    },
+
+  "landing": {
+    "banner": {
+      "message": "እንኳን ወደ አዳማ ከተማ ንግድ ጽሕፈት ቤት የኤስኤምኤስ መልዕክት አስተዳደር ስርዓት በደህና መጡ።",
+      "feedback": "አስተያየት ይስጡን"
+    },
+    "navbar": {
+      "logo": "አዳማ ንግድ ኤስኤምኤስ",
+      "services": "አገልግሎቶች",
+      "about": "ስለ እኛ",
+      "contact": "ያግኙን",
+      "sign_in": "ግባ",
+      "office_system": "የቢሮ ስርዓት"
+    },
+    "hero": {
+      "badge": "ለአዳማ ከተማ ነጋዴዎች የዲጂታል ግንኙነት",
+      "title": "ዘመናዊ የነጋዴዎች ግንኙነት አስተዳደር",
+      "description": "የነጋዴዎችን መረጃ ያስተዳድሩ፣ የኤስኤምኤስ ዘመቻዎችን ያዘጋጁ፣ አስፈላጊ ማሳወቂያዎችን ይላኩ እና የመልዕክት ማድረስ ሂደትን ይከታተሉ።",
+      "office_button": "ወደ አስተዳደር ስርዓቱ ይግቡ"
+    },
+    "features": {
+      "title": "የስርዓቱ ባህሪያት",
+      "description": "የግንኙነት እና የአስተዳደር ብቃትን ለማሻሻል የተዘጋጀ ማዕከላዊ ስርዓት።",
+      "traders": {
+        "title": "የነጋዴዎች አስተዳደር",
+        "description": "ልዩ የግብር መለያ ቁጥር (TIN) በመጠቀም የነጋዴዎችን መረጃ ይመዝግቡ፣ ያስገቡ፣ ያሻሽሉ እና ያስተዳድሩ።"
+      },
+      "campaigns": {
+        "title": "የኤስኤምኤስ ዘመቻ አስተዳደር",
+        "description": "ማስታወቂያዎችን፣ ማስታወሻዎችን፣ የመጨረሻ ቀን ማሳሰቢያዎችን እና ለነጋዴዎች የተዘጋጁ መልዕክቶችን ይፍጠሩ እና ያስተዳድሩ።"
+      },
+      "communication": {
+        "title": "ራስ-ሰር ግንኙነት",
+        "description": "የኤስኤምኤስ መልዕክቶችን በተወሰነ ጊዜ እንዲላኩ ያቅዱ፤ አስፈላጊ መረጃዎችን ለነጋዴዎች ያድርሱ።"
+      },
+      "monitoring": {
+        "title": "የመልዕክት ማድረስ ክትትል",
+        "description": "ወደ ኤስኤምኤስ አቅራቢው የተላኩ፣ የደረሱ እና ያልተሳኩ መልዕክቶችን እንዲሁም የግንኙነት ውጤቶችን ይከታተሉ።"
+      },
+      "soon": "ተጨማሪ ባህሪያት በቀጣይነት ይጨመራሉ።"
+    },
+    "about": {
+      "title": "የንግድ አስተዳደር ዲጂታል ግንኙነትን ለማሻሻል",
+      "description": "የአዳማ ከተማ ነጋዴዎች የኤስኤምኤስ መልዕክት አስተዳደር ስርዓት የነጋዴዎችን መረጃ እና የመንግሥት የኤስኤምኤስ ግንኙነት ለማስተዳደር ማዕከላዊ መድረክ ያቀርባል። ግልጽ የአስተዳደር ሂደትን፣ የተደራጁ የግንኙነት ዘመቻዎችን እና አስተማማኝ የመልዕክት ማድረስ ክትትልን ይደግፋል።"
+    },
+    "footer": {
+      "copyright": "የአዳማ ከተማ ንግድ ጽሕፈት ቤት። መብቶች በሙሉ በሕግ የተጠበቁ ናቸው።",
+      "report_issue": "ችግር ያሳውቁ ወይም የማሻሻያ ሀሳብ ያቅርቡ"
+    }
+  },
+  "auth": {
+    "welcome": "እንኳን ደህና መጡ",
+    "description": "የአዳማ ከተማ ንግድ ጽሕፈት ቤት የኤስኤምኤስ መልዕክት አስተዳደር ስርዓትን ለመጠቀም ይግቡ።",
+    "fields": {
+      "email": "የኢሜይል አድራሻ",
+      "password": "የይለፍ ቃል"
+    },
+    "actions": {
+      "login": "በደህንነት ግባ",
+      "logging_in": "በመግባት ላይ...",
+      "logout": "ውጣ",
+      "forgot_password": "የይለፍ ቃል ረሱ?"
+    },
+    "messages": {
+      "login_success": "እንኳን በደህና ተመለሱ!",
+      "login_failed": "መግባት አልተቻለም። እባክዎ የመግቢያ መረጃዎን ያረጋግጡ።",
+      "logout_success": "ከስርዓቱ በተሳካ ሁኔታ ወጥተዋል።",
+      "session_expired": "የመግቢያ ጊዜዎ አብቅቷል። እባክዎ እንደገና ይግቡ።"
+    }
+  },
+
+    "navigation": {
+      "dashboard": "ዳሽቦርድ",
+      "trader_management": "የነጋዴዎች አስተዳደር",
+      "all_traders": "ሁሉም ነጋዴዎች",
+      "annual_periods": "ዓመታዊ ወቅቶች",
+      "annual_traders": "የዓመታዊ ነጋዴዎች ሁኔታ",
+      "data_imports": "የመረጃ ማስገባት",
+      "import_history": "የማስገባት ታሪክ",
+      "new_import": "አዲስ መረጃ ማስገባት",
+      "sms_management": "የኤስኤምኤስ አስተዳደር",
+      "sms_campaigns": "የኤስኤምኤስ ዘመቻዎች",
+      "sms_templates": "የኤስኤምኤስ መልዕክት አብነቶች",
+      "sms_recipients": "የኤስኤምኤስ ተቀባዮች",
+      "sms_monitoring": "የመልዕክት መላኪያ ክትትል",
+      "notification_settings": "የማሳወቂያ ቅንብሮች",
+      "reports": "ሪፖርቶች",
+      "administration": "አስተዳደር",
+      "users": "ተጠቃሚዎች",
+      "roles_and_permissions": "ሚናዎች እና ፈቃዶች",
+      "audit_logs": "የኦዲት መዝገቦች",
+      "system_settings": "የስርዓት ቅንብሮች",
+      "profile": "የግል መገለጫዬ",
+      "notifications": "ማሳወቂያዎች"
+    },
+   
+  
+  "dashboard": {
+    "title": "ዳሽቦርድ",
+    "description": "የነጋዴዎች፣ የዓመታዊ ምዝገባዎች፣ የክፍያዎች እና የኤስኤምኤስ እንቅስቃሴ አጠቃላይ እይታ።",
+    "welcome": "እንኳን ደህና መጡ፣ {name}",
+    "overview": "የስርዓቱ አጠቃላይ እይታ",
+    "today": "ዛሬ",
+    "this_week": "በዚህ ሳምንት",
+    "this_month": "በዚህ ወር",
+    "this_year": "በዚህ ዓመት",
+    "select_period": "ዓመታዊ ወቅት ይምረጡ",
+    "cards": {
+      "total_traders": "ጠቅላላ ነጋዴዎች",
+      "total_traders_description": "በዋናው የነጋዴዎች መዝገብ ውስጥ ያሉ",
+      "annual_traders": "የዓመቱ ነጋዴዎች",
+      "annual_traders_description": "በተመረጠው ዓመታዊ ወቅት የተመዘገቡ",
+      "paid_traders": "ክፍያ የፈጸሙ ነጋዴዎች",
+      "paid_traders_description": "ክፍያቸው የተረጋገጠ",
+      "messages_sent": "ለግንኙነት የቀረቡ ኤስኤምኤሶች",
+      "messages_sent_description": "በኤስኤምኤስ መላኪያ መድረክ ተቀባይነት ያገኙ",
+      "active_traders": "ንቁ ነጋዴዎች",
+      "total_campaigns": "ጠቅላላ የመልዕክት ዘመቻዎች",
+      "active_campaigns": "ንቁ የመልዕክት ዘመቻዎች",
+      "messages_delivered": "የደረሱ መልዕክቶች",
+      "pending_messages": "በመጠባበቅ ላይ ያሉ መልዕክቶች",
+      "failed_messages": "ያልተሳኩ መልዕክቶች"
+    },
+    "charts": {
+      "sms_activity": "የኤስኤምኤስ ግንኙነት እንቅስቃሴ",
+      "sms_activity_description": "በጊዜ ሂደት የኤስኤምኤስ መላክ እና የደረሰ መልዕክት እንቅስቃሴ አጠቃላይ እይታ።",
+      "campaign_performance": "የዘመቻ አፈጻጸም",
+      "campaign_performance_description": "የዘመቻ እንቅስቃሴን እና የግንኙነት ውጤቶችን ያነጻጽሩ።",
+      "trader_distribution": "የነጋዴዎች ስርጭት",
+      "trader_distribution_description": "በአስተዳደር ክፍሎች የተመዘገቡ ነጋዴዎች ስርጭት።",
+      "delivery_status": "የመልዕክት መድረሻ ሁኔታ",
+      "delivery_status_description": "በመልዕክት ሁኔታ መሠረት የኤስኤምኤሶች ስርጭት።"
+    },
+    "recent_campaigns": {
+      "title": "የቅርብ ጊዜ ዘመቻዎች",
+      "description": "በቅርቡ የተፈጠሩ እና የተከናወኑ የኤስኤምኤስ ዘመቻዎች።",
+      "view_all": "ሁሉንም ዘመቻዎች ይመልከቱ",
+      "empty_title": "እስካሁን ዘመቻ የለም",
+      "empty_description": "የኤስኤምኤስ ዘመቻዎችዎ እዚህ ይታያሉ።"
+    },
+    "recent_activity": {
+      "title": "የቅርብ ጊዜ እንቅስቃሴ",
+      "description": "የቅርብ ጊዜ የአስተዳደር እና የግንኙነት እንቅስቃሴዎች።",
+      "empty_title": "የቅርብ ጊዜ እንቅስቃሴ የለም",
+      "empty_description": "የስርዓቱ እንቅስቃሴዎች እዚህ ይታያሉ።"
+    },
+    "workflow": {
+      "title": "የስራ ሂደት መመሪያ",
+      "description": "የዓመታዊ ነጋዴ መዝገቦችን፣ የክፍያ መረጃ ዝማኔዎችን እና የኤስኤምኤስ ማሳወቂያዎችን ለማስተዳደር አስፈላጊዎቹን ደረጃዎች ይከተሉ።",
+      "step": "ደረጃ {number}",
+      "annual_period": {
+        "title": "ዓመታዊ ወቅት",
+        "description": "ዓመታዊ የንግድ ፈቃድ እድሳት ወቅትን ይፍጠሩ እና ያንቁ።"
+      },
+      "master_import": {
+        "title": "ዋና የነጋዴ መረጃ ማስገባት",
+        "description": "ለተመረጠው ዓመታዊ ወቅት ይፋዊ የነጋዴ መዝገቦችን ያስገቡ።"
+      },
+      "payment_import": {
+        "title": "የክፍያ መረጃ ዝማኔ ማስገባት",
+        "description": "የክፍያ ሁኔታን ለማዘመን ይፋዊ የከፈሉ ነጋዴዎችን መረጃ ያስገቡ።"
+      },
+      "sms_campaigns": {
+        "title": "የኤስኤምኤስ ዘመቻዎች",
+        "description": "በራስ-ሰር የተፈጠሩ የክፍያ ማስታወሻዎችን እና የቅጣት ማሳወቂያዎችን ይከታተሉ።"
+      },
+      "reports": {
+        "title": "ሪፖርቶች",
+        "description": "የዓመታዊ ስታቲስቲክስ፣ የክፍያ ሂደት እና የኤስኤምኤስ መላኪያ ውጤቶችን ይመልከቱ።"
+      },
+      "important": "አስፈላጊ፦ የክፍያ ማስታወሻ ኤስኤምኤሶችን ከመላክዎ በፊት የቅርብ ጊዜውን ይፋዊ የክፍያ ሁኔታ መረጃ ያስገቡ። የክፍያ ሁኔታዎች በመረጃ ማስገባት በራስ-ሰር ይዘምናሉ፤ በእጅ አይቀየሩም።"
+    }
+  },
+ 
+  "traders": {
+    "title": "ሁሉም ነጋዴዎች",
+    "description": "ሁሉንም በዋናው የነጋዴዎች መዝገብ ውስጥ የተመዘገቡ ነጋዴዎችን ይመልከቱ እና ይፈልጉ።",
+    "registered_traders": "የተመዘገቡ ነጋዴዎች",
+    "records_title": "የነጋዴዎች መዝገቦች",
+    "matching_records": "የተዛመዱ መዝገቦች",
+    "search_description": "ነጋዴዎችን በባለቤት ስም፣ በቲን ቁጥር፣ በንግድ ስም ወይም በስልክ ቁጥር ይፈልጉ።",
+    "search_placeholder": "በስም፣ በቲን፣ በንግድ ወይም በስልክ ይፈልጉ...",
+    "loading": "የነጋዴዎች መረጃ በመጫን ላይ...",
+    "error_title": "የነጋዴዎች መዝገብ መጫን አልተቻለም።",
+    "unexpected_error": "ያልተጠበቀ ስህተት ተፈጥሯል።",
+    "try_again": "እንደገና ይሞክሩ",
+    "empty_title": "ምንም ነጋዴ አልተገኘም",
+    "empty_search": "ከአሁኑ የፍለጋ መስፈርትዎ ጋር የሚዛመድ የነጋዴ መዝገብ የለም።",
+    "empty_records": "በአሁኑ ጊዜ ምንም የተመዘገበ የነጋዴ መዝገብ የለም።",
+    "clear_search": "ፍለጋውን አጽዳ",
+    "owner_not_provided": "የባለቤት ስም አልተገለጸም",
+    "columns": {
+      "number": "#",
+      "trader": "ነጋዴ",
+      "tin": "ቲን ቁጥር",
+      "business_name": "የንግድ ስም",
+      "phone_number": "ስልክ ቁጥር",
+      "last_imported": "ለመጨረሻ ጊዜ የገባበት ቀን",
+      "actions": "ተግባሮች"
+    },
+    "actions": {
+      "for_trader": "የ{name} ተግባሮች",
+      "view_details": "ዝርዝር መረጃ ይመልከቱ"
+    }
+  },
+  
+  "annual_periods": {
+    "title": "ዓመታዊ ወቅቶች",
+    "description": "ዓመታዊ ወቅቶችን ያስተዳድሩ፣ የክፍያ ሂደትን ይከታተሉ እና የኤስኤምኤስ ማሳወቂያ መርሃ ግብሮችን ያደራጁ።",
+    "create_period": "ዓመታዊ ወቅት ይፍጠሩ",
+    "loading": "ዓመታዊ ወቅቶች በመጫን ላይ...",
+    "status": {
+      "draft": "ረቂቅ",
+      "active": "ንቁ",
+      "closed": "የተዘጋ",
+      "archived": "ወደ ማህደር የተወሰደ"
+    },
+    "deadline": {
+      "overdue": "ከቀነ ገደቡ {count} ቀናት አልፈዋል",
+      "due_today": "የመጨረሻ ቀኑ ዛሬ ነው",
+      "days_left": "{count} ቀናት ቀርተዋል"
+    },
+    "progress": {
+      "no_records": "የነጋዴ መዝገቦች የሉም",
+      "paid_count": "{count} ከፍለዋል",
+      "aria_label": "የ{name} የክፍያ ሂደት"
+    },
+    "actions": {
+      "for_period": "የ{name} ተግባሮች",
+      "period_actions": "የወቅቱ ተግባሮች",
+      "view_details": "ዝርዝር መረጃ ይመልከቱ",
+      "edit_period": "ወቅቱን ያርትዑ",
+      "activate_period": "ወቅቱን ያግብሩ",
+      "close_period": "ወቅቱን ዝጋ",
+      "archive_period": "ወቅቱን ወደ ማህደር ውሰድ"
+    },
+    "form": {
+      "optional": "አማራጭ",
+      "annual_year": "ዓመታዊ ዓመት",
+      "annual_year_hint": "የዓመታዊ ወቅቱ መጀመሪያ ዓመት።",
+      "year_placeholder": "ለምሳሌ 2019",
+      "period_name": "የወቅቱ ስም",
+      "name_placeholder": "ለምሳሌ 2019/2020",
+      "start_date": "የመጀመሪያ ቀን",
+      "start_date_hint": "የመክፈቻ ቀን (በኢትዮጵያ የቀን አቆጣጠር)።",
+      "start_date_placeholder": "የመጀመሪያ ቀን ይምረጡ",
+      "end_date": "የመጨረሻ ቀን / የክፍያ ገደብ",
+      "end_date_hint": "የመጨረሻ የክፍያ ቀን። ከመጀመሪያው ቀን በፊት መሆን የለበትም።",
+      "end_date_placeholder": "የመጨረሻ ቀን ይምረጡ",
+      "description": "መግለጫ",
+      "description_placeholder": "መግለጫ ያስገቡ...",
+      "create_title": "ዓመታዊ ወቅት ይፍጠሩ",
+      "edit_title": "ዓመታዊ ወቅት ያርትዑ",
+      "create_description": "የነጋዴ መረጃ ማስገባትን እና የኤስኤምኤስ ማሳወቂያዎችን ለማደራጀት አዲስ ዓመታዊ ወቅት ይፍጠሩ።",
+      "edit_description": "የረቂቅ ዓመታዊ ወቅቱን መረጃ ያዘምኑ።",
+      "draft_notice": "አዲስ ወቅቶች እንደ ረቂቅ ይጀምራሉ። ለመጠቀም ዝግጁ ሲሆኑ ያግብሩት።",
+      "creating": "በመፍጠር ላይ...",
+      "saving": "በማስቀመጥ ላይ...",
+      "create_button": "ወቅት ይፍጠሩ",
+      "save_button": "ለውጦችን ያስቀምጡ"
+    },
+    "details": {
+      "title": "የዓመታዊ ወቅት ዝርዝር መረጃ",
+      "description": "የዓመታዊ ወቅቱ ቅንብር እና የክፍያ ስታቲስቲክስ።",
+      "year": "ዓመት፦ {year}",
+      "start_date": "የመጀመሪያ ቀን",
+      "payment_deadline": "የክፍያ የመጨረሻ ቀን",
+      "description_label": "መግለጫ",
+      "statistics_title": "የዓመታዊ ወቅት ስታቲስቲክስ",
+      "total_traders": "ጠቅላላ ዓመታዊ ነጋዴዎች",
+      "active_traders": "ንቁ ዓመታዊ ነጋዴዎች",
+      "paid_traders": "የከፈሉ",
+      "unpaid_traders": "ያልከፈሉ",
+      "statistics_unavailable": "የዓመታዊ ወቅቱ ስታቲስቲክስ በዚህ ምላሽ ውስጥ አልተገኘም።",
+      "sms_period_title": "ዓመታዊ የኤስኤምኤስ ወቅት",
+      "sms_period_description": "ይህ ወቅት ለመረጃ ማስገባት እና ለኤስኤምኤስ ማሳወቂያ መርሃ ግብር የዓመቱን ቀናት ይወስናል። ወቅቱን ማግበር ወይም መዝጋት በራሱ የኤስኤምኤስ መልዕክት አይልክም።"
+    },
+    "confirm": {
+      "activate": {
+        "title": "ዓመታዊ ወቅትን ያግብሩ",
+        "description": "ይህንን ዓመታዊ ወቅት ማግበር እንደሚፈልጉ ያረጋግጡ።",
+        "warning": "በአንድ ጊዜ አንድ ዓመታዊ ወቅት ብቻ ንቁ ሊሆን ይችላል። ሌላ ወቅት ከማግበርዎ በፊት አሁን ያለው ንቁ ወቅት መዘጋት አለበት። ወቅቱን ማግበር በራሱ የኤስኤምኤስ መልዕክት አይልክም።",
+        "confirm": "ወቅቱን ያግብሩ",
+        "pending": "በማግበር ላይ..."
+      },
+      "close": {
+        "title": "ዓመታዊ ወቅትን ዝጋ",
+        "description": "ይህንን ዓመታዊ ወቅት መዝጋት እንደሚፈልጉ ያረጋግጡ።",
+        "warning": "ይህንን ወቅት መዝጋት በወቅቱ ቅንብር ላይ ተጨማሪ ለውጦችን ይከለክላል። ታሪካዊ መዝገቦች እና የኤስኤምኤስ ዘመቻ ታሪክ ይጠበቃሉ። አገልጋዩ የክፍያ ገደቡ ካለፈ በኋላ ብቻ መዝጋትን ይፈቅዳል።",
+        "confirm": "ወቅቱን ዝጋ",
+        "pending": "በመዝጋት ላይ...",
+        "deadline_warning": "የክፍያ ገደቡ ገና አላለፈም። ገደቡ እስኪያልፍ ድረስ አገልጋዩ ይህንን ጥያቄ አይቀበልም።"
+      },
+      "archive": {
+        "title": "ዓመታዊ ወቅትን ወደ ማህደር ውሰድ",
+        "description": "ይህንን የተዘጋ ወቅት ወደ ማህደር ማስገባት እንደሚፈልጉ ያረጋግጡ።",
+        "warning": "ወደ ማህደር የተወሰዱ ወቅቶች ለታሪካዊ ማጣቀሻ እና ለሪፖርት ይጠበቃሉ። መዝገቦቻቸው አይሰረዙም።",
+        "confirm": "ወደ ማህደር ውሰድ",
+        "pending": "ወደ ማህደር በመውሰድ ላይ..."
+      }
+    },
+    "validation": {
+      "required": "እባክዎ ሁሉንም አስፈላጊ መስኮች ይሙሉ።",
+      "year": "ትክክለኛ ዓመታዊ ዓመት ያስገቡ።",
+      "dates": "ትክክለኛ ቀኖችን ይምረጡ።",
+      "deadline": "የክፍያ የመጨረሻ ቀን ከመጀመሪያው ቀን በፊት መሆን አይችልም።"
+    },
+    "filters": {
+      "status": "ሁኔታ",
+      "all_statuses": "ሁሉም ሁኔታዎች"
+    },
+    "columns": {
+      "annual_period": "ዓመታዊ ወቅት",
+      "start_date": "የመጀመሪያ ቀን",
+      "payment_deadline": "የክፍያ ገደብ",
+      "total_traders": "ጠቅላላ ነጋዴዎች",
+      "payment_progress": "የክፍያ ሂደት",
+      "status": "ሁኔታ",
+      "actions": "ተግባሮች"
+    },
+    "summary": {
+      "total_periods": "ጠቅላላ ወቅቶች",
+      "all_periods": "ሁሉም ዓመታዊ ወቅቶች",
+      "active_periods": "ንቁ ወቅቶች",
+      "currently_active": "በአሁኑ ጊዜ ንቁ የሆኑ ወቅቶች",
+      "draft_periods": "ረቂቅ ወቅቶች",
+      "not_activated": "ገና ያልነቁ",
+      "closed_periods": "የተዘጉ ወቅቶች",
+      "completed_periods": "የተጠናቀቁ ዓመታዊ ወቅቶች"
+    },
+    "records": {
+      "title": "የዓመታዊ ወቅቶች መዝገቦች",
+      "description": "ዓመታዊ ወቅቶችን ይፈልጉ፣ ያጣሩ እና የክፍያ ሂደትን ይከታተሉ።",
+      "matching_records": "{count} የተዛመዱ መዝገቦች",
+      "updating": "በማዘመን ላይ...",
+      "search_placeholder": "የወቅት ስም ወይም ዓመት ይፈልጉ...",
+      "saving_changes": "የዓመታዊ ወቅት ለውጦች በማስቀመጥ ላይ..."
+    },
+    "empty": {
+      "title": "ምንም ዓመታዊ ወቅት አልተገኘም",
+      "filtered": "ከአሁኑ ፍለጋ ወይም ማጣሪያ ጋር የሚዛመድ ዓመታዊ ወቅት የለም።",
+      "no_records": "በአሁኑ ጊዜ ምንም ዓመታዊ ወቅት የለም።"
+    },
+    "errors": {
+      "load_title": "ዓመታዊ ወቅቶችን መጫን አልተቻለም",
+      "unexpected": "ያልተጠበቀ ስህተት ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።"
+    },
+    "common": {
+      "cancel": "ሰርዝ",
+      "close": "ዝጋ",
+      "try_again": "እንደገና ይሞክሩ",
+      "clear_filters": "ማጣሪያዎችን አጽዳ"
+    }
+  },
+    "imports": {
+      "title": "የመረጃ ማስገቢያ ታሪክ",
+      "description": "የነጋዴዎችን እና የክፍያ መረጃዎችን ማስገቢያ እና የሂደት ውጤቶቻቸውን ይመልከቱ።",
+      "new_import": "አዲስ መረጃ ማስገባት",
+      "summary": {
+        "total": "ጠቅላላ ማስገቢያዎች",
+        "total_description": "ከማጣሪያዎቹ ጋር የሚዛመዱ ሁሉም ማስገቢያዎች",
+        "completed": "የተጠናቀቁ",
+        "failed": "ያልተሳኩ",
+        "in_progress": "በሂደት ላይ",
+        "on_this_page": "በዚህ ገጽ ላይ",
+        "in_progress_description": "በዚህ ገጽ ላይ በማረጋገጥ ወይም በማስኬድ ላይ ያሉ"
+      },
+      "records": {
+        "title": "የመረጃ ማስገቢያ ቡድኖች",
+        "updating": "በማዘመን ላይ...",
+        "matching_one": "ተዛማጅ መዝገብ",
+        "matching_other": "ተዛማጅ መዝገቦች",
+        "description": "የቀድሞ ማስገቢያዎችን በቡድን ቁጥር፣ ፋይል፣ ዓይነት፣ ሁኔታ እና ዓመታዊ ጊዜ ይፈልጉ፣ ያጣሩ እና ያደራጁ።",
+        "server_filters": "ማጣሪያዎቹ በሰርቨሩ ላይ ይተገበራሉ።",
+        "clear_filters": "ማጣሪያዎችን አጽዳ",
+        "loading": "የማስገቢያ መዝገቦችን በመጫን ላይ...",
+        "empty_title": "ምንም የማስገቢያ መዝገብ አልተገኘም",
+        "empty_filtered": "ከአሁኑ ፍለጋ እና ማጣሪያዎች ጋር የሚዛመድ ማስገቢያ የለም። ማጣሪያዎቹን ያስተካክሉ።",
+        "empty": "ፋይሎች ከተጫኑ በኋላ የማስገቢያ ቡድኖች እዚህ ይታያሉ።"
+      },
+      "columns": {
+        "number": "ተ.ቁ",
+        "batch_file": "ቡድን / ፋይል",
+        "import_type": "የማስገቢያ ዓይነት",
+        "mode": "የማስገቢያ ሁኔታ",
+        "annual_period": "ዓመታዊ ጊዜ",
+        "results": "ውጤቶች",
+        "status": "ሁኔታ",
+        "actions": "ተግባሮች"
+      },
+      "types": {
+        "master": "ዋና የነጋዴዎች ዝርዝር",
+        "paid": "ክፍያ የፈጸሙ ነጋዴዎች"
+      },
+      "modes": {
+        "full": "ሙሉ ማስገቢያ",
+        "incremental": "ተጨማሪ ማስገቢያ"
+      },
+      "statuses": {
+        "VALIDATING": "በማረጋገጥ ላይ",
+        "PROCESSING": "በማስኬድ ላይ",
+        "COMPLETED": "ተጠናቋል",
+        "FAILED": "አልተሳካም",
+        "CANCELLED": "ተሰርዟል"
+      },
+      "results": {
+        "successful": "በተሳካ ሁኔታ የተከናወኑ",
+        "failed": "ያልተሳኩ",
+        "total": "ጠቅላላ",
+        "skipped": "የተዘለሉ",
+        "pending": "ረድፎች አሁንም ሂደታቸውን እየጠበቁ ናቸው።"
+      },
+      "filters": {
+        "type": "የማስገቢያ ዓይነት",
+        "all_types": "ሁሉም የማስገቢያ ዓይነቶች",
+        "mode": "የማስገቢያ ሁኔታ",
+        "all_modes": "ሁሉም የማስገቢያ ሁኔታዎች",
+        "status": "ሁኔታ",
+        "all_statuses": "ሁሉም ሁኔታዎች",
+        "search": "የቡድን ቁጥር ወይም ዓመታዊ ጊዜ ይፈልጉ..."
+      },
+      "actions": {
+        "view_details": "ዝርዝር ይመልከቱ",
+        "try_again": "እንደገና ይሞክሩ",
+        "close": "ዝጋ"
+      },
+      "errors": {
+        "load_title": "የማስገቢያ መዝገቦችን መጫን አልተቻለም",
+        "load_fallback": "ማስገቢያዎችን በሚጫንበት ጊዜ ያልታወቀ ስህተት ተፈጥሯል።"
+      },
+      "details": {
+        "title": "የማስገቢያ ዝርዝሮች",
+        "description": "ስለዚህ የማስገቢያ ቡድን መረጃ እና የሂደቱን ውጤቶች ይመልከቱ።",
+        "batch_number": "የቡድን ቁጥር",
+        "file_name": "የፋይል ስም",
+        "import_type": "የማስገቢያ ዓይነት",
+        "import_mode": "የማስገቢያ ሁኔታ",
+        "annual_period": "ዓመታዊ ጊዜ",
+        "imported_by": "ያስገባው",
+        "total_rows": "ጠቅላላ ረድፎች",
+        "imported_at": "የተጫነበት ጊዜ",
+        "completed_at": "የተጠናቀቀበት ጊዜ",
+        "calendar_timezone": "የኢትዮጵያ ዘመን አቆጣጠር · የአዲስ አበባ ሰዓት",
+        "file_upload": "የፋይል ጭነት",
+        "file_size": "የፋይል መጠን",
+        "upload_status": "የጭነት ሁኔታ",
+        "uploaded_chunks": "የተጫኑ ክፍሎች",
+        "upload_progress": "የጭነት ሂደት",
+        "checksum": "SHA-256 የማረጋገጫ ኮድ",
+        "processing_results": "የሂደት ውጤቶች",
+        "total": "ጠቅላላ",
+        "successful": "የተሳኩ",
+        "failed": "ያልተሳኩ",
+        "skipped": "የተዘለሉ",
+        "pending_message": "{count} ረድፎች አሁንም ሂደታቸውን እየጠበቁ ናቸው።",
+        "unknown_file": "ያልታወቀ ፋይል",
+        "unknown_user": "ያልታወቀ ተጠቃሚ",
+        "no_period": "—",
+        "no_value": "—"
+      },
+      "messages": {
+        "validating": "የተጫነው ፋይል በአሁኑ ጊዜ እየተረጋገጠ ነው። ማረጋገጥ እና ዝግጅት ከተጠናቀቁ በኋላ ትክክለኛ ረድፎች በራስ-ሰር ይሰራሉ።",
+        "processing": "ይህ ማስገቢያ በራስ-ሰር እየተሰራ ነው። ረድፎች ሲሰሩ የሂደት ቁጥሮቹ ይዘምናሉ።",
+        "completed": "የማስገቢያ ሂደቱ ተጠናቋል።",
+        "failed_title": "ማስገቢያው አልተሳካም",
+        "failed_fallback": "የማስገቢያውን ስህተት ይመልከቱ እና እንደገና ከማስገባትዎ በፊት የመነሻ ፋይሉን ያስተካክሉ።",
+        "cancelled": "ይህ የማስገቢያ ቡድን ተሰርዟል።",
+        "paid_import": "የPAID ማስገቢያ በዚህ ዓመታዊ ጊዜ ውስጥ ከሚዛመዱ ነጋዴዎች የክፍያ ሁኔታን ብቻ ያዘምናል። በፋይሉ ውስጥ የሌሉ ነጋዴዎች ሁኔታቸው አይቀየርም።",
+        "additional_error": "ተጨማሪ የስህተት መረጃ"
+      },
+          "create": {
+            "title": "አዲስ ዳታ ማስገቢያ",
+            "description": "ነጋዴዎችን ይመዝግቡ እና የዓመታዊ ክፍያ ማረጋገጫዎችን ያዘምኑ።",
+            "back_to_imports": "ወደ ዳታ ማስገቢያዎች ተመለስ",
+            "loading_periods": "ዓመታዊ የምዝገባ ጊዜያትን በመጫን ላይ...",
+            "try_again": "እንደገና ሞክር",
+            "period_error": {
+              "title": "ዓመታዊ የምዝገባ ጊዜያትን መጫን አልተቻለም።"
+            },
+            "no_active_period": {
+              "title": "ንቁ የዓመት የምዝገባ ጊዜ የለም",
+              "description": "የነጋዴዎችን መረጃ ከማስገባት በፊት ንቁ የዓመት የምዝገባ ጊዜ መኖር አለበት። በመጀመሪያ የዓመት የምዝገባ ጊዜን ያንቁ።",
+              "link": "ዓመታዊ የምዝገባ ጊዜያትን ይመልከቱ"
+            },
+            "workflow": {
+              "title": "ዓመታዊ የዳታ ማስገቢያ ሂደት",
+              "description": "የንግድ ጽሕፈት ቤቱ ዋናውን የነጋዴዎች ዝርዝር እና ይፋዊ የክፍያ ማረጋገጫ ዝርዝሮችን በተለያዩ ፋይሎች ያቀርባል።",
+              "register": {
+                "title": "1. ነጋዴዎችን መመዝገብ",
+                "description": "ዋናውን የነጋዴዎች ዝርዝር ያስገቡ። አዲስ የዓመት አባልነት ያገኙ ነጋዴዎች የክፍያ ሁኔታቸው UNPAID ይሆናል። ቀደም ሲል PAID የተባሉ መዝገቦች በዋና ዝርዝር ዳግም ማስገባት ጊዜ ይጠበቃሉ።"
+              },
+              "payment": {
+                "title": "2. ክፍያዎችን ማረጋገጥ",
+                "description": "ይፋዊ የ PAID ዝርዝሮችን ያስገቡ። የሚዛመዱ የዓመት ነጋዴ መዝገቦች PAID ይሆናሉ። በፋይሉ ውስጥ የሌሉ TIN ቁጥሮች አይቀየሩም።"
+              },
+              "notice": "ስርዓቱ ክፍያ አያስፈጽምም። የክፍያ ሁኔታ የሚዘመነው በንግድ ጽሕፈት ቤቱ ይፋዊ የዳታ ማስገቢያ ፋይሎች ብቻ ነው። በ PAID ፋይል ውስጥ የሌሉ ነጋዴዎች የክፍያ ሁኔታቸው በራስ-ሰር አይቀየርም።"
+            },
+            "configuration": {
+              "title": "የዳታ ማስገቢያ ቅንብሮች",
+              "description": "ዓመታዊ የምዝገባ ጊዜን፣ የማስገቢያ አይነትን እና ሁነታን ይምረጡ።",
+              "annual_period": "ዓመታዊ የምዝገባ ጊዜ",
+              "payment_deadline": "የክፍያ ማብቂያ ቀን",
+              "not_set": "አልተወሰነም",
+              "import_type": "የማስገቢያ አይነት",
+              "import_mode": "የማስገቢያ ሁነታ"
+            },
+            "types": {
+              "master": {
+                "title": "ዋና የነጋዴዎች ዝርዝር",
+                "description": "ይፋዊውን ዋና ዝርዝር በመጠቀም ነጋዴዎችን ይመዝግቡ እና ቋሚ የነጋዴ መረጃዎችን ያዘምኑ።"
+              },
+              "paid": {
+                "title": "ክፍያ የፈጸሙ ነጋዴዎች",
+                "description": "ይፋዊ የ PAID ነጋዴዎች ዝርዝርን በመጠቀም ክፍያን ያረጋግጡ።"
+              }
+            },
+            "modes": {
+              "incremental": "ተከታታይ",
+              "full": "ሙሉ"
+            },
+            "mode_descriptions": {
+              "full": "የተጫነውን ፋይል ሙሉ ይፋዊ ዝርዝር እንደሆነ ይውሰዱ። በፋይሉ ውስጥ የሌሉ መዝገቦች በራስ-ሰር አይቀየሩም።",
+              "incremental": "በተጫነው ፋይል ውስጥ ያሉ መዝገቦች ብቻ ይሰራሉ። በፋይሉ ውስጥ የሌሉ መዝገቦች እንዳሉ ይቆያሉ።"
+            },
+            "rules": {
+              "title": "የዳታ ማስገቢያ ደንቦች",
+              "master": {
+                "tin": "TIN ዋናው የነጋዴ መለያ ነው።",
+                "new_memberships": "አዲስ የዓመት አባልነቶች UNPAID ይሆናሉ።",
+                "paid_preserved": "ቀደም ሲል PAID የተባሉ የክፍያ ማረጋገጫዎች ይጠበቃሉ።",
+                "missing_unchanged": "በፋይሉ ውስጥ የሌሉ ነጋዴዎች በራስ-ሰር አይሰረዙም።"
+              },
+              "paid": {
+                "matching_tin": "ከነባር TIN ቁጥሮች ጋር የሚዛመዱት ብቻ ይዘመናሉ።",
+                "mark_paid": "የሚዛመዱ የዓመት ነጋዴ መዝገቦች PAID ይሆናሉ።",
+                "unmatched": "የማይዛመዱ TIN ቁጥሮች በማስገቢያው ውጤት ውስጥ ይገለጻሉ።",
+                "missing_unchanged": "በፋይሉ ውስጥ የሌሉ ነጋዴዎች የአሁኑ የክፍያ ሁኔታቸውን ይጠብቃሉ።"
+              }
+            },
+            "upload": {
+              "title": "ፋይል መጫን",
+              "description": "የሚደገፉ ቅርጸቶች፦ XLSX እና CSV። በፊትኛው ገጽ ላይ የፋይል መጠን ገደብ የለም።",
+              "drop_title": "ፋይልዎን እዚህ ይጎትቱና ይጣሉ",
+              "supported_formats": "XLSX ወይም CSV",
+              "browse_files": "ፋይል ይምረጡ",
+              "remove_file": "የተመረጠውን ፋይል አስወግድ",
+              "keep_page_open": "ፋይሉ እና ራስ-ሰር የዳታ ማስኬጃ ሂደቱ እስኪጠናቀቅ ድረስ ይህን ገጽ ክፍት ያቆዩ።",
+              "session_id": "የመጫኛ ክፍለ ጊዜ"
+            },
+            "upload_status": {
+              "initializing": "መጫን በማዘጋጀት ላይ...",
+              "uploading_chunks": "ክፍል {current} ከ {total} በመጫን ላይ",
+              "assembling": "የተጫነውን ፋይል በማዋሃድ ላይ...",
+              "completing": "የፋይል መጫንን በማጠናቀቅ ላይ...",
+              "validating": "የገቡ መዝገቦችን በማረጋገጥ ላይ...",
+              "processing": "ትክክለኛ መዝገቦችን በራስ-ሰር በማስኬድ ላይ...",
+              "starting_processing": "ራስ-ሰር የዳታ ማስኬጃ ሂደትን በመጀመር ላይ...",
+              "completed": "የዳታ ማስገቢያው በተሳካ ሁኔታ ተጠናቋል።",
+              "failed": "የዳታ ማስገቢያው አልተሳካም።"
+            },
+            "validation": {
+              "unsupported_format": "የሚደገፉት Excel (.xlsx) እና CSV (.csv) ፋይሎች ብቻ ናቸው።",
+              "empty_file": "የተመረጠው ፋይል ባዶ ነው።"
+            },
+            "errors": {
+              "unexpected": "ያልተጠበቀ ስህተት ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።",
+              "operation_failed_title": "የዳታ ማስገቢያ ሂደቱ አልተሳካም",
+              "assembly_failed": "ፋይሉን የማዋሃድ ሂደት አልተሳካም፦ {status}",
+              "assembly_timeout": "ፋይሉን የማዋሃድ ሂደት ከተጠበቀው በላይ እየዘገየ ነው። ወደ ዳታ ማስገቢያዎች ገጽ በመመለስ ሁኔታውን ይመልከቱ።",
+              "processing_failed": "የዳታ ማስኬጃ ሂደቱ አልተሳካም፦ {status}",
+              "processing_timeout": "የዳታ ማስኬጃ ሂደቱ ከተጠበቀው በላይ እየዘገየ ነው። ከዳታ ማስገቢያዎች ገጽ ሁኔታውን መከታተል ይችላሉ።",
+              "upload_session_unavailable": "ይህ የመጫኛ ክፍለ ጊዜ {status} ሁኔታ ላይ ነው። ፋይሉን አስወግደው አዲስ መጫኛ ይጀምሩ።",
+              "missing_batch_id": "ፋይሉ ተዋህዷል፣ ግን ሰርቨሩ import batch ID አልመለሰም። የፋይል ማዋሃድ አገልግሎቱን ይፈትሹ።"
+            },
+            "actions": {
+              "cancel": "ሰርዝ",
+              "processing": "በማስኬድ ላይ...",
+              "import_completed": "ማስገቢያው ተጠናቋል",
+              "upload_and_import": "ጫን እና አስገባ",
+              "view_imports": "የተጫኑ ዳታዎችን ይመልከቱ"
+            },
+            "batch": {
+              "processing_title": "የዳታ መዝገቦችን በማስኬድ ላይ",
+              "validating_title": "የዳታ መዝገቦችን በማረጋገጥ ላይ",
+              "preparing_title": "ዳታ በማዘጋጀት ላይ",
+              "batch_id": "የማስገቢያ ባች",
+              "batch_number": "የባች ቁጥር",
+              "failed_title": "ማስገቢያው {status}",
+              "failed_description": "የዳታ ማስገቢያው ሊጠናቀቅ አልቻለም። ለተጨማሪ መረጃ የባች ዝርዝሩን ይመልከቱ።",
+              "statistics": {
+                "total": "ጠቅላላ",
+                "valid": "ትክክለኛ",
+                "processed": "የተሰሩ",
+                "failed": "ያልተሳኩ"
+              }
+            },
+            "statuses": {
+              "FAILED": "አልተሳካም",
+              "CANCELLED": "ተሰርዟል"
+            },
+            "status_messages": {
+              "validating": "ስርዓቱ የተጫኑ መዝገቦችን እያረጋገጠ ነው።",
+              "processing": "የተረጋገጡ መዝገቦች በራስ-ሰር እየተሰሩ ነው።",
+              "completed": "ሁሉም ትክክለኛ መዝገቦች ተሰርተው ተጠናቀዋል።",
+              "failed": "የዳታ ማስገቢያው ሊጠናቀቅ አልቻለም። የስህተት ዝርዝሩን ይመልከቱ።",
+              "cancelled": "ይህ የዳታ ማስገቢያ ተሰርዟል።",
+              "preparing": "የዳታ ማስገቢያው እየተዘጋጀ ነው።"
+            }
+          }
+    },
+
+
+
+  "administrative_units": {
+    "title": "የአስተዳደር ክፍሎች",
+    "description": "የከተማ፣ የክፍለ ከተማ እና የወረዳ አስተዳደራዊ መዋቅሮችን በአንድ ቦታ ያስተዳድሩ።",
+    "city": "ከተማ",
+    "subcity": "ክፍለ ከተማ",
+    "wereda": "ወረዳ",
+    "kebele": "ቀበሌ",
+    "name": "የክፍሉ ስም",
+    "code": "የክፍሉ ኮድ",
+    "level": "የአስተዳደር ደረጃ",
+    "parent": "የላይኛው አስተዳደር ክፍል",
+    "add_unit": "የአስተዳደር ክፍል ይጨምሩ",
+    "edit_unit": "የአስተዳደር ክፍል ያሻሽሉ",
+    "view_unit": "የአስተዳደር ክፍል ይመልከቱ",
+    "delete_unit": "የአስተዳደር ክፍል ይሰርዙ",
+    "search": "የአስተዳደር ክፍሎችን ይፈልጉ...",
+    "all_levels": "ሁሉም ደረጃዎች",
+    "select_level": "የአስተዳደር ደረጃ ይምረጡ",
+    "select_parent": "የላይኛውን ክፍል ይምረጡ",
+    "no_parent": "የላይኛ ክፍል የለውም (ከተማ)",
+    "status": "ሁኔታ",
+    "active": "ንቁ",
+    "inactive": "ንቁ ያልሆነ",
+    "hierarchy": "የአስተዳደር ተዋረድ",
+    "children": "የበታች ክፍሎች",
+    "messages": {
+      "created": "የአስተዳደር ክፍሉ በተሳካ ሁኔታ ተፈጥሯል።",
+      "updated": "የአስተዳደር ክፍሉ በተሳካ ሁኔታ ተሻሽሏል።",
+      "deleted": "የአስተዳደር ክፍሉ በተሳካ ሁኔታ ተሰርዟል።",
+      "no_units": "ምንም የአስተዳደር ክፍል አልተገኘም።",
+      "invalid_parent": "የተመረጠው የላይኛ ክፍል ለዚህ የአስተዳደር ደረጃ ተገቢ አይደለም።",
+      "cannot_delete": "ይህ ክፍል የበታች ክፍሎች ወይም ተያያዥ መዝገቦች ስላሉት ሊሰረዝ አይችልም።"
+    },
+    "information": {
+      "title": "የአስተዳደር መዋቅር",
+      "description": "ከተማ በርካታ ክፍለ ከተሞች ሊኖሯት ይችላሉ፤ እያንዳንዱ ክፍለ ከተማም በርካታ ወረዳዎች ሊኖሩት ይችላሉ። ሁሉም የአስተዳደር ደረጃዎች በአንድ የዳታቤዝ ሰንጠረዥ ውስጥ ይተዳደራሉ።"
+    }
+  },
+  "campaignPeriods": {
+    "title": "የዘመቻ ጊዜያት",
+    "description": "በየዓመቱ የነጋዴዎች ግንኙነት እና የክፍያ ሁኔታ የሚተዳደርበትን ጊዜ ያዘጋጁ።",
+    "create": "የዘመቻ ጊዜ ይፍጠሩ",
+    "edit": "የዘመቻ ጊዜ ያሻሽሉ",
+    "current": "የአሁኑ ጊዜ",
+    "year": "ዓመት",
+    "name": "የጊዜው ስም",
+    "start_date": "የመጀመሪያ ቀን",
+    "end_date": "የመጨረሻ ቀን",
+    "description_field": "መግለጫ",
+    "status": "የጊዜው ሁኔታ",
+    "statuses": {
+      "draft": "ረቂቅ",
+      "active": "ንቁ",
+      "completed": "ተጠናቋል",
+      "archived": "ወደ ማህደር የገባ"
+    },
+    "messages": {
+      "created": "የዘመቻ ጊዜው በተሳካ ሁኔታ ተፈጥሯል።",
+      "updated": "የዘመቻ ጊዜው በተሳካ ሁኔታ ተሻሽሏል።",
+      "activated": "የዘመቻ ጊዜው ንቁ ሆኗል።",
+      "completed": "የዘመቻ ጊዜው ተጠናቋል።",
+      "no_periods": "ምንም የዘመቻ ጊዜ አልተገኘም።"
+    },
+    "information": {
+      "title": "የዓመታዊ ጊዜ መረጃ",
+      "description": "አንድ ነጋዴ በአንድ ዓመታዊ የዘመቻ ጊዜ ውስጥ አንድ የክፍያ ሁኔታ መዝገብ ይኖረዋል። ይህ ሁኔታ በዚያ ዓመት ውስጥ ለሚካሄዱ ሁሉም ዘመቻዎች ተፈጻሚ ይሆናል።"
+    }
+  },
+  "campaigns": {
+    "title": "የኤስኤምኤስ ዘመቻዎች",
+    "description": "የመንግሥት የኤስኤምኤስ ግንኙነት ዘመቻዎችን ይፍጠሩ፣ ያስተዳድሩ እና ይከታተሉ።",
+    "create": "ዘመቻ ይፍጠሩ",
+    "edit": "ዘመቻ ያሻሽሉ",
+    "view": "ዘመቻ ይመልከቱ",
+    "delete": "ዘመቻ ይሰርዙ",
+    "duplicate": "ዘመቻውን ይድገሙ",
+    "send": "ዘመቻውን ይላኩ",
+    "schedule": "ዘመቻውን ያቅዱ",
+    "cancel": "ዘመቻውን ይሰርዙ",
+    "search": "ዘመቻዎችን ይፈልጉ...",
+    "clear_filters": "ማጣሪያዎችን ያጽዱ",
+    "fields": {
+      "name": "የዘመቻው ስም",
+      "code": "የዘመቻው ኮድ",
+      "type": "የዘመቻው ዓይነት",
+      "period": "የዘመቻ ጊዜ",
+      "subject": "ርዕስ",
+      "message": "የኤስኤምኤስ መልዕክት",
+      "description": "መግለጫ",
+      "start_date": "የመጀመሪያ ቀን",
+      "end_date": "የመጨረሻ ቀን",
+      "scheduled_at": "የታቀደበት ቀን እና ሰዓት",
+      "created_by": "የፈጠረው",
+      "target_recipients": "መልዕክቱን የሚቀበሉ"
+    },
+    "types": {
+      "announcement": "ማስታወቂያ",
+      "reminder": "ማስታወሻ",
+      "deadline": "የመጨረሻ ቀን ማሳሰቢያ",
+      "penalty": "የቅጣት ማሳወቂያ"
+    },
+    "statuses": {
+      "draft": "ረቂቅ",
+      "scheduled": "በመርሐግብር የተያዘ",
+      "queued": "በመላኪያ ወረፋ ላይ",
+      "processing": "በሂደት ላይ",
+      "sending": "በመላክ ላይ",
+      "completed": "ተጠናቋል",
+      "partially_completed": "በከፊል ተጠናቋል",
+      "failed": "አልተሳካም",
+      "cancelled": "ተሰርዟል"
+    },
+    "recipients": {
+      "title": "የዘመቻ መልዕክት ተቀባዮች",
+      "description": "ይህንን መልዕክት መቀበል ያለባቸውን ነጋዴዎች ይምረጡ።",
+      "all_traders": "ሁሉንም መስፈርቱን የሚያሟሉ ነጋዴዎች",
+      "by_location": "በአስተዳደር ክፍል ያጣሩ",
+      "by_license_status": "በንግድ ፈቃድ ሁኔታ ያጣሩ",
+      "by_payment_status": "በክፍያ ሁኔታ ያጣሩ",
+      "paid": "ከፍሏል",
+      "unpaid": "አልከፈለም",
+      "excluded": "ከተቀባዮች የተወገዱ",
+      "selected": "የተመረጡ ተቀባዮች",
+      "total": "ጠቅላላ ተቀባዮች",
+      "search": "ተቀባዮችን ይፈልጉ...",
+      "empty": "በተመረጡት መስፈርቶች ምንም ተቀባይ አልተገኘም።"
+    },
+    "statistics": {
+      "total_recipients": "ጠቅላላ ተቀባዮች",
+      "submitted": "ወደ አቅራቢው የተላኩ",
+      "delivered": "የደረሱ",
+      "pending": "በመጠባበቅ ላይ",
+      "failed": "ያልተሳኩ",
+      "delivery_rate": "የማድረስ መጠን"
+    },
+    "messages": {
+      "created": "ዘመቻው በተሳካ ሁኔታ ተፈጥሯል።",
+      "updated": "ዘመቻው በተሳካ ሁኔታ ተሻሽሏል።",
+      "scheduled": "ዘመቻው በተሳካ ሁኔታ በመርሐግብር ተይዟል።",
+      "sent": "ዘመቻው እንዲላክ ወደ ስርዓቱ ተላልፏል።",
+      "cancelled": "ዘመቻው በተሳካ ሁኔታ ተሰርዟል።",
+      "no_campaigns": "ምንም ዘመቻ አልተገኘም።",
+      "message_required": "የኤስኤምኤስ መልዕክት ያስፈልጋል።",
+      "no_recipients": "እባክዎ ቢያንስ አንድ ተቀባይ ይምረጡ።",
+      "cannot_edit": "ይህ ዘመቻ ከዚህ በኋላ ሊሻሻል አይችልም።",
+      "send_confirmation": "ይህንን ዘመቻ ለተመረጡት ተቀባዮች መላክ እርግጠኛ ነዎት?"
+    },
+    "information": {
+      "title": "ስለ ዘመቻው መረጃ",
+      "description": "ዘመቻ የግንኙነት መሣሪያ ነው። የክፍያ ሁኔታ በተለየ ሁኔታ በተፈቀደላቸው ሠራተኞች ብቻ ይሻሻላል፤ የኤስኤምኤስ ማድረስ የክፍያ መፈጸምን በራስ-ሰር አያረጋግጥም።"
+    }
+  },
+  "paymentStatuses": {
+    "title": "የነጋዴዎች የክፍያ ሁኔታ አስተዳደር",
+    "description": "ለአንድ የዘመቻ ጊዜ በእጅ የተረጋገጠውን የነጋዴዎች የክፍያ ሁኔታ ያስተዳድሩ።",
+    "search": "የንግድ ስም ወይም TIN ይፈልጉ...",
+    "period": "የዘመቻ ጊዜ",
+    "status": "የክፍያ ሁኔታ",
+    "mark_paid": "ከፍሏል ብለው ይመዝግቡ",
+    "mark_unpaid": "አልከፈለም ብለው ይመዝግቡ",
+    "paid_at": "ከፍሏል ተብሎ የተመዘገበበት ጊዜ",
+    "marked_by": "ያረጋገጠው",
+    "notes": "የአስተዳደር ማስታወሻ",
+    "statuses": {
+      "paid": "ከፍሏል",
+      "unpaid": "አልከፈለም",
+      "not_recorded": "አልተመዘገበም"
+    },
+    "messages": {
+      "updated": "የነጋዴው የክፍያ ሁኔታ በተሳካ ሁኔታ ተሻሽሏል።",
+      "paid": "ነጋዴው ከፍሏል ተብሎ ተመዝግቧል።",
+      "unpaid": "ነጋዴው አልከፈለም ተብሎ ተመዝግቧል።",
+      "no_records": "ምንም የክፍያ ሁኔታ መዝገብ አልተገኘም።",
+      "confirmation": "ይህንን ሁኔታ ከማሻሻልዎ በፊት የነጋዴው ክፍያ መፈጸሙን ያረጋግጡ።"
+    },
+    "information": {
+      "title": "በእጅ የሚመዘገብ የክፍያ ሁኔታ",
+      "description": "ይህ ስርዓት ክፍያ አይፈጽምም ወይም ክፍያን በራሱ አያረጋግጥም። ፈቃድ ያላቸው ሠራተኞች በመንግሥት መዝገቦች መሠረት የክፍያ ሁኔታን በእጅ ያሻሽላሉ። ይህ ሁኔታ በተመረጠው ዓመታዊ የዘመቻ ጊዜ ውስጥ ለሚካሄዱ ሁሉም ዘመቻዎች ተፈጻሚ ይሆናል።"
+    }
+  },
+  "templates": {
+    "title": "የኤስኤምኤስ መልዕክት አብነቶች",
+    "description": "እንደገና ለመጠቀም የሚያስችሉ የኤስኤምኤስ መልዕክት አብነቶችን ይፍጠሩ እና ያስተዳድሩ።",
+    "create": "አብነት ይፍጠሩ",
+    "edit": "አብነት ያሻሽሉ",
+    "delete": "አብነት ይሰርዙ",
+    "preview": "መልዕክቱን አስቀድመው ይመልከቱ",
+    "fields": {
+      "name": "የአብነቱ ስም",
+      "code": "የአብነቱ ኮድ",
+      "type": "የአብነቱ ዓይነት",
+      "message": "የመልዕክቱ ይዘት",
+      "description": "መግለጫ",
+      "language": "ቋንቋ",
+      "is_active": "ንቁ ነው"
+    },
+    "variables": {
+      "title": "መጠቀም የሚችሏቸው ተለዋዋጮች",
+      "description": "መልዕክቱን ለግል ለማድረግ የሚደገፉ ቦታ የሚተኩ ምልክቶችን ይጠቀሙ።",
+      "trader_name": "የነጋዴ ስም",
+      "business_name": "የንግድ ስም",
+      "tin": "የግብር መለያ ቁጥር",
+      "phone_number": "ስልክ ቁጥር",
+      "campaign_period": "የዘመቻ ጊዜ",
+      "deadline": "የመጨረሻ ቀን"
+    },
+    "messages": {
+      "created": "የኤስኤምኤስ አብነቱ በተሳካ ሁኔታ ተፈጥሯል።",
+      "updated": "የኤስኤምኤስ አብነቱ በተሳካ ሁኔታ ተሻሽሏል።",
+      "deleted": "የኤስኤምኤስ አብነቱ በተሳካ ሁኔታ ተሰርዟል።",
+      "no_templates": "ምንም የኤስኤምኤስ አብነት አልተገኘም።"
+    }
+  },
+  "schedules": {
+    "title": "በመርሐግብር የተያዙ መልዕክቶች",
+    "description": "የኤስኤምኤስ ዘመቻዎችን እና የግንኙነት ሥራዎችን ያቅዱ እና ያስተዳድሩ።",
+    "create": "መርሐግብር ይፍጠሩ",
+    "edit": "መርሐግብር ያሻሽሉ",
+    "schedule_now": "ዘመቻውን ያቅዱ",
+    "scheduled_at": "የታቀደበት ቀን እና ሰዓት",
+    "timezone": "የሰዓት ሰቅ",
+    "status": "የመርሐግብር ሁኔታ",
+    "statuses": {
+      "pending": "በመጠባበቅ ላይ",
+      "scheduled": "በመርሐግብር የተያዘ",
+      "processing": "በሂደት ላይ",
+      "completed": "ተጠናቋል",
+      "failed": "አልተሳካም",
+      "cancelled": "ተሰርዟል"
+    },
+    "messages": {
+      "created": "መርሐግብሩ በተሳካ ሁኔታ ተፈጥሯል።",
+      "updated": "መርሐግብሩ በተሳካ ሁኔታ ተሻሽሏል።",
+      "cancelled": "መርሐግብሩ በተሳካ ሁኔታ ተሰርዟል።",
+      "no_schedules": "ምንም በመርሐግብር የተያዘ መልዕክት አልተገኘም።"
+    }
+  },
+  "delivery": {
+    "title": "የኤስኤምኤስ ማድረስ ክትትል",
+    "description": "ወደ ኤስኤምኤስ አቅራቢው የተላኩ መልዕክቶችን፣ የማድረስ ማረጋገጫዎችን እና ያልተሳኩ መልዕክቶችን ይከታተሉ።",
+    "search": "ስልክ ቁጥር፣ ነጋዴ ወይም መልዕክት ይፈልጉ...",
+    "refresh": "ሁኔታውን ያድሱ",
+    "export": "የማድረስ መዝገቦችን ያውጡ",
+    "fields": {
+      "trader": "ነጋዴ",
+      "phone_number": "የተቀባዩ ስልክ",
+      "message": "መልዕክት",
+      "campaign": "ዘመቻ",
+      "gateway_reference": "የኤስኤምኤስ አቅራቢ ማጣቀሻ ቁጥር",
+      "submitted_at": "ወደ አቅራቢው የተላከበት ጊዜ",
+      "delivered_at": "የደረሰበት ጊዜ",
+      "status": "የማድረስ ሁኔታ",
+      "failure_reason": "ያልተሳካበት ምክንያት"
+    },
+    "statuses": {
+      "queued": "በመላኪያ ወረፋ ላይ",
+      "submitted": "ወደ አቅራቢው ተልኳል",
+      "delivered": "ደርሷል",
+      "failed": "አልተሳካም",
+      "rejected": "ውድቅ ተደርጓል",
+      "unknown": "ያልታወቀ"
+    },
+    "statistics": {
+      "total": "ጠቅላላ መልዕክቶች",
+      "queued": "በወረፋ ላይ ያሉ",
+      "submitted": "ወደ አቅራቢው የተላኩ",
+      "delivered": "የደረሱ",
+      "failed": "ያልተሳኩ",
+      "delivery_rate": "የማድረስ መጠን"
+    },
+    "messages": {
+      "no_logs": "ምንም የማድረስ መዝገብ አልተገኘም።",
+      "refresh_success": "የማድረስ ሁኔታው በተሳካ ሁኔታ ታድሷል።",
+      "refresh_failed": "የማድረስ ሁኔታውን ማደስ አልተቻለም።"
+    },
+    "information": {
+      "title": "ወደ አቅራቢው መላክ እና ማድረስ",
+      "description": "መልዕክት ወደ ኤስኤምኤስ አቅራቢው ተልኳል ማለት አቅራቢው ተቀብሎታል ማለት ነው። መልዕክት ደርሷል ማለት ደግሞ የማድረስ ማረጋገጫ ተገኝቷል ማለት ነው። እነዚህ ሁለት ሁኔታዎች የተለያዩ ናቸው።"
+    }
+  },
+  "reports": {
+    "title": "ሪፖርቶች",
+    "description": "የነጋዴዎችን መዝገቦች፣ የዘመቻ እንቅስቃሴ፣ የክፍያ ሁኔታ እና የኤስኤምኤስ ማድረስ አፈጻጸም ይተንትኑ።",
+    "report_directory": "የሪፖርቶች ዝርዝር",
+    "search_reports": "ሪፖርቶችን ይፈልጉ...",
+    "clear_filters": "ማጣሪያዎችን ያጽዱ",
+    "view_report": "ሪፖርቱን ይመልከቱ",
+    "export_report": "ሪፖርቱን ያውጡ",
+    "all_reports": "ሁሉም ሪፖርቶች",
+    "traders": "ነጋዴዎች",
+    "campaigns": "ዘመቻዎች",
+    "communication": "ግንኙነት",
+    "administration": "አስተዳደር",
+    "trader_report": "የነጋዴዎች ሪፖርት",
+    "trader_report_description": "የተመዘገቡ ነጋዴዎችን፣ የንግድ መረጃዎችን፣ የፈቃድ ሁኔታን እና የአስተዳደር ክፍሎች ስርጭትን ይመልከቱ።",
+    "campaign_report": "የዘመቻ አፈጻጸም ሪፖርት",
+    "campaign_report_description": "የዘመቻ እንቅስቃሴን፣ ተቀባዮችን፣ ወደ አቅራቢው የተላኩ መልዕክቶችን እና የማድረስ አፈጻጸምን ይተንትኑ።",
+    "delivery_report": "የኤስኤምኤስ ማድረስ ሪፖርት",
+    "delivery_report_description": "ወደ አቅራቢው የተላኩ፣ የደረሱ፣ በመጠባበቅ ላይ ያሉ እና ያልተሳኩ መልዕክቶችን ይመልከቱ።",
+    "payment_status_report": "የነጋዴዎች የክፍያ ሁኔታ ሪፖርት",
+    "payment_status_report_description": "ለተመረጠው የዘመቻ ጊዜ በእጅ የተመዘገበውን የነጋዴዎች የክፍያ ሁኔታ ይመልከቱ።",
+    "administrative_report": "የአስተዳደር ክፍሎች ስርጭት ሪፖርት",
+    "administrative_report_description": "በከተማ፣ በክፍለ ከተማ እና በወረዳ ያለውን የነጋዴዎች ስርጭት እና የግንኙነት እንቅስቃሴ ይተንትኑ።",
+    "import_report": "የነጋዴዎች መረጃ ማስገባት ሪፖርት",
+    "import_report_description": "የነጋዴዎች መረጃ ማስገባትን፣ የማረጋገጫ ውጤቶችን፣ በተሳካ ሁኔታ የገቡ እና ውድቅ የተደረጉ መዝገቦችን ይመልከቱ።",
+    "audit_report": "የክትትል እንቅስቃሴ ሪፖርት",
+    "audit_report_description": "አስፈላጊ የአስተዳደር ተግባራትን እና የስርዓቱን እንቅስቃሴዎች ይመልከቱ።",
+    "no_reports_found": "ሪፖርት አልተገኘም",
+    "no_reports_found_description": "ከፍለጋው ወይም ከተመረጠው ምድብ ጋር የሚዛመድ ሪፖርት የለም። እባክዎ ሌላ የፍለጋ ቃል ይጠቀሙ ወይም ማጣሪያዎቹን ያጽዱ።"
+  },
+  "users": {
+    "title": "የተጠቃሚዎች አስተዳደር",
+    "description": "የስርዓቱን ተጠቃሚዎች እና የአስተዳደር ፈቃዶቻቸውን ያስተዳድሩ።",
+    "create": "ተጠቃሚ ይፍጠሩ",
+    "edit": "ተጠቃሚ ያሻሽሉ",
+    "view": "ተጠቃሚን ይመልከቱ",
+    "delete": "ተጠቃሚን ይሰርዙ",
+    "search": "ተጠቃሚዎችን ይፈልጉ...",
+    "fields": {
+      "name": "ሙሉ ስም",
+      "email": "የኢሜይል አድራሻ",
+      "phone": "ስልክ ቁጥር",
+      "role": "የተመደበ ሚና",
+      "administrative_unit": "የአስተዳደር ክፍል",
+      "status": "የመለያ ሁኔታ",
+      "last_login": "የመጨረሻ መግቢያ"
+    },
+    "statuses": {
+      "active": "ንቁ",
+      "inactive": "ንቁ ያልሆነ",
+      "suspended": "ለጊዜው የታገደ",
+      "blocked": "የታገደ"
+    },
+    "messages": {
+      "created": "ተጠቃሚው በተሳካ ሁኔታ ተፈጥሯል።",
+      "updated": "ተጠቃሚው በተሳካ ሁኔታ ተሻሽሏል።",
+      "deleted": "ተጠቃሚው በተሳካ ሁኔታ ተሰርዟል።",
+      "no_users": "ምንም ተጠቃሚ አልተገኘም።"
+    }
+  },
+  "roles": {
+    "title": "የሚናዎች አስተዳደር",
+    "description": "የተጠቃሚዎችን ሚናዎች እና ፈቃዶቻቸውን ያስተዳድሩ።",
+    "create": "ሚና ይፍጠሩ",
+    "edit": "ሚና ያሻሽሉ",
+    "delete": "ሚና ይሰርዙ",
+    "name": "የሚና ስም",
+    "description_field": "መግለጫ",
+    "permissions": "የተመደቡ ፈቃዶች",
+    "assign_permissions": "ፈቃዶችን ይመድቡ",
+    "messages": {
+      "created": "ሚናው በተሳካ ሁኔታ ተፈጥሯል።",
+      "updated": "ሚናው በተሳካ ሁኔታ ተሻሽሏል።",
+      "deleted": "ሚናው በተሳካ ሁኔታ ተሰርዟል።",
+      "no_roles": "ምንም ሚና አልተገኘም።"
+    }
+  },
+  "settings": {
+    "title": "የስርዓት ቅንብሮች",
+    "description": "የስርዓቱን አማራጮች እና የግንኙነት ቅንብሮችን ያስተዳድሩ።",
+    "general": {
+      "title": "አጠቃላይ ቅንብሮች",
+      "description": "የስርዓቱን መሠረታዊ መረጃዎች ያስተዳድሩ።",
+      "system_name": "የስርዓቱ ስም",
+      "organization": "ድርጅት",
+      "timezone": "የሰዓት ሰቅ",
+      "default_language": "ነባሪ ቋንቋ"
+    },
+    "sms_gateway": {
+      "title": "የኤስኤምኤስ አቅራቢ ቅንብሮች",
+      "description": "ከውጭ የኤስኤምኤስ አቅራቢ ጋር ያለውን ግንኙነት ያዋቅሩ።",
+      "provider": "የኤስኤምኤስ አገልግሎት አቅራቢ",
+      "base_url": "የአቅራቢው URL",
+      "sender_id": "የመላኪያ መለያ ስም",
+      "username": "የአቅራቢው የተጠቃሚ ስም",
+      "password": "የአቅራቢው የይለፍ ቃል",
+      "connection_status": "የግንኙነት ሁኔታ",
+      "test_connection": "ግንኙነቱን ይሞክሩ",
+      "connected": "ተገናኝቷል",
+      "disconnected": "ግንኙነቱ ተቋርጧል",
+      "testing": "ግንኙነቱን በመሞከር ላይ..."
+    },
+    "messages": {
+      "saved": "ቅንብሮቹ በተሳካ ሁኔታ ተቀምጠዋል።",
+      "save_failed": "ቅንብሮቹን ማስቀመጥ አልተቻለም።",
+      "connection_success": "ከኤስኤምኤስ አቅራቢው ጋር ግንኙነት ተሳክቷል።",
+      "connection_failed": "ከኤስኤምኤስ አቅራቢው ጋር መገናኘት አልተቻለም።"
+    }
+  },
+  "auditLogs": {
+    "title": "የኦዲት መዝገቦች",
+    "description": "የተጠቃሚዎችን ተግባራት እና አስፈላጊ የስርዓት እንቅስቃሴዎችን ይመልከቱ።",
+    "search": "የኦዲት መዝገቦችን ይፈልጉ...",
+    "fields": {
+      "user": "ተጠቃሚ",
+      "action": "ተግባር",
+      "module": "የስርዓት ክፍል",
+      "description": "መግለጫ",
+      "ip_address": "የIP አድራሻ",
+      "timestamp": "ቀን እና ሰዓት",
+      "old_values": "የቀድሞ እሴቶች",
+      "new_values": "አዲስ እሴቶች"
+    },
+    "messages": {
+      "no_logs": "ምንም የኦዲት መዝገብ አልተገኘም።"
+    }
+  },
+  "profile": {
+    "title": "የእኔ መገለጫ",
+    "description": "የመለያዎን መረጃ ይመልከቱ እና ያሻሽሉ።",
+    "personal_information": "የግል መረጃ",
+    "change_password": "የይለፍ ቃል ይቀይሩ",
+    "name": "ሙሉ ስም",
+    "email": "የኢሜይል አድራሻ",
+    "phone": "ስልክ ቁጥር",
+    "role": "ሚና",
+    "administrative_unit": "የአስተዳደር ክፍል",
+    "current_password": "የአሁኑ የይለፍ ቃል",
+    "new_password": "አዲስ የይለፍ ቃል",
+    "confirm_password": "አዲሱን የይለፍ ቃል ያረጋግጡ",
+    "update_profile": "መገለጫን ያሻሽሉ",
+    "update_password": "የይለፍ ቃልን ያሻሽሉ",
+    "messages": {
+      "profile_updated": "መገለጫው በተሳካ ሁኔታ ተሻሽሏል።",
+      "password_updated": "የይለፍ ቃሉ በተሳካ ሁኔታ ተሻሽሏል።",
+      "password_mismatch": "የማረጋገጫው የይለፍ ቃል ከአዲሱ የይለፍ ቃል ጋር አይዛመድም።"
+    }
+  },
+  "common": {
+    "actions": "ተግባራት",
+    "search": "ፈልግ",
+    "filter": "አጣራ",
+    "filters": "ማጣሪያዎች",
+    "apply_filters": "ማጣሪያዎችን ተግብር",
+    "clear": "አጽዳ",
+    "reset": "ወደ ቀድሞው መልስ",
+    "save": "አስቀምጥ",
+    "saving": "በማስቀመጥ ላይ...",
+    "cancel": "ሰርዝ",
+    "close": "ዝጋ",
+    "confirm": "አረጋግጥ",
+    "delete": "ሰርዝ",
+    "edit": "አሻሽል",
+    "view": "ተመልከት",
+    "create": "ፍጠር",
+    "update": "አሻሽል",
+    "submit": "አስገባ",
+    "export": "አውጣ",
+    "import": "አስገባ",
+    "download": "አውርድ",
+    "upload": "ጫን",
+    "refresh": "አድስ",
+    "loading": "በመጫን ላይ...",
+    "processing": "በማስኬድ ላይ...",
+    "no_data": "ምንም መረጃ የለም።",
+    "no_results": "ምንም ውጤት አልተገኘም።",
+    "select_option": "አማራጭ ይምረጡ",
+    "select_date": "ቀን ይምረጡ",
+    "all": "ሁሉም",
+    "yes": "አዎ",
+    "no": "አይ",
+    "enabled": "ነቅቷል",
+    "disabled": "ተሰናክሏል",
+    "active": "ንቁ",
+    "inactive": "ንቁ ያልሆነ",
+    "success": "ተሳክቷል",
+    "error": "ስህተት",
+    "warning": "ማስጠንቀቂያ",
+    "information": "መረጃ",
+    "required": "አስፈላጊ",
+    "optional": "አማራጭ",
+    "from": "ከ",
+    "to": "እስከ",
+    "date": "ቀን",
+    "time": "ሰዓት",
+    "status": "ሁኔታ",
+    "description": "መግለጫ",
+    "name": "ስም",
+    "total": "ጠቅላላ",
+    "previous": "የቀድሞ",
+    "next": "ቀጣይ",
+    "page": "ገጽ",
+    "of": "ከ",
+    "showing": "ከ{total} መዝገቦች {from}–{to} እየታዩ ነው",
+    "select_all": "ሁሉንም ምረጥ",
+    "selected": "{count} ተመርጠዋል",
+    "copy": "ቅዳ",
+    "copied": "ወደ ቅንጥብ ሰሌዳ ተቀድቷል።",
+    "back": "ተመለስ",
+    "continue": "ቀጥል",
+    "details": "ዝርዝር መረጃ",
+    "more": "ተጨማሪ",
+    "less": "ያነሰ",
+    "unknown": "ያልታወቀ"
+  },
+  "validation": {
+    "required": "{field} አስፈላጊ ነው።",
+    "email": "እባክዎ ትክክለኛ የኢሜይል አድራሻ ያስገቡ።",
+    "min_length": "{field} ቢያንስ {min} ቁምፊዎች ሊኖሩት ይገባል።",
+    "max_length": "{field} {max} ቁምፊዎችን ማለፍ የለበትም።",
+    "invalid_phone": "እባክዎ ትክክለኛ ስልክ ቁጥር ያስገቡ።",
+    "invalid_tin": "እባክዎ ትክክለኛ የTIN ቁጥር ያስገቡ።",
+    "password_mismatch": "የይለፍ ቃሉ ማረጋገጫ አይዛመድም።",
+    "invalid_date_range": "የመጨረሻው ቀን ከመጀመሪያው ቀን በኋላ መሆን አለበት።",
+    "file_required": "እባክዎ ፋይል ይምረጡ።",
+    "invalid_file": "የተመረጠው የፋይል ዓይነት አይደገፍም።"
+  },
+  "errors": {
+    "general": "ስህተት ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።",
+    "network": "ከሰርቨሩ ጋር መገናኘት አልተቻለም። የኢንተርኔት ግንኙነትዎን ያረጋግጡ።",
+    "unauthorized": "ይህንን ተግባር ለመፈጸም ፈቃድ የለዎትም።",
+    "forbidden": "ይህንን ሀብት ለመድረስ ፈቃድ የለዎትም።",
+    "not_found": "የተፈለገው መረጃ አልተገኘም።",
+    "server": "በሰርቨሩ ላይ ስህተት ተፈጥሯል። እባክዎ ቆይተው እንደገና ይሞክሩ።",
+    "session_expired": "የመግቢያ ጊዜዎ አብቅቷል። እባክዎ እንደገና ይግቡ።",
+    "validation": "እባክዎ ያስገቡትን መረጃ ያስተካክሉ።",
+    "duplicate": "ይህ መዝገብ አስቀድሞ አለ።"
+  }
+}
