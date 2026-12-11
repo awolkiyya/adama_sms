@@ -47,10 +47,13 @@ ENV TZ=Africa/Addis_Ababa
 RUN addgroup --system --gid 1001 nodejs \
     && adduser --system --uid 1001 nextjs
 
+# Public assets
 COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 
+# Next.js standalone server
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 
+# Static assets
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 
 USER nextjs

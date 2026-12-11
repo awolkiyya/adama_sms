@@ -2,6 +2,7 @@
 services:
   app:
     image: ${IMAGE:?IMAGE is required}
+    container_name: adama-trade-sms-web
     restart: unless-stopped
 
     environment:
@@ -10,8 +11,13 @@ services:
       PORT: 3000
       TZ: ${TZ:-Africa/Addis_Ababa}
 
-    expose:
-      - "3000"
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:?NEXT_PUBLIC_API_URL is required}
+      NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:?NEXT_PUBLIC_APP_URL is required}
+
+    # Only allow Nginx on this server to access Next.js.
+    # Public users access the application through Nginx on port 80.
+    ports:
+      - "127.0.0.1:3000:3000"
 
     healthcheck:
       test:
@@ -34,4 +40,6 @@ services:
       - app-network
 
 networks:
-  app-network: {}
+  app-network:
+    name: adama-trade-sms-network
+    driver: bridge
