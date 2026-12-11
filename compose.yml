@@ -4,6 +4,13 @@ services:
   # NEXT.JS APPLICATION
   # ==================================================
   app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:?NEXT_PUBLIC_API_URL is required}
+        NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:?NEXT_PUBLIC_APP_URL is required}
+
     image: ${IMAGE:?IMAGE is required}
     container_name: adama-trade-sms-web
     restart: unless-stopped
