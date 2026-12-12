@@ -1,5 +1,7 @@
+
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 
 import {
@@ -7,6 +9,7 @@ import {
   UserCheck,
   CircleDollarSign,
   MessageSquare,
+  ArrowUpRight,
 } from "lucide-react";
 
 import { Card, CardContent } from "@/components/ui/card";
@@ -18,6 +21,104 @@ interface DashboardStatsProps {
 }
 
 const numberFormatter = new Intl.NumberFormat("en-US");
+const ANIMATION_DURATION = 900;
+
+function AnimatedNumber({ value }: { value: number }) {
+  const [displayValue, setDisplayValue] = useState(0);
+
+  const previousValue = useRef(0);
+  const animationFrame = useRef<number | null>(null);
+
+  useEffect(() => {
+    const startValue = previousValue.current;
+    const endValue = Number.isFinite(value) ? value : 0;
+
+    if (animationFrame.current !== null) {
+      cancelAnimationFrame(animationFrame.current);
+      animationFrame.current = null;
+    }
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (prefersReducedMotion || startValue === endValue) {
+      setDisplayValue(endValue);
+      previousValue.current = endValue;
+      return;
+    }
+
+    let startTime: number | null = null;
+
+    const animate = (timestamp: number) => {
+      if (startTime === null) {
+        startTime = timestamp;
+      }
+
+      const progress = Math.min(
+        (timestamp - startTime) / ANIMATION_DURATION,
+        1
+      );
+
+      const easedProgress = 1 - Math.pow(1 - progress, 3);
+
+      const currentValue =
+        startValue + (endValue - startValue) * easedProgress;
+
+      setDisplayValue(Math.round(currentValue));
+
+      if (progress < 1) {
+        animationFrame.current = requestAnimationFrame(animate);
+      } else {
+        setDisplayValue(endValue);
+        previousValue.current = endValue;
+        animationFrame.current = null;
+      }
+    };
+
+    animationFrame.current = requestAnimationFrame(animate);
+
+    return () => {
+      if (animationFrame.current !== null) {
+        cancelAnimationFrame(animationFrame.current);
+        animationFrame.current = null;
+      }
+    };
+  }, [value]);
+
+  return (
+    <span className="tabular-nums">
+      {numberFormatter.format(displayValue)}
+    </span>
+  );
+}
+
+const statStyles = [
+  {
+    icon: Users,
+    iconColor: "text-blue-600 dark:text-blue-400",
+    iconBackground: "bg-blue-50 dark:bg-blue-500/10",
+    accent: "bg-blue-500",
+  },
+  {
+    icon: UserCheck,
+    iconColor: "text-violet-600 dark:text-violet-400",
+    iconBackground: "bg-violet-50 dark:bg-violet-500/10",
+    accent: "bg-violet-500",
+  },
+  {
+    icon: CircleDollarSign,
+    iconColor: "text-emerald-600 dark:text-emerald-400",
+    iconBackground: "bg-emerald-50 dark:bg-emerald-500/10",
+    accent: "bg-emerald-500",
+  },
+  {
+    icon: MessageSquare,
+    iconColor: "text-amber-600 dark:text-amber-400",
+    iconBackground: "bg-amber-50 dark:bg-amber-500/10",
+    accent: "bg-amber-500",
+  },
+];
 
 export function DashboardStats({
   statistics,
@@ -30,57 +131,69 @@ export function DashboardStats({
       title: t("cards.total_traders"),
       value: statistics?.total_traders ?? 0,
       description: t("cards.total_traders_description"),
-      icon: Users,
     },
     {
       title: t("cards.annual_traders"),
       value: statistics?.annual_traders ?? 0,
       description: t("cards.annual_traders_description"),
-      icon: UserCheck,
     },
     {
       title: t("cards.paid_traders"),
       value: statistics?.paid_traders ?? 0,
       description: t("cards.paid_traders_description"),
-      icon: CircleDollarSign,
     },
     {
       title: t("cards.messages_sent"),
       value: statistics?.sms_submitted ?? 0,
       description: t("cards.messages_sent_description"),
-      icon: MessageSquare,
     },
   ];
 
   return (
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      {stats.map((stat) => {
-        const Icon = stat.icon;
+      {stats.map((stat, index) => {
+        const style = statStyles[index];
+        const Icon = style.icon;
 
         return (
-          <Card key={stat.title}>
-            <CardContent className="flex items-start justify-between p-5">
-              <div className="min-w-0 space-y-2">
-                <p className="text-sm text-muted-foreground">
+          <Card
+            key={stat.title}
+            className="group relative overflow-hidden border-border/70 bg-card shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-border hover:shadow-md"
+          >
+            <CardContent className="relative p-5">
+              {/* Header */}
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-sm font-medium text-muted-foreground">
                   {stat.title}
                 </p>
 
+                <div
+                  className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${style.iconBackground}`}
+                >
+                  <Icon className={`size-5 ${style.iconColor}`} />
+                </div>
+              </div>
+
+              {/* Main statistic */}
+              <div className="mt-5">
                 {isLoading ? (
-                  <div className="h-8 w-28 animate-pulse rounded-md bg-muted" />
+                  <div className="h-9 w-32 animate-pulse rounded-md bg-muted" />
                 ) : (
-                  <p className="text-2xl font-semibold tracking-tight tabular-nums">
-                    {numberFormatter.format(stat.value)}
+                  <p className="text-3xl font-bold tracking-tight text-foreground sm:text-[2rem]">
+                    <AnimatedNumber value={stat.value} />
                   </p>
                 )}
 
-                <p className="text-xs text-muted-foreground">
-                  {stat.description}
+                <p className="mt-2 flex items-center gap-1.5 text-xs leading-relaxed text-muted-foreground">
+                  <ArrowUpRight className="size-3.5 shrink-0 opacity-60" />
+                  <span>{stat.description}</span>
                 </p>
               </div>
 
-              <div className="shrink-0 rounded-md bg-muted p-2">
-                <Icon className="h-5 w-5 text-muted-foreground" />
-              </div>
+              {/* Bottom accent */}
+              <div
+                className={`absolute bottom-0 left-0 h-[3px] w-0 ${style.accent} transition-all duration-300 group-hover:w-full`}
+              />
             </CardContent>
           </Card>
         );

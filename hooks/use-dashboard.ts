@@ -41,9 +41,20 @@ export function useDashboard(filters: DashboardFilters = {}) {
       return response.data;
     },
 
-    staleTime: 60 * 1000,
+    // Automatically refresh dashboard information.
+    refetchInterval: 15 * 1000,
 
+    // Do not poll while the browser tab is in the background.
+    refetchIntervalInBackground: false,
+
+    // Consider data fresh for 10 seconds.
+    staleTime: 10 * 1000,
+
+    // Refresh when the user returns to the dashboard.
     refetchOnWindowFocus: true,
+
+    // Refresh when network connectivity returns.
+    refetchOnReconnect: true,
 
     retry: 1,
   });

@@ -1,19 +1,7 @@
-
 "use client";
 
-import { useMemo, useState } from "react";
-
-import {
-  AlertCircle,
-  Check,
-  Info,
-  Loader2,
-  Pencil,
-  Plus,
-  RefreshCw,
-  Trash2,
-  X,
-} from "lucide-react";
+import { useState } from "react";
+import { Loader2, Pencil, Plus, Trash2, X } from "lucide-react";
 
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -34,168 +22,45 @@ import type {
   NotificationTimingType,
 } from "@/types/notification-setting";
 
-/* -------------------------------------------------------------------------- */
-/* Types & constants                                                          */
-/* -------------------------------------------------------------------------- */
+const MAX_TIMES = 10;
 
-type RuleFormState = {
+const SECTIONS: {
+  type: NotificationType;
+  title: string;
+  description: string;
+}[] = [
+  {
+    type: "PAYMENT_REMINDER",
+    title: "Payment reminders",
+    description: "Sent to unpaid traders before the payment deadline.",
+  },
+  {
+    type: "PENALTY_NOTICE",
+    title: "Penalty notifications",
+    description: "Sent to verified traders after the payment deadline.",
+  },
+];
+
+type FormState = {
+  id: number | null; // null means a new rule
+  type: NotificationType;
   name: string;
-  notification_type: NotificationType;
-  days_offset: number;
+  days: string;
+  times: string[];
 };
-
-const EMPTY_RULE: RuleFormState = {
-  name: "",
-  notification_type: "PAYMENT_REMINDER",
-  days_offset: 1,
-};
-
-const selectClass =
-  "h-10 w-full rounded-md border border-input bg-background px-3 text-sm outline-none focus:ring-2 focus:ring-ring";
 
 function getTiming(type: NotificationType): NotificationTimingType {
   return type === "PAYMENT_REMINDER" ? "BEFORE" : "AFTER";
 }
 
-function formatRuleTiming(rule: {
-  days_offset: number;
-  timing_type: NotificationTimingType;
-}) {
-  const unit = rule.days_offset === 1 ? "day" : "days";
-  const direction = rule.timing_type === "BEFORE" ? "before" : "after";
-
-  return `${rule.days_offset} ${unit} ${direction} payment deadline`;
+function getErrorMessage(error: unknown) {
+  return error instanceof Error
+    ? error.message
+    : "Something went wrong. Please try again.";
 }
-
-function getRuleTypeDescription(type: NotificationType) {
-  return type === "PAYMENT_REMINDER"
-    ? "Sent to active traders whose payment status is UNPAID."
-    : "Sent only to traders whose penalty eligibility has been verified.";
-}
-
-function getErrorMessage(error: unknown): string {
-  if (error instanceof Error) {
-    return error.message;
-  }
-
-  return "Something went wrong. Please try again.";
-}
-
-/* -------------------------------------------------------------------------- */
-/* Schedule timeline                                                          */
-/* -------------------------------------------------------------------------- */
-
-function ScheduleTimeline({
-  rules,
-}: {
-  rules: NotificationSetting[];
-}) {
-  const active = rules.filter((rule) => rule.is_enabled);
-
-  const maxBefore = Math.max(
-    1,
-    ...active
-      .filter((rule) => rule.timing_type === "BEFORE")
-      .map((rule) => rule.days_offset),
-  );
-
-  const maxAfter = Math.max(
-    1,
-    ...active
-      .filter((rule) => rule.timing_type === "AFTER")
-      .map((rule) => rule.days_offset),
-  );
-
-  function position(rule: NotificationSetting) {
-    return rule.timing_type === "BEFORE"
-      ? 50 - (rule.days_offset / maxBefore) * 44
-      : 50 + (rule.days_offset / maxAfter) * 44;
-  }
-
-  return (
-    <div className="space-y-4">
-      {active.length === 0 ? (
-        <p className="py-6 text-center text-sm text-muted-foreground">
-          No enabled rules. Enable a rule to see it on the timeline.
-        </p>
-      ) : (
-        <div
-          className="relative h-24"
-          role="img"
-          aria-label="Notification timeline"
-        >
-          {/* Timeline axis */}
-          <div className="absolute inset-x-0 top-9 h-px bg-border" />
-
-          {/* Deadline marker */}
-          <div className="absolute left-1/2 top-2 flex -translate-x-1/2 flex-col items-center">
-            <span className="text-[11px] font-medium text-muted-foreground">
-              Deadline
-            </span>
-
-            <span className="mt-1 h-7 w-0.5 rounded-full bg-foreground" />
-          </div>
-
-          {/* Rule markers */}
-          {active.map((rule) => {
-            const isReminder =
-              rule.notification_type === "PAYMENT_REMINDER";
-
-            const sign = rule.timing_type === "BEFORE" ? "-" : "+";
-
-            return (
-              <div
-                key={rule.id}
-                title={`${rule.name}: ${formatRuleTiming(rule)}`}
-                className="absolute top-[30px] flex -translate-x-1/2 flex-col items-center"
-                style={{ left: `${position(rule)}%` }}
-              >
-                <span
-                  className={`size-3.5 rounded-full ring-4 ring-background ${
-                    isReminder ? "bg-primary" : "bg-amber-500"
-                  }`}
-                />
-
-                <span className="mt-2 text-[11px] font-medium tabular-nums text-muted-foreground">
-                  {sign}
-                  {rule.days_offset}d
-                </span>
-              </div>
-            );
-          })}
-        </div>
-      )}
-
-      <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
-        <span className="flex items-center gap-2">
-          <span className="size-2.5 rounded-full bg-primary" />
-          Payment reminder
-        </span>
-
-        <span className="flex items-center gap-2">
-          <span className="size-2.5 rounded-full bg-amber-500" />
-          Penalty notification
-        </span>
-      </div>
-    </div>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/* Page                                                                       */
-/* -------------------------------------------------------------------------- */
 
 export default function NotificationSettingsPage() {
-  /* ------------------------------ API queries ----------------------------- */
-
-  const {
-    data,
-    isLoading,
-    isFetching,
-    isError,
-    error,
-    refetch,
-  } = useNotificationSettings({
+  const { data, isLoading, isError, error, refetch } = useNotificationSettings({
     per_page: 100,
     sort_by: "sort_order",
     sort_direction: "asc",
@@ -205,753 +70,385 @@ export default function NotificationSettingsPage() {
   const updateSetting = useUpdateNotificationSetting();
   const deleteSetting = useDeleteNotificationSetting();
 
-  const rules = data?.data ?? [];
+  const [form, setForm] = useState<FormState | null>(null);
+  const [message, setMessage] = useState({ text: "", isError: false });
 
-  /* ------------------------------ Local state ----------------------------- */
+  const rules: NotificationSetting[] = data?.data ?? [];
 
-  const [showRuleForm, setShowRuleForm] = useState(false);
+  const isBusy =
+    createSetting.isPending ||
+    updateSetting.isPending ||
+    deleteSetting.isPending;
 
-  const [editingRuleId, setEditingRuleId] = useState<number | null>(null);
+  /* ----------------------------- Validation ------------------------------ */
 
-  const [ruleForm, setRuleForm] =
-    useState<RuleFormState>(EMPTY_RULE);
+  function getFormError(current: FormState) {
+    const days = Number(current.days);
 
-  const [pendingDeleteId, setPendingDeleteId] =
-    useState<number | null>(null);
+    if (!current.name.trim()) return "Enter a rule name.";
 
-  const [formError, setFormError] = useState("");
-  const [actionError, setActionError] = useState("");
-  const [actionMessage, setActionMessage] = useState("");
-
-  /* ------------------------------ Derived data ---------------------------- */
-
-  const paymentRules = useMemo(
-    () =>
-      rules
-        .filter(
-          (rule) => rule.notification_type === "PAYMENT_REMINDER",
-        )
-        .sort((a, b) => b.days_offset - a.days_offset),
-    [rules],
-  );
-
-  const penaltyRules = useMemo(
-    () =>
-      rules
-        .filter(
-          (rule) => rule.notification_type === "PENALTY_NOTICE",
-        )
-        .sort((a, b) => a.days_offset - b.days_offset),
-    [rules],
-  );
-
-  const enabledCount = rules.filter(
-    (rule) => rule.is_enabled,
-  ).length;
-
-  const isDuplicate = rules.some(
-    (rule) =>
-      rule.id !== editingRuleId &&
-      rule.notification_type === ruleForm.notification_type &&
-      rule.days_offset === ruleForm.days_offset,
-  );
-
-  const daysValid =
-    Number.isInteger(ruleForm.days_offset) &&
-    ruleForm.days_offset >= 1 &&
-    ruleForm.days_offset <= 365;
-
-  const canSaveRule =
-    ruleForm.name.trim().length > 0 &&
-    daysValid &&
-    !isDuplicate;
-
-  const isSavingRule =
-    createSetting.isPending || updateSetting.isPending;
-
-  /* ------------------------------- Form actions --------------------------- */
-
-  function closeRuleForm() {
-    setShowRuleForm(false);
-    setEditingRuleId(null);
-    setRuleForm(EMPTY_RULE);
-    setFormError("");
-  }
-
-  function handleAddRule(type: NotificationType) {
-    setEditingRuleId(null);
-
-    setRuleForm({
-      ...EMPTY_RULE,
-      notification_type: type,
-    });
-
-    setShowRuleForm(true);
-    setFormError("");
-    setActionError("");
-    setActionMessage("");
-  }
-
-  function handleEditRule(rule: NotificationSetting) {
-    setEditingRuleId(rule.id);
-
-    setRuleForm({
-      name: rule.name,
-      notification_type: rule.notification_type,
-      days_offset: rule.days_offset,
-    });
-
-    setShowRuleForm(true);
-    setPendingDeleteId(null);
-    setFormError("");
-    setActionError("");
-    setActionMessage("");
-  }
-
-  async function handleSaveRule() {
-    if (!canSaveRule || isSavingRule) {
-      return;
+    if (!Number.isInteger(days) || days < 1 || days > 365) {
+      return "Days must be a whole number from 1 to 365.";
     }
 
-    setFormError("");
-    setActionError("");
-    setActionMessage("");
+    if (current.times.some((time) => !time)) {
+      return "Fill in every sending time.";
+    }
+
+    if (new Set(current.times).size !== current.times.length) {
+      return "Sending times must be different.";
+    }
+
+    const duplicate = rules.some(
+      (rule) =>
+        rule.id !== current.id &&
+        rule.notification_type === current.type &&
+        rule.days_offset === days,
+    );
+
+    return duplicate ? "A rule for this day already exists." : "";
+  }
+
+  /* ------------------------------- Actions ------------------------------- */
+
+  function openForm(type: NotificationType, rule?: NotificationSetting) {
+    setMessage({ text: "", isError: false });
+
+    setForm({
+      id: rule?.id ?? null,
+      type,
+      name: rule?.name ?? "",
+      days: String(rule?.days_offset ?? 1),
+      times: rule?.notification_times?.length
+        ? [...rule.notification_times]
+        : ["08:00"],
+    });
+  }
+
+  // Runs an API call and shows the success or error message
+  async function run(action: () => Promise<unknown>, successText: string) {
+    setMessage({ text: "", isError: false });
+
+    try {
+      await action();
+      setMessage({ text: successText, isError: false });
+      return true;
+    } catch (err) {
+      setMessage({ text: getErrorMessage(err), isError: true });
+      return false;
+    }
+  }
+
+  async function handleSave() {
+    if (!form || getFormError(form) || isBusy) return;
 
     const payload = {
-      name: ruleForm.name.trim(),
-      notification_type: ruleForm.notification_type,
-      timing_type: getTiming(ruleForm.notification_type),
-      days_offset: ruleForm.days_offset,
+      name: form.name.trim(),
+      notification_type: form.type,
+      timing_type: getTiming(form.type),
+      days_offset: Number(form.days),
+      notification_times: [...form.times].sort(),
     };
 
-    try {
-      if (editingRuleId !== null) {
-        await updateSetting.mutateAsync({
-          id: editingRuleId,
-          payload,
-        });
+    const id = form.id;
 
-        setActionMessage("Notification rule updated successfully.");
-      } else {
-        const nextSortOrder =
-          Math.max(0, ...rules.map((rule) => rule.sort_order)) + 1;
+    const saved = await run(
+      () =>
+        id !== null
+          ? updateSetting.mutateAsync({ id, payload })
+          : createSetting.mutateAsync({
+              ...payload,
+              // New penalty rules start disabled
+              is_enabled: form.type === "PAYMENT_REMINDER",
+              sort_order:
+                Math.max(0, ...rules.map((rule) => rule.sort_order)) + 1,
+            }),
+      id !== null ? "Rule updated." : "Rule created.",
+    );
 
-        await createSetting.mutateAsync({
-          ...payload,
-          is_enabled:
-            ruleForm.notification_type === "PAYMENT_REMINDER",
-          sort_order: nextSortOrder,
-        });
-
-        setActionMessage("Notification rule created successfully.");
-      }
-
-      closeRuleForm();
-    } catch (error) {
-      setFormError(getErrorMessage(error));
-    }
+    if (saved) setForm(null);
   }
 
-  /* ------------------------------ Toggle rule ----------------------------- */
-
-  async function handleToggleRule(rule: NotificationSetting) {
-    setActionError("");
-    setActionMessage("");
-
-    try {
-      await updateSetting.mutateAsync({
-        id: rule.id,
-        payload: {
-          is_enabled: !rule.is_enabled,
-        },
-      });
-
-      setActionMessage(
-        `Notification rule ${rule.is_enabled ? "disabled" : "enabled"} successfully.`,
-      );
-    } catch (error) {
-      setActionError(getErrorMessage(error));
-    }
-  }
-
-  /* ------------------------------ Delete rule ----------------------------- */
-
-  async function handleConfirmDelete(id: number) {
-    setActionError("");
-    setActionMessage("");
-
-    try {
-      await deleteSetting.mutateAsync(id);
-
-      setPendingDeleteId(null);
-      setActionMessage("Notification rule deleted successfully.");
-    } catch (error) {
-      setActionError(getErrorMessage(error));
-    }
-  }
-
-  /* ------------------------------- Rule list ------------------------------ */
-
-  function renderRules(
-    ruleList: NotificationSetting[],
-    emptyText: string,
-  ) {
-    if (ruleList.length === 0) {
-      return (
-        <div className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
-          {emptyText}
-        </div>
-      );
-    }
-
-    return (
-      <ul className="divide-y rounded-lg border">
-        {ruleList.map((rule) => {
-          const confirmingDelete = pendingDeleteId === rule.id;
-
-          return (
-            <li
-              key={rule.id}
-              className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between"
-            >
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <p
-                    className={`text-sm font-medium ${
-                      rule.is_enabled
-                        ? ""
-                        : "text-muted-foreground"
-                    }`}
-                  >
-                    {rule.name}
-                  </p>
-
-                  <Badge
-                    variant={rule.is_enabled ? "default" : "outline"}
-                  >
-                    {rule.is_enabled ? "Enabled" : "Disabled"}
-                  </Badge>
-                </div>
-
-                <p className="mt-1 text-xs text-muted-foreground">
-                  {formatRuleTiming(rule)}
-                </p>
-              </div>
-
-              {confirmingDelete ? (
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-xs text-muted-foreground">
-                    Delete this rule?
-                  </span>
-
-                  <Button
-                    size="sm"
-                    variant="destructive"
-                    disabled={deleteSetting.isPending}
-                    onClick={() => handleConfirmDelete(rule.id)}
-                  >
-                    {deleteSetting.isPending ? (
-                      <Loader2 className="mr-2 size-3.5 animate-spin" />
-                    ) : (
-                      <Trash2 className="mr-2 size-3.5" />
-                    )}
-                    Delete
-                  </Button>
-
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    disabled={deleteSetting.isPending}
-                    onClick={() => setPendingDeleteId(null)}
-                  >
-                    Cancel
-                  </Button>
-                </div>
-              ) : (
-                <div className="flex shrink-0 items-center gap-1">
-                  <button
-                    type="button"
-                    role="switch"
-                    aria-checked={rule.is_enabled}
-                    aria-label={`${
-                      rule.is_enabled ? "Disable" : "Enable"
-                    } ${rule.name}`}
-                    disabled={updateSetting.isPending}
-                    onClick={() => handleToggleRule(rule)}
-                    className={`relative mr-2 inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${
-                      rule.is_enabled
-                        ? "bg-primary"
-                        : "bg-muted-foreground/30"
-                    }`}
-                  >
-                    <span
-                      className={`inline-block size-4 rounded-full bg-white shadow-sm transition-transform ${
-                        rule.is_enabled
-                          ? "translate-x-6"
-                          : "translate-x-1"
-                      }`}
-                    />
-                  </button>
-
-                  <Button
-                    size="icon"
-                    variant="ghost"
-                    disabled={isSavingRule || deleteSetting.isPending}
-                    onClick={() => handleEditRule(rule)}
-                    aria-label={`Edit ${rule.name}`}
-                  >
-                    <Pencil className="size-4" />
-                  </Button>
-
-                  <Button
-                    size="icon"
-                    variant="ghost"
-                    disabled={isSavingRule || deleteSetting.isPending}
-                    onClick={() => {
-                      setPendingDeleteId(rule.id);
-                      setActionError("");
-                      setActionMessage("");
-                    }}
-                    aria-label={`Delete ${rule.name}`}
-                    className="text-destructive hover:text-destructive"
-                  >
-                    <Trash2 className="size-4" />
-                  </Button>
-                </div>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+  function handleToggle(rule: NotificationSetting) {
+    run(
+      () =>
+        updateSetting.mutateAsync({
+          id: rule.id,
+          payload: { is_enabled: !rule.is_enabled },
+        }),
+      rule.is_enabled ? "Rule disabled." : "Rule enabled.",
     );
   }
 
-  /* ------------------------------------------------------------------------ */
-  /* Render                                                                   */
-  /* ------------------------------------------------------------------------ */
+  async function handleDelete(rule: NotificationSetting) {
+    if (!window.confirm(`Delete "${rule.name}"?`)) return;
 
-  return (
-    <div className="mx-auto w-full max-w-4xl space-y-6 pb-10">
-      {/* Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">
-            Notification Settings
-          </h1>
+    const deleted = await run(
+      () => deleteSetting.mutateAsync(rule.id),
+      "Rule deleted.",
+    );
 
-          <p className="mt-1 text-sm text-muted-foreground">
-            Configure automatic payment reminders and penalty notification
-            schedules.
-          </p>
-        </div>
+    if (deleted && form?.id === rule.id) setForm(null);
+  }
 
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => refetch()}
-          disabled={isFetching}
-          className="w-full sm:w-auto"
-        >
-          {isFetching ? (
-            <Loader2 className="mr-2 size-4 animate-spin" />
-          ) : (
-            <RefreshCw className="mr-2 size-4" />
-          )}
-          Refresh
-        </Button>
-      </div>
+  /* -------------------------------- Form --------------------------------- */
 
-      {/* Summary */}
-      {!isLoading && !isError && (
+  function renderForm(current: FormState) {
+    const formError = getFormError(current);
+
+    const update = (changes: Partial<FormState>) =>
+      setForm({ ...current, ...changes });
+
+    return (
+      <div className="space-y-4 rounded-lg border bg-muted/30 p-4">
+        <h3 className="font-medium">
+          {current.id !== null ? "Edit rule" : "New rule"}
+        </h3>
+
         <div className="grid gap-4 sm:grid-cols-3">
-          <Card>
-            <CardContent className="p-4">
-              <p className="text-sm text-muted-foreground">
-                Total rules
-              </p>
-
-              <p className="mt-1 text-2xl font-semibold tabular-nums">
-                {rules.length}
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardContent className="p-4">
-              <p className="text-sm text-muted-foreground">
-                Enabled rules
-              </p>
-
-              <p className="mt-1 text-2xl font-semibold tabular-nums">
-                {enabledCount}
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardContent className="p-4">
-              <p className="text-sm text-muted-foreground">
-                Disabled rules
-              </p>
-
-              <p className="mt-1 text-2xl font-semibold tabular-nums">
-                {rules.length - enabledCount}
-              </p>
-            </CardContent>
-          </Card>
-        </div>
-      )}
-
-      {/* Loading */}
-      {isLoading && (
-        <Card>
-          <CardContent className="flex items-center justify-center gap-3 p-10">
-            <Loader2 className="size-5 animate-spin text-muted-foreground" />
-
-            <p className="text-sm text-muted-foreground">
-              Loading notification settings...
-            </p>
-          </CardContent>
-        </Card>
-      )}
-
-      {/* API error */}
-      {isError && (
-        <div
-          role="alert"
-          className="flex flex-col gap-3 rounded-lg border border-destructive/30 p-4 sm:flex-row sm:items-center sm:justify-between"
-        >
-          <div className="flex items-start gap-3">
-            <AlertCircle className="mt-0.5 size-5 shrink-0 text-destructive" />
-
-            <div>
-              <p className="text-sm font-medium">
-                Unable to load notification settings
-              </p>
-
-              <p className="mt-1 text-sm text-muted-foreground">
-                {getErrorMessage(error)}
-              </p>
-            </div>
+          <div className="space-y-2 sm:col-span-2">
+            <Label htmlFor="rule-name">Rule name</Label>
+            <Input
+              id="rule-name"
+              value={current.name}
+              maxLength={255}
+              placeholder="e.g. First reminder"
+              onChange={(e) => update({ name: e.target.value })}
+            />
           </div>
 
+          <div className="space-y-2">
+            <Label htmlFor="rule-days">
+              Days {getTiming(current.type) === "BEFORE" ? "before" : "after"}{" "}
+              deadline
+            </Label>
+            <Input
+              id="rule-days"
+              type="number"
+              min={1}
+              max={365}
+              value={current.days}
+              onChange={(e) => update({ days: e.target.value })}
+            />
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <Label>Sending times (Africa/Addis_Ababa)</Label>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {current.times.map((time, index) => (
+              <div key={index} className="flex items-center">
+                <Input
+                  type="time"
+                  value={time}
+                  aria-label={`Sending time ${index + 1}`}
+                  className="w-32"
+                  onChange={(e) =>
+                    update({
+                      times: current.times.map((t, i) =>
+                        i === index ? e.target.value : t,
+                      ),
+                    })
+                  }
+                />
+
+                {current.times.length > 1 && (
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    aria-label={`Remove time ${index + 1}`}
+                    onClick={() =>
+                      update({
+                        times: current.times.filter((_, i) => i !== index),
+                      })
+                    }
+                  >
+                    <X className="size-4" />
+                  </Button>
+                )}
+              </div>
+            ))}
+
+            {current.times.length < MAX_TIMES && (
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => update({ times: [...current.times, ""] })}
+              >
+                <Plus className="mr-1 size-4" />
+                Add time
+              </Button>
+            )}
+          </div>
+        </div>
+
+        {formError && <p className="text-sm text-destructive">{formError}</p>}
+
+        <div className="flex justify-end gap-2">
           <Button
             variant="outline"
-            size="sm"
-            onClick={() => refetch()}
-            disabled={isFetching}
+            disabled={isBusy}
+            onClick={() => setForm(null)}
           >
-            Try again
+            Cancel
+          </Button>
+
+          <Button disabled={Boolean(formError) || isBusy} onClick={handleSave}>
+            {isBusy && <Loader2 className="mr-2 size-4 animate-spin" />}
+            Save rule
           </Button>
         </div>
-      )}
+      </div>
+    );
+  }
 
-      {/* Action feedback */}
-      {actionMessage && (
-        <div
-          role="status"
-          className="flex items-center gap-2 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800 dark:border-green-900 dark:bg-green-950/30 dark:text-green-300"
+  /* ------------------------------- Render -------------------------------- */
+
+  if (isLoading) {
+    return (
+      <div className="flex justify-center p-10">
+        <Loader2 className="size-6 animate-spin text-muted-foreground" />
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div role="alert" className="space-y-3 p-10 text-center">
+        <p className="text-sm text-destructive">{getErrorMessage(error)}</p>
+        <Button variant="outline" onClick={() => refetch()}>
+          Try again
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="mx-auto w-full max-w-3xl space-y-6 pb-10">
+      <div>
+        <h1 className="text-2xl font-semibold">Notification Settings</h1>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Choose when payment reminders and penalty notices are sent.
+        </p>
+      </div>
+
+      {message.text && (
+        <p
+          role={message.isError ? "alert" : "status"}
+          className={`rounded-lg border p-3 text-sm ${
+            message.isError ? "text-destructive" : "text-green-600"
+          }`}
         >
-          <Check className="size-4 shrink-0" />
-          {actionMessage}
-        </div>
+          {message.text}
+        </p>
       )}
 
-      {actionError && (
-        <div
-          role="alert"
-          className="flex items-start gap-2 rounded-lg border border-destructive/30 p-3 text-sm text-destructive"
-        >
-          <AlertCircle className="mt-0.5 size-4 shrink-0" />
-          {actionError}
-        </div>
-      )}
+      {SECTIONS.map((section) => {
+        const sectionRules = rules
+          .filter((rule) => rule.notification_type === section.type)
+          .sort((a, b) =>
+            section.type === "PAYMENT_REMINDER"
+              ? b.days_offset - a.days_offset
+              : a.days_offset - b.days_offset,
+          );
 
-      {/* Add / edit form */}
-      {!isLoading && !isError && showRuleForm && (
-        <Card>
-          <CardContent className="space-y-5 p-5 sm:p-6">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <h2 className="font-semibold">
-                  {editingRuleId !== null ? "Edit rule" : "New rule"}
-                </h2>
-
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {getRuleTypeDescription(ruleForm.notification_type)}
-                </p>
-              </div>
-
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={closeRuleForm}
-                aria-label="Close form"
-                disabled={isSavingRule}
-              >
-                <X className="size-4" />
-              </Button>
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor="rule-name">Rule name</Label>
-
-                <Input
-                  id="rule-name"
-                  placeholder="e.g. Fourth payment reminder"
-                  value={ruleForm.name}
-                  maxLength={255}
-                  onChange={(event) =>
-                    setRuleForm((current) => ({
-                      ...current,
-                      name: event.target.value,
-                    }))
-                  }
-                  disabled={isSavingRule}
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="notification-type">
-                  Notification type
-                </Label>
-
-                <select
-                  id="notification-type"
-                  value={ruleForm.notification_type}
-                  onChange={(event) =>
-                    setRuleForm((current) => ({
-                      ...current,
-                      notification_type: event.target.value as NotificationType,
-                    }))
-                  }
-                  className={selectClass}
-                  disabled={isSavingRule}
-                >
-                  <option value="PAYMENT_REMINDER">
-                    Payment reminder
-                  </option>
-
-                  <option value="PENALTY_NOTICE">
-                    Penalty notification
-                  </option>
-                </select>
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="days-offset">
-                  Days{" "}
-                  {ruleForm.notification_type === "PAYMENT_REMINDER"
-                    ? "before"
-                    : "after"}{" "}
-                  deadline
-                </Label>
-
-                <Input
-                  id="days-offset"
-                  type="number"
-                  min={1}
-                  max={365}
-                  step={1}
-                  value={
-                    Number.isNaN(ruleForm.days_offset)
-                      ? ""
-                      : ruleForm.days_offset
-                  }
-                  onChange={(event) =>
-                    setRuleForm((current) => ({
-                      ...current,
-                      days_offset:
-                        event.target.value === ""
-                          ? Number.NaN
-                          : Number(event.target.value),
-                    }))
-                  }
-                  aria-invalid={!daysValid}
-                  disabled={isSavingRule}
-                />
-
-                {!daysValid && (
-                  <p className="text-xs text-destructive">
-                    Enter a whole number between 1 and 365.
+        return (
+          <Card key={section.type}>
+            <CardContent className="space-y-4 p-5">
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <h2 className="font-semibold">{section.title}</h2>
+                  <p className="text-sm text-muted-foreground">
+                    {section.description}
                   </p>
-                )}
+                </div>
+
+                <Button
+                  size="sm"
+                  variant="outline"
+                  disabled={isBusy}
+                  onClick={() => openForm(section.type)}
+                >
+                  <Plus className="mr-1 size-4" />
+                  Add
+                </Button>
               </div>
-            </div>
 
-            {isDuplicate && (
-              <div className="flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/5 p-3 text-xs text-muted-foreground">
-                <AlertCircle className="mt-0.5 size-4 shrink-0 text-amber-600" />
+              {form?.type === section.type && renderForm(form)}
 
-                <p>
-                  A rule of this type already exists for{" "}
-                  {formatRuleTiming({
-                    days_offset: ruleForm.days_offset,
-                    timing_type: getTiming(ruleForm.notification_type),
-                  })}
-                  . Choose a different number of days.
+              {sectionRules.length === 0 ? (
+                <p className="text-sm text-muted-foreground">
+                  No rules yet. Select Add to create one.
                 </p>
-              </div>
-            )}
+              ) : (
+                <ul className="divide-y">
+                  {sectionRules.map((rule) => (
+                    <li
+                      key={rule.id}
+                      className="flex flex-wrap items-center justify-between gap-3 py-3"
+                    >
+                      <div>
+                        <p className="flex items-center gap-2 text-sm font-medium">
+                          {rule.name}
+                          {!rule.is_enabled && (
+                            <Badge variant="outline">Disabled</Badge>
+                          )}
+                        </p>
 
-            {formError && (
-              <div
-                role="alert"
-                className="flex items-start gap-2 rounded-lg border border-destructive/30 p-3 text-sm text-destructive"
-              >
-                <AlertCircle className="mt-0.5 size-4 shrink-0" />
-                {formError}
-              </div>
-            )}
+                        <p className="text-xs text-muted-foreground">
+                          {rule.days_offset}{" "}
+                          {rule.days_offset === 1 ? "day" : "days"}{" "}
+                          {rule.timing_type === "BEFORE" ? "before" : "after"}{" "}
+                          deadline at{" "}
+                          {rule.notification_times?.join(", ") || "no time set"}
+                        </p>
+                      </div>
 
-            <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-              <Button
-                variant="outline"
-                onClick={closeRuleForm}
-                disabled={isSavingRule}
-              >
-                Cancel
-              </Button>
+                      <div className="flex items-center gap-1">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          disabled={isBusy}
+                          onClick={() => handleToggle(rule)}
+                        >
+                          {rule.is_enabled ? "Disable" : "Enable"}
+                        </Button>
 
-              <Button
-                onClick={handleSaveRule}
-                disabled={!canSaveRule || isSavingRule}
-              >
-                {isSavingRule ? (
-                  <Loader2 className="mr-2 size-4 animate-spin" />
-                ) : editingRuleId !== null ? (
-                  <Pencil className="mr-2 size-4" />
-                ) : (
-                  <Plus className="mr-2 size-4" />
-                )}
+                        <Button
+                          size="icon"
+                          variant="ghost"
+                          disabled={isBusy}
+                          aria-label={`Edit ${rule.name}`}
+                          onClick={() => openForm(section.type, rule)}
+                        >
+                          <Pencil className="size-4" />
+                        </Button>
 
-                {isSavingRule
-                  ? "Saving..."
-                  : editingRuleId !== null
-                    ? "Update rule"
-                    : "Create rule"}
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
-      )}
-
-      {/* Rules */}
-      {!isLoading && !isError && (
-        <>
-
-          {/* Payment reminders and penalty notifications */}
-          <Card>
-            <CardContent className="space-y-8 p-5 sm:p-6">
-              <section className="space-y-4">
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <div>
-                    <h2 className="font-semibold">
-                      Payment Reminders
-                    </h2>
-
-                    <p className="mt-1 text-sm text-muted-foreground">
-                      Sent before the annual payment deadline.
-                    </p>
-                  </div>
-
-                  <Button
-                    onClick={() => handleAddRule("PAYMENT_REMINDER")}
-                    size="sm"
-                    variant="outline"
-                    disabled={showRuleForm || isSavingRule}
-                  >
-                    <Plus className="mr-2 size-4" />
-                    Add reminder
-                  </Button>
-                </div>
-
-                {renderRules(
-                  paymentRules,
-                  "No payment reminders configured.",
-                )}
-              </section>
-
-              <div className="border-t" />
-
-              <section className="space-y-4">
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <div>
-                    <h2 className="font-semibold">
-                      Penalty Notifications
-                    </h2>
-
-                    <p className="mt-1 text-sm text-muted-foreground">
-                      Scheduled after the payment deadline.
-                    </p>
-                  </div>
-
-                  <Button
-                    onClick={() => handleAddRule("PENALTY_NOTICE")}
-                    size="sm"
-                    variant="outline"
-                    disabled={showRuleForm || isSavingRule}
-                  >
-                    <Plus className="mr-2 size-4" />
-                    Add penalty rule
-                  </Button>
-                </div>
-
-                {renderRules(
-                  penaltyRules,
-                  "No penalty notifications configured.",
-                )}
-              </section>
+                        <Button
+                          size="icon"
+                          variant="ghost"
+                          disabled={isBusy}
+                          aria-label={`Delete ${rule.name}`}
+                          className="text-destructive"
+                          onClick={() => handleDelete(rule)}
+                        >
+                          <Trash2 className="size-4" />
+                        </Button>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </CardContent>
           </Card>
-        </>
-      )}
+        );
+      })}
 
-      {/* Business rules and information */}
-      <div className="flex items-start gap-3 rounded-lg border bg-muted/30 p-4">
-        <Info className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-
-        <div className="space-y-2 text-xs leading-5 text-muted-foreground">
-          <p>
-            <span className="font-medium text-foreground">
-              Payment reminders.
-            </span>{" "}
-            Reminders are sent to active annual traders whose payment status
-            is UNPAID. Traders who have been marked PAID through an official
-            import must be excluded from subsequent reminders.
-          </p>
-
-          <p>
-            <span className="font-medium text-foreground">
-              Penalty eligibility.
-            </span>{" "}
-            A penalty schedule does not establish eligibility. Traders must
-            be verified against the municipality&apos;s approved penalty
-            rules or list before any penalty notice is sent.
-          </p>
-
-          <p>
-            <span className="font-medium text-foreground">
-              Missed schedules.
-            </span>{" "}
-            Adding or enabling a rule after its scheduled date must not
-            trigger an immediate notification. The scheduler should only
-            process rules that are due on the current date.
-          </p>
-
-          <p>
-            <span className="font-medium text-foreground">
-              Message content.
-            </span>{" "}
-            Multilingual SMS messages are maintained centrally in{" "}
-            <code className="rounded bg-muted px-1 py-0.5">
-              config/trade_sms.php
-            </code>
-            . Existing campaigns keep their original message snapshots.
-          </p>
-        </div>
-      </div>
+      <p className="text-xs text-muted-foreground">
+        Penalty rules only set the schedule. Verify a trader is eligible before
+        sending a penalty notice. SMS text is managed in config/trade_sms.php.
+      </p>
     </div>
   );
 }
