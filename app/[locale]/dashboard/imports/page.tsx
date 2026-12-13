@@ -73,6 +73,70 @@ const DEFAULT_PAGE_SIZE = 10;
 type SortDirection = "asc" | "desc";
 
 /* -------------------------------------------------------------------------- */
+/* Pagination Metadata Helpers                                                */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Checks whether an unknown object contains offset pagination metadata.
+ *
+ * This avoids unsafe type assertions when ApiMeta and PaginationMeta
+ * are combined in the API response type.
+ */
+function isPaginationMeta(
+  value: unknown,
+): value is PaginationMeta {
+  if (!value || typeof value !== "object") {
+    return false;
+  }
+
+  const meta = value as Record<string, unknown>;
+
+  return (
+    typeof meta.current_page === "number" &&
+    typeof meta.per_page === "number" &&
+    typeof meta.total === "number" &&
+    typeof meta.last_page === "number"
+  );
+}
+
+/**
+ * Extracts pagination metadata from supported API response structures.
+ *
+ * Supported:
+ * 1. response.meta.pagination
+ * 2. response.meta (direct pagination)
+ * 3. response.data.meta (nested Laravel resource paginator)
+ */
+function extractPaginationMeta(
+  topLevelMeta: unknown,
+  nestedMeta: unknown,
+): Partial<PaginationMeta> {
+  if (
+    topLevelMeta &&
+    typeof topLevelMeta === "object" &&
+    "pagination" in topLevelMeta
+  ) {
+    const pagination = (
+      topLevelMeta as Record<string, unknown>
+    ).pagination;
+
+    if (isPaginationMeta(pagination)) {
+      return pagination;
+    }
+  }
+
+  if (isPaginationMeta(topLevelMeta)) {
+    return topLevelMeta;
+  }
+
+  if (isPaginationMeta(nestedMeta)) {
+    return nestedMeta;
+  }
+
+  return {};
+}
+
+/* -------------------------------------------------------------------------- */
 /* Localization Helpers                                                       */
 /* -------------------------------------------------------------------------- */
 
@@ -182,7 +246,13 @@ function getUploadProgress(batch: ImportBatch): number | null {
     return null;
   }
 
-  return Math.min(100, Math.max(0, Number(progress)));
+  const numericProgress = Number(progress);
+
+  if (!Number.isFinite(numericProgress)) {
+    return null;
+  }
+
+  return Math.min(100, Math.max(0, numericProgress));
 }
 
 /* -------------------------------------------------------------------------- */
@@ -409,23 +479,9 @@ function ImportsPageContent() {
     refetch,
   } = useImports(filters);
 
-  /*
-   * Expected response:
-   *
-   * {
-   *   success: true,
-   *   message: "...",
-   *   data: [ ...import batches ],
-   *   meta: {
-   *     current_page: 1,
-   *     last_page: 1,
-   *     per_page: 10,
-   *     total: 1
-   *   }
-   * }
-   *
-   * Also supports Laravel's nested resource paginator structure.
-   */
+  /* ------------------------------------------------------------------------ */
+  /* API response normalization                                               */
+  /* ------------------------------------------------------------------------ */
 
   const responseData = importsResponse?.data;
 
@@ -433,12 +489,12 @@ function ImportsPageContent() {
     ? responseData
     : responseData?.data ?? [];
 
-  const pagination: Partial<PaginationMeta> =
-    importsResponse?.meta ??
-    (!Array.isArray(responseData)
+  const pagination = extractPaginationMeta(
+    importsResponse?.meta,
+    !Array.isArray(responseData)
       ? responseData?.meta
-      : undefined) ??
-    {};
+      : undefined,
+  );
 
   const totalRecords = Number(pagination.total ?? 0);
 
