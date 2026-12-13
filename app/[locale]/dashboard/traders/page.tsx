@@ -2,6 +2,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { isAxiosError } from "axios";
 import { useLocale, useTranslations } from "next-intl";
 
 import {
@@ -19,7 +20,11 @@ import {
   Download,
   FileSpreadsheet,
   FileText,
+  Loader2,
+  X,
 } from "lucide-react";
+
+import type { LucideIcon } from "lucide-react";
 
 import {
   DataTable,
@@ -57,13 +62,21 @@ import type {
   TraderFilters,
 } from "@/types/trader";
 
-const PAGE_SIZE_OPTIONS = [5, 10, 20, 50];
+import { api } from "@/lib/api/api-client";
+
+// ======================================================
+// CONSTANTS
+// ======================================================
+
+const PAGE_SIZE_OPTIONS = [5, 10, 20, 50] as const;
 
 const LOCALE_MAP: Record<string, string> = {
   en: "en-GB",
   am: "am-ET",
   or: "om-ET",
 };
+
+type ExportFormat = "xlsx" | "csv";
 
 // ======================================================
 // HELPERS
@@ -74,16 +87,12 @@ function formatDate(
   value: string | null,
   locale: string,
 ): string {
-  if (!value) {
-    return "—";
-  }
+  if (!value) return "—";
 
   const datePart = value.slice(0, 10);
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(datePart);
 
-  if (!match) {
-    return "—";
-  }
+  if (!match) return "—";
 
   const [, year, month, day] = match;
 
@@ -118,9 +127,7 @@ function formatNumber(
 
 // Generate trader initials.
 function getInitials(name: string | null): string {
-  if (!name?.trim()) {
-    return "—";
-  }
+  if (!name?.trim()) return "—";
 
   return name
     .trim()
@@ -141,6 +148,81 @@ function getTraderLocation(trader: Trader): string {
     .join(", ") || "—";
 }
 
+// Generate a safe export timestamp.
+function getExportTimestamp(): string {
+  return new Date()
+    .toISOString()
+    .replace(/[-:]/g, "")
+    .replace(/\.\d{3}Z$/, "Z");
+}
+
+// Extract a useful error message from Axios errors.
+// Axios returns error response data as Blob when responseType is "blob".
+async function getExportErrorMessage(
+  error: unknown,
+): Promise<string> {
+  const defaultMessage =
+    "Unable to export traders. Please try again.";
+
+  if (!isAxiosError(error)) {
+    return error instanceof Error
+      ? error.message
+      : defaultMessage;
+  }
+
+  const status = error.response?.status;
+
+  if (status === 401) {
+    return "Your session has expired. Please log in again.";
+  }
+
+  if (status === 403) {
+    return "You do not have permission to export traders.";
+  }
+
+  if (status === 422) {
+    return "The export filters are invalid. Please check your input.";
+  }
+
+  const responseData: unknown = error.response?.data;
+
+  if (responseData instanceof Blob) {
+    try {
+      const text = await responseData.text();
+
+      if (text.trim()) {
+        try {
+          const parsed: unknown = JSON.parse(text);
+
+          if (
+            typeof parsed === "object" &&
+            parsed !== null &&
+            "message" in parsed &&
+            typeof parsed.message === "string"
+          ) {
+            return parsed.message;
+          }
+        } catch {
+          // Response was not JSON.
+        }
+      }
+    } catch {
+      // Unable to read response blob.
+    }
+  }
+
+  if (
+    typeof responseData === "object" &&
+    responseData !== null &&
+    "message" in responseData &&
+    typeof responseData.message === "string"
+  ) {
+    return responseData.message;
+  }
+
+  return error.message || defaultMessage;
+}
+
 // ======================================================
 // DETAIL ITEM
 // ======================================================
@@ -151,7 +233,7 @@ function DetailItem({
   value,
   mono = false,
 }: {
-  icon: React.ElementType;
+  icon: LucideIcon;
   label: string;
   value: string | null | undefined;
   mono?: boolean;
@@ -285,7 +367,10 @@ function TradersPageContent() {
 
   const dateLocale = LOCALE_MAP[locale] ?? "en-GB";
 
+  // Listing search.
   const [search, setSearch] = useState("");
+
+  // Cursor pagination.
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
 
@@ -295,12 +380,18 @@ function TradersPageContent() {
     (string | null)[]
   >([]);
 
+  // Selected trader.
   const [selectedTrader, setSelectedTrader] =
     useState<Trader | null>(null);
 
-  const [exportingFormat, setExportingFormat] = useState<
-    "xlsx" | "csv" | null
-  >(null);
+  // Export state.
+  const [exportingFormat, setExportingFormat] =
+    useState<ExportFormat | null>(null);
+
+  // Export location filters.
+  const [exportCity, setExportCity] = useState("");
+  const [exportSubcity, setExportSubcity] = useState("");
+  const [exportWereda, setExportWereda] = useState("");
 
   // ====================================================
   // API FILTERS
@@ -353,6 +444,11 @@ function TradersPageContent() {
   const hasPreviousPage = cursorHistory.length > 0;
 
   const hasActiveFilters = search.trim() !== "";
+
+  const hasExportLocationFilters =
+    exportCity.trim() !== "" ||
+    exportSubcity.trim() !== "" ||
+    exportWereda.trim() !== "";
 
   // ====================================================
   // CURSOR NAVIGATION
@@ -416,7 +512,13 @@ function TradersPageContent() {
   };
 
   const handlePageSizeChange = (size: number) => {
-    if (isFetching || size === pageSize) {
+    if (
+      isFetching ||
+      size === pageSize ||
+      !PAGE_SIZE_OPTIONS.includes(
+        size as (typeof PAGE_SIZE_OPTIONS)[number],
+      )
+    ) {
       return;
     }
 
@@ -437,30 +539,44 @@ function TradersPageContent() {
   };
 
   // ====================================================
+  // EXPORT FILTERS
+  // ====================================================
+
+  const handleResetExportFilters = () => {
+    setExportCity("");
+    setExportSubcity("");
+    setExportWereda("");
+  };
+
+  // ====================================================
   // EXPORT
   // ====================================================
 
-  const handleExport = async (format: "xlsx" | "csv") => {
-    if (exportingFormat) {
-      return;
-    }
+  const handleExport = async (format: ExportFormat) => {
+    if (exportingFormat !== null) return;
 
     setExportingFormat(format);
 
     try {
       const params = new URLSearchParams();
 
-      if (search.trim()) {
-        params.set("search", search.trim());
-      }
+      const searchValue = search.trim();
+      const cityValue = exportCity.trim();
+      const subcityValue = exportSubcity.trim();
+      const weredaValue = exportWereda.trim();
+
+      if (searchValue) params.set("search", searchValue);
+      if (cityValue) params.set("city", cityValue);
+      if (subcityValue) params.set("subcity", subcityValue);
+      if (weredaValue) params.set("wereda", weredaValue);
 
       params.set("format", format);
 
-      const response = await fetch(
-        `/api/v1/traders/export?${params.toString()}`,
+      const response = await api(
+        `/traders/export?${params.toString()}`,
         {
           method: "GET",
-          credentials: "include",
+          responseType: "blob",
           headers: {
             Accept:
               format === "xlsx"
@@ -470,36 +586,62 @@ function TradersPageContent() {
         },
       );
 
-      if (!response.ok) {
+      const blob = response.data as Blob;
+
+      // Axios header values are a union type.
+      // Narrow the value before using string methods.
+      const rawContentType: unknown =
+        response.headers["content-type"];
+
+      const contentType =
+        typeof rawContentType === "string"
+          ? rawContentType.toLowerCase()
+          : "";
+
+      // Handle an error response returned with HTTP 200.
+      if (
+        contentType.includes("application/json") ||
+        contentType.includes("+json")
+      ) {
         throw new Error(
-          `Export failed (${response.status}).`,
-        );
+          await getExportErrorMessage({
+            response: {
+              data: blob,
+              status: response.status,
+            },
+            message: "Unable to export traders.",
+          } as Parameters<typeof getExportErrorMessage>[0],
+        ));
       }
 
-      const blob = await response.blob();
+      if (!(blob instanceof Blob) || blob.size === 0) {
+        throw new Error("The export file is empty.");
+      }
+
+      const filename =
+        `adama-traders-${getExportTimestamp()}.${format}`;
 
       const downloadUrl = window.URL.createObjectURL(blob);
-
       const link = document.createElement("a");
 
       link.href = downloadUrl;
-      link.download = `adama-traders-${new Date()
-        .toISOString()
-        .replace(/[:.]/g, "-")}.${format}`;
+      link.download = filename;
+      link.style.display = "none";
 
       document.body.appendChild(link);
       link.click();
       link.remove();
 
-      window.URL.revokeObjectURL(downloadUrl);
-    } catch (exportError) {
+      // Allow the browser to start downloading before revoking.
+      window.setTimeout(() => {
+        window.URL.revokeObjectURL(downloadUrl);
+      }, 1000);
+    } catch (exportError: unknown) {
       console.error("Trader export failed:", exportError);
 
-      window.alert(
-        exportError instanceof Error
-          ? exportError.message
-          : "Unable to export traders.",
-      );
+      const message = await getExportErrorMessage(exportError);
+
+      window.alert(message);
     } finally {
       setExportingFormat(null);
     }
@@ -560,7 +702,8 @@ function TradersPageContent() {
       id: "phone_number",
       header: t("columns.phone_number"),
       accessor: "phone_number",
-      className: "min-w-[140px] font-mono text-sm text-muted-foreground",
+      className:
+        "min-w-[140px] font-mono text-sm text-muted-foreground",
     },
     {
       id: "location",
@@ -642,40 +785,40 @@ function TradersPageContent() {
             </div>
 
             <Can resource="traders" action="export">
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-input bg-background px-3 text-sm font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground disabled:pointer-events-none disabled:opacity-50"
-                disabled={exportingFormat !== null}
-              >
-                {exportingFormat ? (
-                  <span className="size-4 animate-spin rounded-full border-2 border-current border-r-transparent" />
-                ) : (
-                  <Download className="size-4" />
-                )}
-
-                {exportingFormat
-                  ? t("export.exporting")
-                  : t("export.button")}
-              </DropdownMenuTrigger>
-
-              <DropdownMenuContent align="end" className="w-48">
-                <DropdownMenuItem
+              <DropdownMenu>
+                <DropdownMenuTrigger
+                  className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-input bg-background px-3 text-sm font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground disabled:pointer-events-none disabled:opacity-50"
                   disabled={exportingFormat !== null}
-                  onClick={() => handleExport("xlsx")}
                 >
-                  <FileSpreadsheet className="mr-2 size-4" />
-                  {t("export.excel")}
-                </DropdownMenuItem>
+                  {exportingFormat ? (
+                    <Loader2 className="size-4 animate-spin" />
+                  ) : (
+                    <Download className="size-4" />
+                  )}
 
-                <DropdownMenuItem
-                  disabled={exportingFormat !== null}
-                  onClick={() => handleExport("csv")}
-                >
-                  <FileText className="mr-2 size-4" />
-                  {t("export.csv")}
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+                  {exportingFormat
+                    ? t("export.exporting")
+                    : t("export.button")}
+                </DropdownMenuTrigger>
+
+                <DropdownMenuContent align="end" className="w-48">
+                  <DropdownMenuItem
+                    disabled={exportingFormat !== null}
+                    onClick={() => handleExport("xlsx")}
+                  >
+                    <FileSpreadsheet className="mr-2 size-4" />
+                    {t("export.excel")}
+                  </DropdownMenuItem>
+
+                  <DropdownMenuItem
+                    disabled={exportingFormat !== null}
+                    onClick={() => handleExport("csv")}
+                  >
+                    <FileText className="mr-2 size-4" />
+                    {t("export.csv")}
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             </Can>
           </div>
         }
@@ -718,6 +861,100 @@ function TradersPageContent() {
                 : undefined
             }
           />
+
+          {/* Export Location Filters */}
+          <div className="space-y-3 rounded-lg border bg-muted/20 p-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <MapPin className="size-4 text-muted-foreground" />
+
+                <h3 className="text-sm font-medium">
+                  Export location filters
+                </h3>
+              </div>
+
+              {hasExportLocationFilters && (
+                <button
+                  type="button"
+                  onClick={handleResetExportFilters}
+                  className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  <X className="size-3.5" />
+                  Clear location filters
+                </button>
+              )}
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-3">
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="export-city"
+                  className="text-xs font-medium text-muted-foreground"
+                >
+                  City
+                </label>
+
+                <input
+                  id="export-city"
+                  type="text"
+                  value={exportCity}
+                  onChange={(event) =>
+                    setExportCity(event.target.value)
+                  }
+                  placeholder="Enter city"
+                  maxLength={255}
+                  className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="export-subcity"
+                  className="text-xs font-medium text-muted-foreground"
+                >
+                  Subcity
+                </label>
+
+                <input
+                  id="export-subcity"
+                  type="text"
+                  value={exportSubcity}
+                  onChange={(event) =>
+                    setExportSubcity(event.target.value)
+                  }
+                  placeholder="Enter subcity"
+                  maxLength={255}
+                  className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="export-wereda"
+                  className="text-xs font-medium text-muted-foreground"
+                >
+                  Wereda
+                </label>
+
+                <input
+                  id="export-wereda"
+                  type="text"
+                  value={exportWereda}
+                  onChange={(event) =>
+                    setExportWereda(event.target.value)
+                  }
+                  placeholder="Enter wereda"
+                  maxLength={255}
+                  className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                />
+              </div>
+            </div>
+
+            <p className="text-xs text-muted-foreground">
+              These location filters apply to Excel and CSV exports.
+              Leave them empty to export all locations.
+            </p>
+          </div>
         </div>
 
         {/* Loading State */}
@@ -798,9 +1035,7 @@ function TradersPageContent() {
       <Dialog
         open={selectedTrader !== null}
         onOpenChange={(open) => {
-          if (!open) {
-            handleCloseDetails();
-          }
+          if (!open) handleCloseDetails();
         }}
       >
         <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-xl">
@@ -911,10 +1146,7 @@ function TradersPageContent() {
 
 export default function TradersPage() {
   return (
-    <ProtectedRoute
-      resource="traders"
-      action="view"
-    >
+    <ProtectedRoute resource="traders" action="view">
       <TradersPageContent />
     </ProtectedRoute>
   );
