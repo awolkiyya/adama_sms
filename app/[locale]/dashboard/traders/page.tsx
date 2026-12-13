@@ -13,11 +13,12 @@ import {
   Hash,
   CalendarDays,
   UserRound,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 
 import {
   DataTable,
-  DataTablePagination,
   DataTableToolbar,
   type DataTableColumn,
 } from "@/components/shared/data-table";
@@ -156,6 +157,99 @@ function DetailItem({
   );
 }
 
+// Cursor pagination component.
+function CursorPagination({
+  page,
+  pageSize,
+  displayedCount,
+  hasPreviousPage,
+  hasNextPage,
+  isFetching,
+  locale,
+  onPreviousPage,
+  onNextPage,
+  onPageSizeChange,
+}: {
+  page: number;
+  pageSize: number;
+  displayedCount: number;
+  hasPreviousPage: boolean;
+  hasNextPage: boolean;
+  isFetching: boolean;
+  locale: string;
+  onPreviousPage: () => void;
+  onNextPage: () => void;
+  onPageSizeChange: (size: number) => void;
+}) {
+  const startItem =
+    displayedCount === 0
+      ? 0
+      : (page - 1) * pageSize + 1;
+
+  const endItem =
+    displayedCount === 0
+      ? 0
+      : startItem + displayedCount - 1;
+
+  const buttonClass =
+    "inline-flex size-8 items-center justify-center rounded-md border text-sm transition-colors hover:bg-muted disabled:pointer-events-none disabled:opacity-40";
+
+  return (
+    <div className="flex flex-col gap-3 border-t p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+        <span>Rows per page</span>
+
+        <select
+          value={pageSize}
+          onChange={(event) =>
+            onPageSizeChange(Number(event.target.value))
+          }
+          disabled={isFetching}
+          className="h-8 rounded-md border border-input bg-background px-2 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+          aria-label="Rows per page"
+        >
+          {PAGE_SIZE_OPTIONS.map((size) => (
+            <option key={size} value={size}>
+              {size}
+            </option>
+          ))}
+        </select>
+
+        <span className="whitespace-nowrap">
+          {formatNumber(startItem, locale)}–
+          {formatNumber(endItem, locale)} on this page
+        </span>
+      </div>
+
+      <div className="flex items-center justify-between gap-2 sm:justify-end">
+        <span className="mr-2 text-sm text-muted-foreground">
+          Page {formatNumber(page, locale)}
+        </span>
+
+        <button
+          type="button"
+          className={buttonClass}
+          onClick={onPreviousPage}
+          disabled={!hasPreviousPage || isFetching}
+          aria-label="Previous page"
+        >
+          <ChevronLeft className="size-4" />
+        </button>
+
+        <button
+          type="button"
+          className={buttonClass}
+          onClick={onNextPage}
+          disabled={!hasNextPage || isFetching}
+          aria-label="Next page"
+        >
+          <ChevronRight className="size-4" />
+        </button>
+      </div>
+    </div>
+  );
+}
+
 // Main Traders content.
 function TradersPageContent() {
   const t = useTranslations("traders");
@@ -167,19 +261,27 @@ function TradersPageContent() {
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
 
+  // Current cursor and cursor history.
+  const [cursor, setCursor] = useState<string | null>(null);
+
+  const [cursorHistory, setCursorHistory] = useState<
+    (string | null)[]
+  >([]);
+
   // Selected trader for the details dialog.
   const [selectedTrader, setSelectedTrader] =
     useState<Trader | null>(null);
 
+  // Build API filters.
   const filters = useMemo<TraderFilters>(
     () => ({
       search: search.trim() || undefined,
-      page: currentPage,
+      cursor: cursor ?? undefined,
       per_page: pageSize,
       sort_by: "created_at",
       sort_direction: "desc",
     }),
-    [search, currentPage, pageSize],
+    [search, cursor, pageSize],
   );
 
   // Fetch traders from Laravel API.
@@ -187,16 +289,40 @@ function TradersPageContent() {
     data,
     isLoading,
     isFetching,
+    isPlaceholderData,
     isError,
     error,
     refetch,
   } = useTraders(filters);
 
   const traders = data?.data ?? [];
-  const pagination = data?.meta;
 
-  const totalRecords = pagination?.total ?? 0;
-  const totalPages = pagination?.last_page ?? 1;
+  const pagination = data?.meta?.pagination;
+
+  const summary = data?.meta?.summary;
+
+  // Global registered trader count.
+  const totalRegistered = summary?.total_traders ?? 0;
+
+  // Number of records returned by the current request.
+  const displayedCount = traders.length;
+
+  // Cursor pagination metadata.
+  // Never use previous-page metadata while a new cursor is loading.
+  const hasNextPage =
+    !isPlaceholderData &&
+    pagination?.type === "cursor" &&
+    pagination.has_more;
+
+  const nextCursor =
+    !isPlaceholderData &&
+    pagination?.type === "cursor"
+      ? pagination.next_cursor
+      : null;
+
+  const hasPreviousPage = cursorHistory.length > 0;
+
+  const hasActiveFilters = search.trim() !== "";
 
   // Open trader details dialog.
   const handleViewTrader = (trader: Trader) => {
@@ -208,7 +334,86 @@ function TradersPageContent() {
     setSelectedTrader(null);
   };
 
+  // Reset cursor navigation.
+  const resetPagination = () => {
+    setCursor(null);
+    setCursorHistory([]);
+    setCurrentPage(1);
+  };
+
+  // Handle search changes.
+  const handleSearchChange = (value: string) => {
+    setSearch(value);
+    resetPagination();
+  };
+
+  // Reset search.
+  const handleResetFilters = () => {
+    setSearch("");
+    resetPagination();
+  };
+
+  // Navigate to next page.
+  const handleNextPage = () => {
+    if (
+      isFetching ||
+      isPlaceholderData ||
+      !nextCursor ||
+      !hasNextPage
+    ) {
+      return;
+    }
+
+    setCursorHistory((previous) => [
+      ...previous,
+      cursor,
+    ]);
+
+    setCursor(nextCursor);
+
+    setCurrentPage((previous) => previous + 1);
+  };
+
+  // Navigate to previous page.
+  const handlePreviousPage = () => {
+    if (
+      isFetching ||
+      isPlaceholderData ||
+      !hasPreviousPage
+    ) {
+      return;
+    }
+
+    const previousCursor =
+      cursorHistory[cursorHistory.length - 1];
+
+    setCursorHistory((previous) =>
+      previous.slice(0, -1),
+    );
+
+    setCursor(previousCursor);
+
+    setCurrentPage((previous) =>
+      Math.max(previous - 1, 1),
+    );
+  };
+
+  // Change page size.
+  const handlePageSizeChange = (size: number) => {
+    if (isFetching || size === pageSize) {
+      return;
+    }
+
+    setPageSize(size);
+    resetPagination();
+  };
+
+  // Calculate row numbering.
+  const rowNumberStart =
+    (currentPage - 1) * pageSize;
+
   // Table columns.
+  // Sorting is controlled by the API, not locally by DataTable.
   const columns: DataTableColumn<Trader>[] = [
     {
       id: "number",
@@ -221,8 +426,6 @@ function TradersPageContent() {
     {
       id: "trader",
       header: t("columns.trader"),
-      sortable: true,
-      sortValue: (trader) => trader.owner_name ?? "",
       className: "min-w-[210px] py-3.5",
       headerClassName: "min-w-[210px]",
       cell: (trader) => (
@@ -247,38 +450,23 @@ function TradersPageContent() {
       id: "tin",
       header: t("columns.tin"),
       accessor: "tin",
-      sortable: true,
       className: "min-w-[130px] font-mono text-sm",
     },
     {
       id: "business_name",
       header: t("columns.business_name"),
       accessor: "business_name",
-      sortable: true,
       className: "min-w-[200px] text-sm",
     },
     {
       id: "phone_number",
       header: t("columns.phone_number"),
       accessor: "phone_number",
-      sortable: true,
       className: "min-w-[140px] text-sm text-muted-foreground",
     },
     {
       id: "last_imported_at",
       header: t("columns.last_imported"),
-      sortable: true,
-      sortValue: (trader) => {
-        if (!trader.last_imported_at) {
-          return null;
-        }
-
-        const timestamp = new Date(
-          trader.last_imported_at,
-        ).getTime();
-
-        return Number.isNaN(timestamp) ? null : timestamp;
-      },
       className:
         "min-w-[140px] whitespace-nowrap text-sm text-muted-foreground",
       cell: (trader) =>
@@ -320,32 +508,6 @@ function TradersPageContent() {
     },
   ];
 
-  const hasActiveFilters = search.trim() !== "";
-
-  // Reset search.
-  const handleResetFilters = () => {
-    setSearch("");
-    setCurrentPage(1);
-  };
-
-  // Handle page changes.
-  const handlePageChange = (page: number) => {
-    setCurrentPage(
-      Math.min(Math.max(page, 1), totalPages),
-    );
-  };
-
-  // Handle page size changes.
-  const handlePageSizeChange = (size: number) => {
-    setPageSize(size);
-    setCurrentPage(1);
-  };
-
-  // Calculate row numbering.
-  const rowNumberStart =
-    ((pagination?.current_page ?? currentPage) - 1) *
-    (pagination?.per_page ?? pageSize);
-
   return (
     <main className="mx-auto w-full max-w-6xl space-y-6">
       {/* Page Header */}
@@ -358,7 +520,7 @@ function TradersPageContent() {
 
             <span>
               {formatNumber(
-                pagination?.summary.total_traders ?? totalRecords,
+                totalRegistered,
                 dateLocale,
               )}{" "}
               {t("registered_traders")}
@@ -383,8 +545,11 @@ function TradersPageContent() {
                 )}
 
                 <span>
-                  {formatNumber(totalRecords, dateLocale)}{" "}
-                  {t("matching_records")}
+                  {formatNumber(
+                    displayedCount,
+                    dateLocale,
+                  )}{" "}
+                  {t("displayed_records")}
                 </span>
               </div>
             </div>
@@ -396,10 +561,7 @@ function TradersPageContent() {
 
           <DataTableToolbar
             searchValue={search}
-            onSearchChange={(value) => {
-              setSearch(value);
-              setCurrentPage(1);
-            }}
+            onSearchChange={handleSearchChange}
             searchPlaceholder={t("search_placeholder")}
             onReset={
               hasActiveFilters
@@ -466,13 +628,17 @@ function TradersPageContent() {
               }
             />
 
-            {/* Server-side Pagination */}
-            <DataTablePagination
-              page={pagination?.current_page ?? currentPage}
-              pageSize={pagination?.per_page ?? pageSize}
-              totalItems={totalRecords}
-              pageSizeOptions={PAGE_SIZE_OPTIONS}
-              onPageChange={handlePageChange}
+            {/* Cursor-based Pagination */}
+            <CursorPagination
+              page={currentPage}
+              pageSize={pageSize}
+              displayedCount={displayedCount}
+              hasPreviousPage={hasPreviousPage}
+              hasNextPage={hasNextPage}
+              isFetching={isFetching || isPlaceholderData}
+              locale={dateLocale}
+              onPreviousPage={handlePreviousPage}
+              onNextPage={handleNextPage}
               onPageSizeChange={handlePageSizeChange}
             />
           </>

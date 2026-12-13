@@ -1,17 +1,14 @@
+
 "use client";
 
-import {
-  useQuery,
-  type UseQueryOptions,
-} from "@tanstack/react-query";
-
+import { useQuery } from "@tanstack/react-query";
 
 import type {
-  TraderDetails,
   TraderFilters,
   TraderListResponse,
   TraderResponse,
 } from "@/types/trader";
+
 import { traderService } from "@/services/trader-service";
 
 /*
@@ -55,6 +52,7 @@ export function useTraders(
 
     enabled: options.enabled ?? true,
 
+    // Keep previous records visible during pagination.
     placeholderData: (previousData) => previousData,
 
     staleTime: 30 * 1000,

@@ -1,3 +1,4 @@
+
 export type PaymentStatus = "PAID" | "UNPAID";
 
 export type RegistrationStatus = "ACTIVE" | "REMOVED";
@@ -7,6 +8,10 @@ export type AnnualPeriodStatus =
   | "ACTIVE"
   | "CLOSED"
   | "ARCHIVED";
+
+// ======================================================
+// TRADER
+// ======================================================
 
 export interface Trader {
   id: string;
@@ -20,6 +25,10 @@ export interface Trader {
   annual_traders_count: number;
 }
 
+// ======================================================
+// ANNUAL PERIOD
+// ======================================================
+
 export interface TraderAnnualPeriod {
   id: string;
   name: string;
@@ -28,6 +37,10 @@ export interface TraderAnnualPeriod {
   start_date: string;
   end_date: string;
 }
+
+// ======================================================
+// TRADER ANNUAL REGISTRATION
+// ======================================================
 
 export interface TraderAnnualRegistration {
   id: string;
@@ -39,9 +52,17 @@ export interface TraderAnnualRegistration {
   removed_at: string | null;
 }
 
+// ======================================================
+// TRADER DETAILS
+// ======================================================
+
 export interface TraderDetails extends Trader {
   annual_traders: TraderAnnualRegistration[];
 }
+
+// ======================================================
+// TRADER SUMMARY
+// ======================================================
 
 export interface TraderSummary {
   total_traders: number;
@@ -51,11 +72,16 @@ export interface TraderSummary {
   unpaid_annual_registrations: number;
 }
 
+// ======================================================
+// TRADER FILTERS
+// ======================================================
+
 export interface TraderFilters {
   search?: string;
   annual_period_id?: string;
   payment_status?: PaymentStatus;
   registration_status?: RegistrationStatus;
+
   sort_by?:
     | "tin"
     | "business_name"
@@ -63,21 +89,41 @@ export interface TraderFilters {
     | "phone_number"
     | "last_imported_at"
     | "created_at";
+
   sort_direction?: "asc" | "desc";
+
   per_page?: number;
-  page?: number;
+
+  // Laravel cursor pagination
+  cursor?: string;
 }
 
-export interface TraderPaginationMeta {
-  current_page: number;
+// ======================================================
+// CURSOR PAGINATION
+// ======================================================
+
+export interface TraderCursorPaginationMeta {
+  type: "cursor";
   per_page: number;
-  total: number;
-  last_page: number;
-  from: number | null;
-  to: number | null;
+  next_cursor: string | null;
+  prev_cursor: string | null;
+  next_page_url: string | null;
+  prev_page_url: string | null;
   has_more: boolean;
+}
+
+// ======================================================
+// TRADER PAGINATION META
+// ======================================================
+
+export interface TraderPaginationMeta {
+  pagination: TraderCursorPaginationMeta;
   summary: TraderSummary;
 }
+
+// ======================================================
+// TRADER LIST RESPONSE
+// ======================================================
 
 export interface TraderListResponse {
   success: boolean;
@@ -86,6 +132,10 @@ export interface TraderListResponse {
   errors: unknown | null;
   meta: TraderPaginationMeta;
 }
+
+// ======================================================
+// SINGLE TRADER RESPONSE
+// ======================================================
 
 export interface TraderResponse {
   success: boolean;
