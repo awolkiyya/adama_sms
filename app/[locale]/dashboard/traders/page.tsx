@@ -15,6 +15,10 @@ import {
   UserRound,
   ChevronLeft,
   ChevronRight,
+  MapPin,
+  Download,
+  FileSpreadsheet,
+  FileText,
 } from "lucide-react";
 
 import {
@@ -60,6 +64,10 @@ const LOCALE_MAP: Record<string, string> = {
   am: "am-ET",
   or: "om-ET",
 };
+
+// ======================================================
+// HELPERS
+// ======================================================
 
 // Format date without UTC timezone shifting.
 function formatDate(
@@ -122,7 +130,21 @@ function getInitials(name: string | null): string {
     .join("");
 }
 
-// Reusable detail row.
+// Build readable business location.
+function getTraderLocation(trader: Trader): string {
+  return [
+    trader.city,
+    trader.subcity,
+    trader.wereda,
+  ]
+    .filter((value): value is string => Boolean(value?.trim()))
+    .join(", ") || "—";
+}
+
+// ======================================================
+// DETAIL ITEM
+// ======================================================
+
 function DetailItem({
   icon: Icon,
   label,
@@ -157,7 +179,10 @@ function DetailItem({
   );
 }
 
-// Cursor pagination component.
+// ======================================================
+// CURSOR PAGINATION
+// ======================================================
+
 function CursorPagination({
   page,
   pageSize,
@@ -250,7 +275,10 @@ function CursorPagination({
   );
 }
 
-// Main Traders content.
+// ======================================================
+// MAIN TRADERS CONTENT
+// ======================================================
+
 function TradersPageContent() {
   const t = useTranslations("traders");
   const locale = useLocale();
@@ -261,18 +289,23 @@ function TradersPageContent() {
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
 
-  // Current cursor and cursor history.
   const [cursor, setCursor] = useState<string | null>(null);
 
   const [cursorHistory, setCursorHistory] = useState<
     (string | null)[]
   >([]);
 
-  // Selected trader for the details dialog.
   const [selectedTrader, setSelectedTrader] =
     useState<Trader | null>(null);
 
-  // Build API filters.
+  const [exportingFormat, setExportingFormat] = useState<
+    "xlsx" | "csv" | null
+  >(null);
+
+  // ====================================================
+  // API FILTERS
+  // ====================================================
+
   const filters = useMemo<TraderFilters>(
     () => ({
       search: search.trim() || undefined,
@@ -284,7 +317,10 @@ function TradersPageContent() {
     [search, cursor, pageSize],
   );
 
-  // Fetch traders from Laravel API.
+  // ====================================================
+  // FETCH TRADERS
+  // ====================================================
+
   const {
     data,
     isLoading,
@@ -298,17 +334,11 @@ function TradersPageContent() {
   const traders = data?.data ?? [];
 
   const pagination = data?.meta?.pagination;
-
   const summary = data?.meta?.summary;
 
-  // Global registered trader count.
   const totalRegistered = summary?.total_traders ?? 0;
-
-  // Number of records returned by the current request.
   const displayedCount = traders.length;
 
-  // Cursor pagination metadata.
-  // Never use previous-page metadata while a new cursor is loading.
   const hasNextPage =
     !isPlaceholderData &&
     pagination?.type === "cursor" &&
@@ -324,36 +354,26 @@ function TradersPageContent() {
 
   const hasActiveFilters = search.trim() !== "";
 
-  // Open trader details dialog.
-  const handleViewTrader = (trader: Trader) => {
-    setSelectedTrader(trader);
-  };
+  // ====================================================
+  // CURSOR NAVIGATION
+  // ====================================================
 
-  // Close trader details dialog.
-  const handleCloseDetails = () => {
-    setSelectedTrader(null);
-  };
-
-  // Reset cursor navigation.
   const resetPagination = () => {
     setCursor(null);
     setCursorHistory([]);
     setCurrentPage(1);
   };
 
-  // Handle search changes.
   const handleSearchChange = (value: string) => {
     setSearch(value);
     resetPagination();
   };
 
-  // Reset search.
   const handleResetFilters = () => {
     setSearch("");
     resetPagination();
   };
 
-  // Navigate to next page.
   const handleNextPage = () => {
     if (
       isFetching ||
@@ -370,11 +390,9 @@ function TradersPageContent() {
     ]);
 
     setCursor(nextCursor);
-
     setCurrentPage((previous) => previous + 1);
   };
 
-  // Navigate to previous page.
   const handlePreviousPage = () => {
     if (
       isFetching ||
@@ -392,13 +410,11 @@ function TradersPageContent() {
     );
 
     setCursor(previousCursor);
-
     setCurrentPage((previous) =>
       Math.max(previous - 1, 1),
     );
   };
 
-  // Change page size.
   const handlePageSizeChange = (size: number) => {
     if (isFetching || size === pageSize) {
       return;
@@ -408,12 +424,94 @@ function TradersPageContent() {
     resetPagination();
   };
 
-  // Calculate row numbering.
+  // ====================================================
+  // TRADER DETAILS
+  // ====================================================
+
+  const handleViewTrader = (trader: Trader) => {
+    setSelectedTrader(trader);
+  };
+
+  const handleCloseDetails = () => {
+    setSelectedTrader(null);
+  };
+
+  // ====================================================
+  // EXPORT
+  // ====================================================
+
+  const handleExport = async (format: "xlsx" | "csv") => {
+    if (exportingFormat) {
+      return;
+    }
+
+    setExportingFormat(format);
+
+    try {
+      const params = new URLSearchParams();
+
+      if (search.trim()) {
+        params.set("search", search.trim());
+      }
+
+      params.set("format", format);
+
+      const response = await fetch(
+        `/api/v1/traders/export?${params.toString()}`,
+        {
+          method: "GET",
+          credentials: "include",
+          headers: {
+            Accept:
+              format === "xlsx"
+                ? "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                : "text/csv",
+          },
+        },
+      );
+
+      if (!response.ok) {
+        throw new Error(
+          `Export failed (${response.status}).`,
+        );
+      }
+
+      const blob = await response.blob();
+
+      const downloadUrl = window.URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+
+      link.href = downloadUrl;
+      link.download = `adama-traders-${new Date()
+        .toISOString()
+        .replace(/[:.]/g, "-")}.${format}`;
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      window.URL.revokeObjectURL(downloadUrl);
+    } catch (exportError) {
+      console.error("Trader export failed:", exportError);
+
+      window.alert(
+        exportError instanceof Error
+          ? exportError.message
+          : "Unable to export traders.",
+      );
+    } finally {
+      setExportingFormat(null);
+    }
+  };
+
+  // ====================================================
+  // TABLE
+  // ====================================================
+
   const rowNumberStart =
     (currentPage - 1) * pageSize;
 
-  // Table columns.
-  // Sorting is controlled by the API, not locally by DataTable.
   const columns: DataTableColumn<Trader>[] = [
     {
       id: "number",
@@ -462,7 +560,21 @@ function TradersPageContent() {
       id: "phone_number",
       header: t("columns.phone_number"),
       accessor: "phone_number",
-      className: "min-w-[140px] text-sm text-muted-foreground",
+      className: "min-w-[140px] font-mono text-sm text-muted-foreground",
+    },
+    {
+      id: "location",
+      header: t("columns.location"),
+      className: "min-w-[200px] text-sm",
+      cell: (trader) => (
+        <div className="flex items-start gap-2">
+          <MapPin className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
+
+          <span className="text-sm text-muted-foreground">
+            {getTraderLocation(trader)}
+          </span>
+        </div>
+      ),
     },
     {
       id: "last_imported_at",
@@ -508,23 +620,63 @@ function TradersPageContent() {
     },
   ];
 
+  // ====================================================
+  // RENDER
+  // ====================================================
+
   return (
-    <main className="mx-auto w-full max-w-6xl space-y-6">
+    <main className="mx-auto w-full max-w-7xl space-y-6">
       {/* Page Header */}
       <PageHeader
         title={t("title")}
         description={t("description")}
         actions={
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Users className="size-4" />
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              <Users className="size-4" />
 
-            <span>
-              {formatNumber(
-                totalRegistered,
-                dateLocale,
-              )}{" "}
-              {t("registered_traders")}
-            </span>
+              <span>
+                {formatNumber(totalRegistered, dateLocale)}{" "}
+                {t("registered_traders")}
+              </span>
+            </div>
+
+            <Can resource="traders" action="export">
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-input bg-background px-3 text-sm font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground disabled:pointer-events-none disabled:opacity-50"
+                disabled={exportingFormat !== null}
+              >
+                {exportingFormat ? (
+                  <span className="size-4 animate-spin rounded-full border-2 border-current border-r-transparent" />
+                ) : (
+                  <Download className="size-4" />
+                )}
+
+                {exportingFormat
+                  ? t("export.exporting")
+                  : t("export.button")}
+              </DropdownMenuTrigger>
+
+              <DropdownMenuContent align="end" className="w-48">
+                <DropdownMenuItem
+                  disabled={exportingFormat !== null}
+                  onClick={() => handleExport("xlsx")}
+                >
+                  <FileSpreadsheet className="mr-2 size-4" />
+                  {t("export.excel")}
+                </DropdownMenuItem>
+
+                <DropdownMenuItem
+                  disabled={exportingFormat !== null}
+                  onClick={() => handleExport("csv")}
+                >
+                  <FileText className="mr-2 size-4" />
+                  {t("export.csv")}
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+            </Can>
           </div>
         }
       />
@@ -545,10 +697,7 @@ function TradersPageContent() {
                 )}
 
                 <span>
-                  {formatNumber(
-                    displayedCount,
-                    dateLocale,
-                  )}{" "}
+                  {formatNumber(displayedCount, dateLocale)}{" "}
                   {t("displayed_records")}
                 </span>
               </div>
@@ -628,7 +777,7 @@ function TradersPageContent() {
               }
             />
 
-            {/* Cursor-based Pagination */}
+            {/* Cursor Pagination */}
             <CursorPagination
               page={currentPage}
               pageSize={pageSize}
@@ -710,6 +859,24 @@ function TradersPageContent() {
                     />
 
                     <DetailItem
+                      icon={MapPin}
+                      label={t("details.city")}
+                      value={selectedTrader.city}
+                    />
+
+                    <DetailItem
+                      icon={MapPin}
+                      label={t("details.subcity")}
+                      value={selectedTrader.subcity}
+                    />
+
+                    <DetailItem
+                      icon={MapPin}
+                      label={t("details.wereda")}
+                      value={selectedTrader.wereda}
+                    />
+
+                    <DetailItem
                       icon={CalendarDays}
                       label={t("details.last_imported")}
                       value={formatDate(
@@ -738,7 +905,10 @@ function TradersPageContent() {
   );
 }
 
-// Protect the complete Traders page.
+// ======================================================
+// PROTECTED PAGE
+// ======================================================
+
 export default function TradersPage() {
   return (
     <ProtectedRoute

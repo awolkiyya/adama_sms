@@ -1,4 +1,3 @@
-
 export type PaymentStatus = "PAID" | "UNPAID";
 
 export type RegistrationStatus = "ACTIVE" | "REMOVED";
@@ -19,9 +18,16 @@ export interface Trader {
   business_name: string;
   owner_name: string | null;
   phone_number: string;
+
+  // Business location
+  city: string | null;
+  subcity: string | null;
+  wereda: string | null;
+
   last_imported_at: string | null;
   created_at: string;
   updated_at: string;
+
   annual_traders_count: number;
 }
 
@@ -77,21 +83,31 @@ export interface TraderSummary {
 // ======================================================
 
 export interface TraderFilters {
+  // Global search:
+  // TIN, business name, owner name, phone number,
+  // city, subcity, and wereda.
   search?: string;
+
+  // Annual registration filters
   annual_period_id?: string;
   payment_status?: PaymentStatus;
   registration_status?: RegistrationStatus;
 
+  // Sorting
   sort_by?:
     | "tin"
     | "business_name"
     | "owner_name"
     | "phone_number"
+    | "city"
+    | "subcity"
+    | "wereda"
     | "last_imported_at"
     | "created_at";
 
   sort_direction?: "asc" | "desc";
 
+  // Pagination
   per_page?: number;
 
   // Laravel cursor pagination
