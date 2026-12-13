@@ -4,7 +4,6 @@
 import { useMemo, useState } from "react";
 import { isAxiosError } from "axios";
 import { useLocale, useTranslations } from "next-intl";
-
 import {
   Eye,
   MoreHorizontal,
@@ -21,9 +20,7 @@ import {
   FileSpreadsheet,
   FileText,
   Loader2,
-  X,
 } from "lucide-react";
-
 import type { LucideIcon } from "lucide-react";
 
 import {
@@ -82,7 +79,6 @@ type ExportFormat = "xlsx" | "csv";
 // HELPERS
 // ======================================================
 
-// Format date without UTC timezone shifting.
 function formatDate(
   value: string | null,
   locale: string,
@@ -117,7 +113,6 @@ function formatDate(
   }).format(date);
 }
 
-// Format numbers according to the active locale.
 function formatNumber(
   value: number,
   locale: string,
@@ -125,7 +120,6 @@ function formatNumber(
   return new Intl.NumberFormat(locale).format(value);
 }
 
-// Generate trader initials.
 function getInitials(name: string | null): string {
   if (!name?.trim()) return "—";
 
@@ -137,7 +131,6 @@ function getInitials(name: string | null): string {
     .join("");
 }
 
-// Build readable business location.
 function getTraderLocation(trader: Trader): string {
   return [
     trader.city,
@@ -148,7 +141,6 @@ function getTraderLocation(trader: Trader): string {
     .join(", ") || "—";
 }
 
-// Generate a safe export timestamp.
 function getExportTimestamp(): string {
   return new Date()
     .toISOString()
@@ -156,8 +148,55 @@ function getExportTimestamp(): string {
     .replace(/\.\d{3}Z$/, "Z");
 }
 
-// Extract a useful error message from Axios errors.
-// Axios returns error response data as Blob when responseType is "blob".
+function getResponseContentType(headers: unknown): string {
+  if (
+    typeof headers === "object" &&
+    headers !== null &&
+    "get" in headers &&
+    typeof headers.get === "function"
+  ) {
+    const value = headers.get("content-type");
+    return typeof value === "string" ? value.toLowerCase() : "";
+  }
+
+  if (typeof headers === "object" && headers !== null) {
+    const record = headers as Record<string, unknown>;
+
+    const value =
+      record["content-type"] ??
+      record["Content-Type"];
+
+    return typeof value === "string" ? value.toLowerCase() : "";
+  }
+
+  return "";
+}
+
+async function getBlobErrorMessage(
+  blob: Blob,
+): Promise<string | null> {
+  try {
+    const text = await blob.text();
+
+    if (!text.trim()) return null;
+
+    const parsed: unknown = JSON.parse(text);
+
+    if (
+      typeof parsed === "object" &&
+      parsed !== null &&
+      "message" in parsed &&
+      typeof parsed.message === "string"
+    ) {
+      return parsed.message;
+    }
+
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 async function getExportErrorMessage(
   error: unknown,
 ): Promise<string> {
@@ -181,34 +220,14 @@ async function getExportErrorMessage(
   }
 
   if (status === 422) {
-    return "The export filters are invalid. Please check your input.";
+    return "The export request is invalid. Please try again.";
   }
 
   const responseData: unknown = error.response?.data;
 
   if (responseData instanceof Blob) {
-    try {
-      const text = await responseData.text();
-
-      if (text.trim()) {
-        try {
-          const parsed: unknown = JSON.parse(text);
-
-          if (
-            typeof parsed === "object" &&
-            parsed !== null &&
-            "message" in parsed &&
-            typeof parsed.message === "string"
-          ) {
-            return parsed.message;
-          }
-        } catch {
-          // Response was not JSON.
-        }
-      }
-    } catch {
-      // Unable to read response blob.
-    }
+    const message = await getBlobErrorMessage(responseData);
+    if (message) return message;
   }
 
   if (
@@ -367,10 +386,8 @@ function TradersPageContent() {
 
   const dateLocale = LOCALE_MAP[locale] ?? "en-GB";
 
-  // Listing search.
   const [search, setSearch] = useState("");
 
-  // Cursor pagination.
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
 
@@ -380,18 +397,11 @@ function TradersPageContent() {
     (string | null)[]
   >([]);
 
-  // Selected trader.
   const [selectedTrader, setSelectedTrader] =
     useState<Trader | null>(null);
 
-  // Export state.
   const [exportingFormat, setExportingFormat] =
     useState<ExportFormat | null>(null);
-
-  // Export location filters.
-  const [exportCity, setExportCity] = useState("");
-  const [exportSubcity, setExportSubcity] = useState("");
-  const [exportWereda, setExportWereda] = useState("");
 
   // ====================================================
   // API FILTERS
@@ -444,11 +454,6 @@ function TradersPageContent() {
   const hasPreviousPage = cursorHistory.length > 0;
 
   const hasActiveFilters = search.trim() !== "";
-
-  const hasExportLocationFilters =
-    exportCity.trim() !== "" ||
-    exportSubcity.trim() !== "" ||
-    exportWereda.trim() !== "";
 
   // ====================================================
   // CURSOR NAVIGATION
@@ -539,16 +544,6 @@ function TradersPageContent() {
   };
 
   // ====================================================
-  // EXPORT FILTERS
-  // ====================================================
-
-  const handleResetExportFilters = () => {
-    setExportCity("");
-    setExportSubcity("");
-    setExportWereda("");
-  };
-
-  // ====================================================
   // EXPORT
   // ====================================================
 
@@ -561,14 +556,10 @@ function TradersPageContent() {
       const params = new URLSearchParams();
 
       const searchValue = search.trim();
-      const cityValue = exportCity.trim();
-      const subcityValue = exportSubcity.trim();
-      const weredaValue = exportWereda.trim();
 
-      if (searchValue) params.set("search", searchValue);
-      if (cityValue) params.set("city", cityValue);
-      if (subcityValue) params.set("subcity", subcityValue);
-      if (weredaValue) params.set("wereda", weredaValue);
+      if (searchValue) {
+        params.set("search", searchValue);
+      }
 
       params.set("format", format);
 
@@ -586,36 +577,25 @@ function TradersPageContent() {
         },
       );
 
-      const blob = response.data as Blob;
+      const blob: unknown = response.data;
 
-      // Axios header values are a union type.
-      // Narrow the value before using string methods.
-      const rawContentType: unknown =
-        response.headers["content-type"];
+      if (!(blob instanceof Blob) || blob.size === 0) {
+        throw new Error("The export file is empty.");
+      }
 
-      const contentType =
-        typeof rawContentType === "string"
-          ? rawContentType.toLowerCase()
-          : "";
+      const contentType = getResponseContentType(
+        response.headers,
+      );
 
-      // Handle an error response returned with HTTP 200.
       if (
         contentType.includes("application/json") ||
         contentType.includes("+json")
       ) {
-        throw new Error(
-          await getExportErrorMessage({
-            response: {
-              data: blob,
-              status: response.status,
-            },
-            message: "Unable to export traders.",
-          } as Parameters<typeof getExportErrorMessage>[0],
-        ));
-      }
+        const message = await getBlobErrorMessage(blob);
 
-      if (!(blob instanceof Blob) || blob.size === 0) {
-        throw new Error("The export file is empty.");
+        throw new Error(
+          message || "The server could not generate the export file.",
+        );
       }
 
       const filename =
@@ -632,7 +612,6 @@ function TradersPageContent() {
       link.click();
       link.remove();
 
-      // Allow the browser to start downloading before revoking.
       window.setTimeout(() => {
         window.URL.revokeObjectURL(downloadUrl);
       }, 1000);
@@ -769,7 +748,6 @@ function TradersPageContent() {
 
   return (
     <main className="mx-auto w-full max-w-7xl space-y-6">
-      {/* Page Header */}
       <PageHeader
         title={t("title")}
         description={t("description")}
@@ -824,9 +802,7 @@ function TradersPageContent() {
         }
       />
 
-      {/* Trader Records */}
       <section className="overflow-hidden rounded-lg border bg-card">
-        {/* Section Header and Toolbar */}
         <div className="space-y-4 border-b p-4 sm:p-5">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -861,112 +837,17 @@ function TradersPageContent() {
                 : undefined
             }
           />
-
-          {/* Export Location Filters */}
-          <div className="space-y-3 rounded-lg border bg-muted/20 p-3.5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <MapPin className="size-4 text-muted-foreground" />
-
-                <h3 className="text-sm font-medium">
-                  Export location filters
-                </h3>
-              </div>
-
-              {hasExportLocationFilters && (
-                <button
-                  type="button"
-                  onClick={handleResetExportFilters}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  <X className="size-3.5" />
-                  Clear location filters
-                </button>
-              )}
-            </div>
-
-            <div className="grid gap-3 sm:grid-cols-3">
-              <div className="space-y-1.5">
-                <label
-                  htmlFor="export-city"
-                  className="text-xs font-medium text-muted-foreground"
-                >
-                  City
-                </label>
-
-                <input
-                  id="export-city"
-                  type="text"
-                  value={exportCity}
-                  onChange={(event) =>
-                    setExportCity(event.target.value)
-                  }
-                  placeholder="Enter city"
-                  maxLength={255}
-                  className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring"
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <label
-                  htmlFor="export-subcity"
-                  className="text-xs font-medium text-muted-foreground"
-                >
-                  Subcity
-                </label>
-
-                <input
-                  id="export-subcity"
-                  type="text"
-                  value={exportSubcity}
-                  onChange={(event) =>
-                    setExportSubcity(event.target.value)
-                  }
-                  placeholder="Enter subcity"
-                  maxLength={255}
-                  className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring"
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <label
-                  htmlFor="export-wereda"
-                  className="text-xs font-medium text-muted-foreground"
-                >
-                  Wereda
-                </label>
-
-                <input
-                  id="export-wereda"
-                  type="text"
-                  value={exportWereda}
-                  onChange={(event) =>
-                    setExportWereda(event.target.value)
-                  }
-                  placeholder="Enter wereda"
-                  maxLength={255}
-                  className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring"
-                />
-              </div>
-            </div>
-
-            <p className="text-xs text-muted-foreground">
-              These location filters apply to Excel and CSV exports.
-              Leave them empty to export all locations.
-            </p>
-          </div>
         </div>
 
-        {/* Loading State */}
         {isLoading && (
           <div className="flex min-h-64 items-center justify-center">
-            <p className="text-sm text-muted-foreground">
+            <Loader2 className="size-5 animate-spin text-muted-foreground" />
+            <span className="ml-2 text-sm text-muted-foreground">
               {t("loading")}
-            </p>
+            </span>
           </div>
         )}
 
-        {/* Error State */}
         {!isLoading && isError && (
           <div className="flex min-h-64 flex-col items-center justify-center gap-2 p-6 text-center">
             <p className="text-sm font-medium text-destructive">
@@ -977,17 +858,17 @@ function TradersPageContent() {
               {error?.message || t("unexpected_error")}
             </p>
 
-            <button
+            <Button
               type="button"
+              variant="outline"
+              size="sm"
               onClick={() => refetch()}
-              className="text-sm font-medium text-primary underline-offset-4 hover:underline"
             >
               {t("try_again")}
-            </button>
+            </Button>
           </div>
         )}
 
-        {/* Data Table */}
         {!isLoading && !isError && (
           <>
             <DataTable
@@ -1014,7 +895,6 @@ function TradersPageContent() {
               }
             />
 
-            {/* Cursor Pagination */}
             <CursorPagination
               page={currentPage}
               pageSize={pageSize}
@@ -1031,7 +911,6 @@ function TradersPageContent() {
         )}
       </section>
 
-      {/* Trader Details Dialog */}
       <Dialog
         open={selectedTrader !== null}
         onOpenChange={(open) => {
@@ -1060,66 +939,64 @@ function TradersPageContent() {
                 </div>
               </DialogHeader>
 
-              <div className="space-y-4">
-                <div>
-                  <h3 className="mb-3 text-sm font-semibold">
-                    {t("details.section_title")}
-                  </h3>
+              <div>
+                <h3 className="mb-3 text-sm font-semibold">
+                  {t("details.section_title")}
+                </h3>
 
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <DetailItem
-                      icon={UserRound}
-                      label={t("details.owner_name")}
-                      value={selectedTrader.owner_name}
-                    />
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <DetailItem
+                    icon={UserRound}
+                    label={t("details.owner_name")}
+                    value={selectedTrader.owner_name}
+                  />
 
-                    <DetailItem
-                      icon={Hash}
-                      label={t("details.tin")}
-                      value={selectedTrader.tin}
-                      mono
-                    />
+                  <DetailItem
+                    icon={Hash}
+                    label={t("details.tin")}
+                    value={selectedTrader.tin}
+                    mono
+                  />
 
-                    <DetailItem
-                      icon={Building2}
-                      label={t("details.business_name")}
-                      value={selectedTrader.business_name}
-                    />
+                  <DetailItem
+                    icon={Building2}
+                    label={t("details.business_name")}
+                    value={selectedTrader.business_name}
+                  />
 
-                    <DetailItem
-                      icon={Phone}
-                      label={t("details.phone_number")}
-                      value={selectedTrader.phone_number}
-                      mono
-                    />
+                  <DetailItem
+                    icon={Phone}
+                    label={t("details.phone_number")}
+                    value={selectedTrader.phone_number}
+                    mono
+                  />
 
-                    <DetailItem
-                      icon={MapPin}
-                      label={t("details.city")}
-                      value={selectedTrader.city}
-                    />
+                  <DetailItem
+                    icon={MapPin}
+                    label={t("details.city")}
+                    value={selectedTrader.city}
+                  />
 
-                    <DetailItem
-                      icon={MapPin}
-                      label={t("details.subcity")}
-                      value={selectedTrader.subcity}
-                    />
+                  <DetailItem
+                    icon={MapPin}
+                    label={t("details.subcity")}
+                    value={selectedTrader.subcity}
+                  />
 
-                    <DetailItem
-                      icon={MapPin}
-                      label={t("details.wereda")}
-                      value={selectedTrader.wereda}
-                    />
+                  <DetailItem
+                    icon={MapPin}
+                    label={t("details.wereda")}
+                    value={selectedTrader.wereda}
+                  />
 
-                    <DetailItem
-                      icon={CalendarDays}
-                      label={t("details.last_imported")}
-                      value={formatDate(
-                        selectedTrader.last_imported_at,
-                        dateLocale,
-                      )}
-                    />
-                  </div>
+                  <DetailItem
+                    icon={CalendarDays}
+                    label={t("details.last_imported")}
+                    value={formatDate(
+                      selectedTrader.last_imported_at,
+                      dateLocale,
+                    )}
+                  />
                 </div>
               </div>
 
