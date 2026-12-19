@@ -33,6 +33,36 @@ export const traderKeys = {
 
 /*
 |--------------------------------------------------------------------------
+| Normalize Trader Filters
+|--------------------------------------------------------------------------
+*/
+
+function normalizeTraderFilters(
+  filters: TraderFilters,
+): TraderFilters {
+  return {
+    ...filters,
+
+    search: filters.search?.trim() || undefined,
+
+    min_license_count:
+      filters.min_license_count ?? undefined,
+
+    max_license_count:
+      filters.max_license_count ?? undefined,
+
+    cursor: filters.cursor || undefined,
+
+    per_page: filters.per_page ?? 10,
+
+    sort_by: filters.sort_by ?? "created_at",
+
+    sort_direction: filters.sort_direction ?? "desc",
+  };
+}
+
+/*
+|--------------------------------------------------------------------------
 | Trader List
 |--------------------------------------------------------------------------
 */
@@ -45,10 +75,14 @@ export function useTraders(
   filters: TraderFilters = {},
   options: UseTradersOptions = {},
 ) {
-  return useQuery<TraderListResponse, Error>({
-    queryKey: traderKeys.list(filters),
+  const normalizedFilters =
+    normalizeTraderFilters(filters);
 
-    queryFn: () => traderService.getAll(filters),
+  return useQuery<TraderListResponse, Error>({
+    queryKey: traderKeys.list(normalizedFilters),
+
+    queryFn: () =>
+      traderService.getAll(normalizedFilters),
 
     enabled: options.enabled ?? true,
 

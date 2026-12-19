@@ -2,6 +2,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { isAxiosError } from "axios";
 import { useLocale, useTranslations } from "next-intl";
 import {
@@ -20,6 +21,8 @@ import {
   FileSpreadsheet,
   FileText,
   Loader2,
+  ClipboardList,
+  ArrowUpRight,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -56,6 +59,7 @@ import { useTraders } from "@/hooks/useTraders";
 
 import type {
   Trader,
+  TraderLicense,
   TraderFilters,
 } from "@/types/trader";
 
@@ -131,13 +135,16 @@ function getInitials(name: string | null): string {
     .join("");
 }
 
-function getTraderLocation(trader: Trader): string {
+function getLicenseLocation(license: TraderLicense): string {
   return [
-    trader.city,
-    trader.subcity,
-    trader.wereda,
+    license.city,
+    license.subcity,
+    license.wereda,
   ]
-    .filter((value): value is string => Boolean(value?.trim()))
+    .filter(
+      (value): value is string =>
+        Boolean(value?.trim()),
+    )
     .join(", ") || "—";
 }
 
@@ -156,7 +163,10 @@ function getResponseContentType(headers: unknown): string {
     typeof headers.get === "function"
   ) {
     const value = headers.get("content-type");
-    return typeof value === "string" ? value.toLowerCase() : "";
+
+    return typeof value === "string"
+      ? value.toLowerCase()
+      : "";
   }
 
   if (typeof headers === "object" && headers !== null) {
@@ -166,7 +176,9 @@ function getResponseContentType(headers: unknown): string {
       record["content-type"] ??
       record["Content-Type"];
 
-    return typeof value === "string" ? value.toLowerCase() : "";
+    return typeof value === "string"
+      ? value.toLowerCase()
+      : "";
   }
 
   return "";
@@ -227,6 +239,7 @@ async function getExportErrorMessage(
 
   if (responseData instanceof Blob) {
     const message = await getBlobErrorMessage(responseData);
+
     if (message) return message;
   }
 
@@ -240,6 +253,23 @@ async function getExportErrorMessage(
   }
 
   return error.message || defaultMessage;
+}
+
+function parseLicenseCount(
+  value: string,
+): number | undefined {
+  if (value.trim() === "") return undefined;
+
+  const parsed = Number(value);
+
+  if (
+    !Number.isSafeInteger(parsed) ||
+    parsed < 0
+  ) {
+    return undefined;
+  }
+
+  return parsed;
 }
 
 // ======================================================
@@ -377,16 +407,60 @@ function CursorPagination({
 }
 
 // ======================================================
+// LICENSE DETAILS
+// ======================================================
+
+function LicenseDetails({
+  license,
+}: {
+  license: TraderLicense;
+}) {
+  return (
+    <div className="rounded-lg border p-4">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="flex min-w-0 items-start gap-3">
+          <div className="flex size-9 shrink-0 items-center justify-center rounded-md bg-muted">
+            <Building2 className="size-4 text-muted-foreground" />
+          </div>
+
+          <div className="min-w-0">
+            <p className="break-words text-sm font-semibold">
+              {license.business_name || "—"}
+            </p>
+
+            <p className="mt-1 font-mono text-xs text-muted-foreground">
+              {license.license_number}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-3 flex items-start gap-2 border-t pt-3">
+        <MapPin className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
+
+        <p className="text-sm text-muted-foreground">
+          {getLicenseLocation(license)}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+// ======================================================
 // MAIN TRADERS CONTENT
 // ======================================================
 
 function TradersPageContent() {
   const t = useTranslations("traders");
   const locale = useLocale();
+  const router = useRouter();
 
   const dateLocale = LOCALE_MAP[locale] ?? "en-GB";
 
   const [search, setSearch] = useState("");
+
+  const [minLicenseCount, setMinLicenseCount] = useState("");
+  const [maxLicenseCount, setMaxLicenseCount] = useState("");
 
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
@@ -404,18 +478,57 @@ function TradersPageContent() {
     useState<ExportFormat | null>(null);
 
   // ====================================================
+  // LICENSE COUNT FILTER VALIDATION
+  // ====================================================
+
+  const parsedMinLicenseCount = parseLicenseCount(
+    minLicenseCount,
+  );
+
+  const parsedMaxLicenseCount = parseLicenseCount(
+    maxLicenseCount,
+  );
+
+  const hasInvalidLicenseCount =
+    (minLicenseCount.trim() !== "" &&
+      parsedMinLicenseCount === undefined) ||
+    (maxLicenseCount.trim() !== "" &&
+      parsedMaxLicenseCount === undefined) ||
+    (parsedMinLicenseCount !== undefined &&
+      parsedMaxLicenseCount !== undefined &&
+      parsedMaxLicenseCount < parsedMinLicenseCount);
+
+  // ====================================================
   // API FILTERS
   // ====================================================
 
   const filters = useMemo<TraderFilters>(
     () => ({
       search: search.trim() || undefined,
+
+      min_license_count:
+        !hasInvalidLicenseCount
+          ? parsedMinLicenseCount
+          : undefined,
+
+      max_license_count:
+        !hasInvalidLicenseCount
+          ? parsedMaxLicenseCount
+          : undefined,
+
       cursor: cursor ?? undefined,
       per_page: pageSize,
       sort_by: "created_at",
       sort_direction: "desc",
     }),
-    [search, cursor, pageSize],
+    [
+      search,
+      parsedMinLicenseCount,
+      parsedMaxLicenseCount,
+      hasInvalidLicenseCount,
+      cursor,
+      pageSize,
+    ],
   );
 
   // ====================================================
@@ -453,7 +566,10 @@ function TradersPageContent() {
 
   const hasPreviousPage = cursorHistory.length > 0;
 
-  const hasActiveFilters = search.trim() !== "";
+  const hasActiveFilters =
+    search.trim() !== "" ||
+    minLicenseCount.trim() !== "" ||
+    maxLicenseCount.trim() !== "";
 
   // ====================================================
   // CURSOR NAVIGATION
@@ -470,8 +586,20 @@ function TradersPageContent() {
     resetPagination();
   };
 
+  const handleMinLicenseCountChange = (value: string) => {
+    setMinLicenseCount(value);
+    resetPagination();
+  };
+
+  const handleMaxLicenseCountChange = (value: string) => {
+    setMaxLicenseCount(value);
+    resetPagination();
+  };
+
   const handleResetFilters = () => {
     setSearch("");
+    setMinLicenseCount("");
+    setMaxLicenseCount("");
     resetPagination();
   };
 
@@ -544,11 +672,29 @@ function TradersPageContent() {
   };
 
   // ====================================================
+  // NAVIGATE TO ANNUAL TRADERS
+  // ====================================================
+
+  const handleViewAnnualTraders = () => {
+    if (!selectedTrader?.tin) return;
+
+    const tin = selectedTrader.tin;
+
+    setSelectedTrader(null);
+
+    router.push(
+      `/dashboard/annual-traders?search=${encodeURIComponent(tin)}`,
+    );
+  };
+
+  // ====================================================
   // EXPORT
   // ====================================================
 
   const handleExport = async (format: ExportFormat) => {
-    if (exportingFormat !== null) return;
+    if (exportingFormat !== null || hasInvalidLicenseCount) {
+      return;
+    }
 
     setExportingFormat(format);
 
@@ -559,6 +705,20 @@ function TradersPageContent() {
 
       if (searchValue) {
         params.set("search", searchValue);
+      }
+
+      if (parsedMinLicenseCount !== undefined) {
+        params.set(
+          "min_license_count",
+          String(parsedMinLicenseCount),
+        );
+      }
+
+      if (parsedMaxLicenseCount !== undefined) {
+        params.set(
+          "max_license_count",
+          String(parsedMaxLicenseCount),
+        );
       }
 
       params.set("format", format);
@@ -645,23 +805,17 @@ function TradersPageContent() {
     {
       id: "trader",
       header: t("columns.trader"),
-      className: "min-w-[210px] py-3.5",
-      headerClassName: "min-w-[210px]",
+      className: "min-w-[190px] py-3.5",
+      headerClassName: "min-w-[190px]",
       cell: (trader) => (
         <div className="flex items-center gap-3">
           <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-semibold text-muted-foreground">
             {getInitials(trader.owner_name)}
           </div>
 
-          <div className="min-w-0">
-            <p className="truncate text-sm font-medium text-foreground">
-              {trader.owner_name || t("owner_not_provided")}
-            </p>
-
-            <p className="text-xs text-muted-foreground">
-              {trader.tin}
-            </p>
-          </div>
+          <p className="truncate text-sm font-medium text-foreground">
+            {trader.owner_name || t("owner_not_provided")}
+          </p>
         </div>
       ),
     },
@@ -669,13 +823,8 @@ function TradersPageContent() {
       id: "tin",
       header: t("columns.tin"),
       accessor: "tin",
-      className: "min-w-[130px] font-mono text-sm",
-    },
-    {
-      id: "business_name",
-      header: t("columns.business_name"),
-      accessor: "business_name",
-      className: "min-w-[200px] text-sm",
+      className:
+        "min-w-[150px] font-mono text-sm tabular-nums",
     },
     {
       id: "phone_number",
@@ -685,26 +834,17 @@ function TradersPageContent() {
         "min-w-[140px] font-mono text-sm text-muted-foreground",
     },
     {
-      id: "location",
-      header: t("columns.location"),
-      className: "min-w-[200px] text-sm",
+      id: "license_count",
+      header: t("columns.license_count"),
+      className: "min-w-[120px] text-right",
       cell: (trader) => (
-        <div className="flex items-start gap-2">
-          <MapPin className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
-
-          <span className="text-sm text-muted-foreground">
-            {getTraderLocation(trader)}
-          </span>
-        </div>
+        <span className="font-medium tabular-nums">
+          {formatNumber(
+            trader.license_count ?? 0,
+            dateLocale,
+          )}
+        </span>
       ),
-    },
-    {
-      id: "last_imported_at",
-      header: t("columns.last_imported"),
-      className:
-        "min-w-[140px] whitespace-nowrap text-sm text-muted-foreground",
-      cell: (trader) =>
-        formatDate(trader.last_imported_at, dateLocale),
     },
     {
       id: "actions",
@@ -719,7 +859,7 @@ function TradersPageContent() {
             className="inline-flex size-8 items-center justify-center rounded-md transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             aria-label={t("actions.for_trader", {
               name:
-                trader.business_name ||
+                trader.licenses?.[0]?.business_name ||
                 trader.owner_name ||
                 "",
             })}
@@ -766,7 +906,10 @@ function TradersPageContent() {
               <DropdownMenu>
                 <DropdownMenuTrigger
                   className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-input bg-background px-3 text-sm font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground disabled:pointer-events-none disabled:opacity-50"
-                  disabled={exportingFormat !== null}
+                  disabled={
+                    exportingFormat !== null ||
+                    hasInvalidLicenseCount
+                  }
                 >
                   {exportingFormat ? (
                     <Loader2 className="size-4 animate-spin" />
@@ -837,6 +980,65 @@ function TradersPageContent() {
                 : undefined
             }
           />
+
+          {/* LICENSE COUNT RANGE FILTERS */}
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <label
+                htmlFor="min-license-count"
+                className="text-sm font-medium"
+              >
+                {t("filters.min_license_count")}
+              </label>
+
+              <input
+                id="min-license-count"
+                type="number"
+                min="0"
+                step="1"
+                inputMode="numeric"
+                value={minLicenseCount}
+                onChange={(event) =>
+                  handleMinLicenseCountChange(
+                    event.target.value,
+                  )
+                }
+                placeholder="0"
+                className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label
+                htmlFor="max-license-count"
+                className="text-sm font-medium"
+              >
+                {t("filters.max_license_count")}
+              </label>
+
+              <input
+                id="max-license-count"
+                type="number"
+                min="0"
+                step="1"
+                inputMode="numeric"
+                value={maxLicenseCount}
+                onChange={(event) =>
+                  handleMaxLicenseCountChange(
+                    event.target.value,
+                  )
+                }
+                placeholder="—"
+                className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring"
+              />
+            </div>
+          </div>
+
+          {hasInvalidLicenseCount && (
+            <p className="text-sm text-destructive" role="alert">
+              {t("filters.invalid_range")}
+            </p>
+          )}
         </div>
 
         {isLoading && (
@@ -911,13 +1113,17 @@ function TradersPageContent() {
         )}
       </section>
 
+      {/* ==================================================
+          TRADER DETAILS
+      ================================================== */}
+
       <Dialog
         open={selectedTrader !== null}
         onOpenChange={(open) => {
           if (!open) handleCloseDetails();
         }}
       >
-        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-xl">
+        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
           {selectedTrader && (
             <>
               <DialogHeader>
@@ -939,7 +1145,8 @@ function TradersPageContent() {
                 </div>
               </DialogHeader>
 
-              <div>
+              {/* TRADER INFORMATION */}
+              <section>
                 <h3 className="mb-3 text-sm font-semibold">
                   {t("details.section_title")}
                 </h3>
@@ -959,12 +1166,6 @@ function TradersPageContent() {
                   />
 
                   <DetailItem
-                    icon={Building2}
-                    label={t("details.business_name")}
-                    value={selectedTrader.business_name}
-                  />
-
-                  <DetailItem
                     icon={Phone}
                     label={t("details.phone_number")}
                     value={selectedTrader.phone_number}
@@ -972,21 +1173,12 @@ function TradersPageContent() {
                   />
 
                   <DetailItem
-                    icon={MapPin}
-                    label={t("details.city")}
-                    value={selectedTrader.city}
-                  />
-
-                  <DetailItem
-                    icon={MapPin}
-                    label={t("details.subcity")}
-                    value={selectedTrader.subcity}
-                  />
-
-                  <DetailItem
-                    icon={MapPin}
-                    label={t("details.wereda")}
-                    value={selectedTrader.wereda}
+                    icon={ClipboardList}
+                    label={t("details.license_count")}
+                    value={formatNumber(
+                      selectedTrader.license_count ?? 0,
+                      dateLocale,
+                    )}
                   />
 
                   <DetailItem
@@ -998,9 +1190,19 @@ function TradersPageContent() {
                     )}
                   />
                 </div>
-              </div>
+              </section>
 
-              <DialogFooter>
+              <DialogFooter className="flex-col gap-2 sm:flex-row">
+                <Button
+                  type="button"
+                  onClick={handleViewAnnualTraders}
+                  className="gap-2"
+                >
+                  <ClipboardList className="size-4" />
+                  {t("details.view_annual_traders")}
+                  <ArrowUpRight className="size-4" />
+                </Button>
+
                 <Button
                   type="button"
                   variant="outline"

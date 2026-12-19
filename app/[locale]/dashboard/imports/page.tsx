@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
@@ -76,12 +75,6 @@ type SortDirection = "asc" | "desc";
 /* Pagination Metadata Helpers                                                */
 /* -------------------------------------------------------------------------- */
 
-/**
- * Checks whether an unknown object contains offset pagination metadata.
- *
- * This avoids unsafe type assertions when ApiMeta and PaginationMeta
- * are combined in the API response type.
- */
 function isPaginationMeta(
   value: unknown,
 ): value is PaginationMeta {
@@ -99,14 +92,6 @@ function isPaginationMeta(
   );
 }
 
-/**
- * Extracts pagination metadata from supported API response structures.
- *
- * Supported:
- * 1. response.meta.pagination
- * 2. response.meta (direct pagination)
- * 3. response.data.meta (nested Laravel resource paginator)
- */
 function extractPaginationMeta(
   topLevelMeta: unknown,
   nestedMeta: unknown,
@@ -223,6 +208,38 @@ function getTotalRows(batch: ImportBatch): number {
   return Number(batch.statistics?.total_rows ?? 0);
 }
 
+function getValidRows(batch: ImportBatch): number {
+  return Number(batch.statistics?.valid_rows ?? 0);
+}
+
+function getInvalidRows(batch: ImportBatch): number {
+  return Number(batch.statistics?.invalid_rows ?? 0);
+}
+
+/**
+ * Unique valid traders are distinct TINs, not valid spreadsheet rows.
+ *
+ * This value must be calculated by the backend and returned in:
+ * statistics.unique_valid_traders
+ *
+ * Do not fall back to valid_rows because duplicate TINs can exist.
+ */
+function getUniqueValidTraders(
+  batch: ImportBatch,
+): number | null {
+  const value = batch.statistics?.unique_valid_traders;
+
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  const count = Number(value);
+
+  return Number.isFinite(count) && count >= 0
+    ? count
+    : null;
+}
+
 function getSuccessfulRows(batch: ImportBatch): number {
   return Number(batch.statistics?.successful_rows ?? 0);
 }
@@ -266,11 +283,15 @@ function ImportTypeLabel({
 }) {
   const t = useTranslations("imports");
 
+  const labels: Record<ImportType, string> = {
+    MASTER: t("types.master"),
+    PAID: t("types.paid"),
+    UNPAID: t("types.unpaid"),
+  };
+
   return (
     <span className="text-sm">
-      {type === "MASTER"
-        ? t("types.master")
-        : t("types.paid")}
+      {labels[type]}
     </span>
   );
 }
@@ -440,7 +461,6 @@ function ImportsPageContent() {
           ? undefined
           : typeFilter,
 
-      // Laravel expects import_mode, not mode.
       import_mode:
         modeFilter === "ALL"
           ? undefined
@@ -554,6 +574,10 @@ function ImportsPageContent() {
           {
             label: t("types.paid"),
             value: "PAID",
+          },
+          {
+            label: t("types.unpaid"),
+            value: "UNPAID",
           },
         ],
         onChange: (value) => {
@@ -768,24 +792,40 @@ function ImportsPageContent() {
       header: t("columns.results"),
       sortable: true,
       sortValue: (batch) => getTotalRows(batch),
-      className: "min-w-[160px]",
-      cell: (batch) => (
-        <div className="text-sm">
-          <p className="font-medium">
-            {number(getSuccessfulRows(batch))}{" "}
-            <span className="font-normal text-muted-foreground">
-              {t("results.successful")}
-            </span>
-          </p>
+      className: "min-w-[190px]",
+      cell: (batch) => {
+        const uniqueTraders = getUniqueValidTraders(batch);
 
-          <p className="mt-1 whitespace-nowrap text-xs text-muted-foreground">
-            {number(getFailedRows(batch))}{" "}
-            {t("results.failed")} /{" "}
-            {number(getTotalRows(batch))}{" "}
-            {t("results.total")}
-          </p>
-        </div>
-      ),
+        return (
+          <div className="space-y-1 text-sm">
+            <p className="font-medium">
+              {number(getSuccessfulRows(batch))}{" "}
+              <span className="font-normal text-muted-foreground">
+                {t("results.successful")}
+              </span>
+            </p>
+
+            <p className="whitespace-nowrap text-xs text-muted-foreground">
+              {number(getValidRows(batch))}{" "}
+              {t("results.valid_rows")}
+            </p>
+
+            {uniqueTraders !== null && (
+              <p className="whitespace-nowrap text-xs font-medium text-foreground">
+                {number(uniqueTraders)}{" "}
+                {t("results.unique_valid_traders")}
+              </p>
+            )}
+
+            <p className="whitespace-nowrap text-xs text-muted-foreground">
+              {number(getFailedRows(batch))}{" "}
+              {t("results.failed")} /{" "}
+              {number(getTotalRows(batch))}{" "}
+              {t("results.total")}
+            </p>
+          </div>
+        );
+      },
     },
     {
       id: "status",
@@ -1058,9 +1098,9 @@ function ImportsPageContent() {
                   </p>
 
                   <p className="mt-1 text-sm font-medium">
-                    {selectedImport.import_type === "MASTER"
-                      ? t("types.master")
-                      : t("types.paid")}
+                    <ImportTypeLabel
+                      type={selectedImport.import_type}
+                    />
                   </p>
                 </div>
 
@@ -1202,6 +1242,65 @@ function ImportsPageContent() {
                 </div>
               )}
 
+              {/* Validation statistics */}
+              <div className="border-t pt-4">
+                <h3 className="mb-3 text-sm font-semibold">
+                  {t("details.validation_results")}
+                </h3>
+
+                <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+                  <div>
+                    <p className="text-xs text-muted-foreground">
+                      {t("details.total")}
+                    </p>
+
+                    <p className="mt-1 text-lg font-semibold tabular-nums">
+                      {number(getTotalRows(selectedImport))}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-xs text-muted-foreground">
+                      {t("details.valid_rows")}
+                    </p>
+
+                    <p className="mt-1 text-lg font-semibold tabular-nums text-green-600">
+                      {number(getValidRows(selectedImport))}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-xs text-muted-foreground">
+                      {t("details.invalid_rows")}
+                    </p>
+
+                    <p className="mt-1 text-lg font-semibold tabular-nums text-red-600">
+                      {number(getInvalidRows(selectedImport))}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-xs text-muted-foreground">
+                      {t("details.unique_valid_traders")}
+                    </p>
+
+                    <p className="mt-1 text-lg font-semibold tabular-nums">
+                      {getUniqueValidTraders(selectedImport) !== null
+                        ? number(
+                            getUniqueValidTraders(selectedImport),
+                          )
+                        : "—"}
+                    </p>
+                  </div>
+                </div>
+
+                {getUniqueValidTraders(selectedImport) === null && (
+                  <p className="mt-3 text-xs text-muted-foreground">
+                    {t("details.unique_traders_not_available")}
+                  </p>
+                )}
+              </div>
+
               {/* Processing statistics */}
               <div className="border-t pt-4">
                 <h3 className="mb-3 text-sm font-semibold">
@@ -1301,6 +1400,12 @@ function ImportsPageContent() {
               {selectedImport.import_type === "PAID" && (
                 <div className="rounded-lg border p-3 text-sm text-muted-foreground">
                   {t("messages.paid_import")}
+                </div>
+              )}
+
+              {selectedImport.import_type === "UNPAID" && (
+                <div className="rounded-lg border p-3 text-sm text-muted-foreground">
+                  {t("messages.unpaid_import")}
                 </div>
               )}
 

@@ -2,7 +2,7 @@
 {
   "system": {
     "title": "Adama Trade SMS",
-    "full_title": "Adama City Trade SMS Management System",
+    "full_title": "Adama City Trade License Renewal SMS Management System",
     "organization": "Adama City Trade Office"
   },
   "nav": {
@@ -27,8 +27,8 @@
     },
     "hero": {
       "badge": "Digital communication for Adama City traders",
-      "title": "Modern Trader Communication Management",
-      "description": "Manage trader information, organize SMS campaigns, communicate important announcements, and monitor message delivery through one centralized platform.",
+      "title": "Trade License Renewal Communication",
+      "description": "Manage trader records, track trade license renewal payments, send renewal reminders, and monitor message delivery through one centralized platform.",
       "office_button": "Access Management System"
     },
     "features": {
@@ -40,11 +40,11 @@
       },
       "campaigns": {
         "title": "SMS Campaign Management",
-        "description": "Create and manage announcements, reminders, deadlines, and official trader communications."
+        "description": "Create and manage license renewal announcements, payment reminders, deadlines, and penalty notices."
       },
       "communication": {
         "title": "Automated Communication",
-        "description": "Schedule SMS messages and communicate important information to registered traders."
+        "description": "Schedule SMS reminders about trade license renewal payments and deadlines."
       },
       "monitoring": {
         "title": "Delivery Monitoring",
@@ -54,7 +54,7 @@
     },
     "about": {
       "title": "Digital Communication for Better Trade Administration",
-      "description": "The Adama City Trade SMS Management System provides a centralized platform for managing trader information and official SMS communications. It supports transparent administrative processes, organized communication campaigns, and reliable delivery monitoring."
+      "description": "The system provides a centralized platform for managing trader information, trade license renewal payment statuses, and official SMS communications."
     },
     "footer": {
       "copyright": "Adama City Trade Office. All rights reserved.",
@@ -81,35 +81,33 @@
       "session_expired": "Your session has expired. Please sign in again."
     }
   },
-
-    "navigation": {
-      "dashboard": "Dashboard",
-      "trader_management": "Trader Management",
-      "all_traders": "All Traders",
-      "annual_periods": "Annual Periods",
-      "annual_traders": "Annual Trader Status",
-      "data_imports": "Data Imports",
-      "import_history": "Import History",
-      "new_import": "New Import",
-      "sms_management": "SMS Management",
-      "sms_campaigns": "SMS Campaigns",
-      "sms_templates": "SMS Templates",
-      "sms_recipients": "SMS Recipients",
-      "sms_monitoring": "Delivery Monitoring",
-      "notification_settings": "Notification Settings",
-      "reports": "Reports",
-      "administration": "Administration",
-      "users": "Users",
-      "roles_and_permissions": "Roles & Permissions",
-      "audit_logs": "Audit Logs",
-      "system_settings": "System Settings",
-      "profile": "My Profile",
-      "notifications": "Notifications"
-    },  
-
+  "navigation": {
+    "dashboard": "Dashboard",
+    "trader_management": "Trader Management",
+    "all_traders": "All Traders",
+    "annual_periods": "Annual Periods",
+    "annual_traders": "Annual Trader Status",
+    "data_imports": "Data Imports",
+    "import_history": "Import History",
+    "new_import": "New Import",
+    "sms_management": "SMS Management",
+    "sms_campaigns": "SMS Campaigns",
+    "sms_templates": "SMS Templates",
+    "sms_recipients": "SMS Recipients",
+    "sms_monitoring": "Delivery Monitoring",
+    "notification_settings": "Notification Settings",
+    "reports": "Reports",
+    "administration": "Administration",
+    "users": "Users",
+    "roles_and_permissions": "Roles & Permissions",
+    "audit_logs": "Audit Logs",
+    "system_settings": "System Settings",
+    "profile": "My Profile",
+    "notifications": "Notifications"
+  },
   "dashboard": {
     "title": "Dashboard",
-    "description": "Overview of traders, annual registrations, payments, and SMS activity.",
+    "description": "Overview of traders, license renewals, renewal payments, and SMS activity.",
     "welcome": "Welcome back, {name}",
     "overview": "System Overview",
     "today": "Today",
@@ -121,9 +119,9 @@
       "total_traders": "Total Traders",
       "total_traders_description": "Master trader records",
       "annual_traders": "Annual Traders",
-      "annual_traders_description": "Registered in selected period",
-      "paid_traders": "Paid Traders",
-      "paid_traders_description": "Payment confirmed",
+      "annual_traders_description": "Due for license renewal in selected period",
+      "paid_traders": "Renewal Paid",
+      "paid_traders_description": "Renewal payment confirmed",
       "messages_sent": "SMS Submitted",
       "messages_sent_description": "Accepted by SMS gateway",
       "active_traders": "Active Traders",
@@ -158,32 +156,31 @@
     },
     "workflow": {
       "title": "Getting Started",
-      "description": "Follow the essential steps to manage annual trader records, payment updates, and SMS notifications.",
+      "description": "Follow the essential steps to manage license renewals, payment updates, and SMS reminders.",
       "step": "Step {number}",
       "annual_period": {
-        "title": "Annual Period",
-        "description": "Create and activate the annual trading period."
+        "title": "Renewal Period",
+        "description": "Create and activate the annual license renewal period."
       },
       "master_import": {
         "title": "Import Master Traders",
         "description": "Import official trader records for the selected annual period."
       },
       "payment_import": {
-        "title": "Import Payment Updates",
-        "description": "Import authoritative paid trader records to update payment statuses."
+        "title": "Import Renewal Payments",
+        "description": "Import official lists of traders who have paid their license renewal fee."
       },
       "sms_campaigns": {
         "title": "SMS Campaigns",
-        "description": "Monitor automatically generated payment reminders and penalty notifications."
+        "description": "Monitor automatic renewal payment reminders and late renewal penalty notices."
       },
       "reports": {
         "title": "Reports",
         "description": "Review annual statistics, payment progress, and SMS submission results."
       },
-      "important": "Important: Import the latest authoritative payment-status records before sending payment reminders. Payment statuses are updated automatically through imports, not manually."
+      "important": "Important: Import the latest official renewal payment records before sending reminders. Payment statuses are updated only through imports, not manually."
     }
   },
-
   "traders": {
     "title": "All Traders",
     "description": "View and search all registered master trader records.",
@@ -215,10 +212,9 @@
       "view_details": "View details"
     }
   },
-
   "annual_periods": {
     "title": "Annual Periods",
-    "description": "Manage annual periods, monitor payment progress, and organize SMS notification schedules.",
+    "description": "Manage annual license renewal periods, track renewal payments, and organize SMS reminder schedules.",
     "create_period": "Create Annual Period",
     "loading": "Loading annual periods...",
     "status": {
@@ -234,8 +230,8 @@
     },
     "progress": {
       "no_records": "No trader records",
-      "paid_count": "{count} paid",
-      "aria_label": "{name} payment progress"
+      "paid_count": "{count} renewal paid",
+      "aria_label": "{name} renewal payment progress"
     },
     "actions": {
       "for_period": "Actions for {name}",
@@ -256,14 +252,14 @@
       "start_date": "Start Date",
       "start_date_hint": "Opening date (Ethiopian calendar).",
       "start_date_placeholder": "Select start date",
-      "end_date": "End Date / Payment Deadline",
-      "end_date_hint": "Final payment deadline (Ethiopian calendar). Must be on or after the start date.",
+      "end_date": "Renewal Payment Deadline",
+      "end_date_hint": "Last day to pay the license renewal fee (Ethiopian calendar). Must be on or after the start date.",
       "end_date_placeholder": "Select end date",
       "description": "Description",
       "description_placeholder": "Enter a description...",
       "create_title": "Create Annual Period",
       "edit_title": "Edit Annual Period",
-      "create_description": "Create a new annual period for organizing trader imports and SMS notifications.",
+      "create_description": "Create a new annual period for license renewal imports and SMS reminders.",
       "edit_description": "Update the draft annual period information.",
       "draft_notice": "New periods start as drafts. Activate the period when it is ready for use.",
       "creating": "Creating...",
@@ -273,16 +269,16 @@
     },
     "details": {
       "title": "Annual Period Details",
-      "description": "Annual period configuration and payment statistics.",
+      "description": "Renewal period settings and payment statistics.",
       "year": "Year: {year}",
       "start_date": "Start Date",
-      "payment_deadline": "Payment Deadline",
+      "payment_deadline": "Renewal Payment Deadline",
       "description_label": "Description",
       "statistics_title": "Annual Period Statistics",
       "total_traders": "Total annual traders",
       "active_traders": "Active annual traders",
-      "paid_traders": "Paid",
-      "unpaid_traders": "Unpaid",
+      "paid_traders": "Renewal Paid",
+      "unpaid_traders": "Renewal Unpaid",
       "statistics_unavailable": "Annual period statistics are not available in this response.",
       "sms_period_title": "Annual SMS period",
       "sms_period_description": "This period provides the annual date context used by imports and SMS notification scheduling. Activating or closing a period does not send SMS messages by itself."
@@ -315,7 +311,7 @@
       "required": "Please complete all required fields.",
       "year": "Please enter a valid annual year.",
       "dates": "Please select valid dates.",
-      "deadline": "The payment deadline cannot be before the start date."
+      "deadline": "The renewal payment deadline cannot be before the start date."
     },
     "filters": {
       "status": "Status",
@@ -324,9 +320,9 @@
     "columns": {
       "annual_period": "Annual Period",
       "start_date": "Start Date",
-      "payment_deadline": "Payment Deadline",
+      "payment_deadline": "Renewal Deadline",
       "total_traders": "Total Traders",
-      "payment_progress": "Payment Progress",
+      "payment_progress": "Renewal Payment Progress",
       "status": "Status",
       "actions": "Actions"
     },
@@ -364,268 +360,275 @@
       "clear_filters": "Clear filters"
     }
   },
-
-    "imports": {
-      "title": "Import History",
-      "description": "Review trader and payment data imports and their processing results.",
-      "new_import": "New Import",
-      "summary": {
-        "total": "Total Imports",
-        "total_description": "All matching import batches",
-        "completed": "Completed",
-        "failed": "Failed",
-        "in_progress": "In Progress",
-        "on_this_page": "On this page",
-        "in_progress_description": "Validating or processing on this page"
+  "imports": {
+    "title": "Import History",
+    "description": "Review trader and renewal payment imports and their processing results.",
+    "new_import": "New Import",
+    "summary": {
+      "total": "Total Imports",
+      "total_description": "All matching import batches",
+      "completed": "Completed",
+      "failed": "Failed",
+      "in_progress": "In Progress",
+      "on_this_page": "On this page",
+      "in_progress_description": "Validating or processing on this page"
+    },
+    "records": {
+      "title": "Import Batches",
+      "updating": "Updating...",
+      "matching_one": "matching record",
+      "matching_other": "matching records",
+      "description": "Search, filter, and sort previous imports by batch, file, type, mode, period, or status.",
+      "server_filters": "Filters are applied by the server.",
+      "clear_filters": "Clear filters",
+      "loading": "Loading import records...",
+      "empty_title": "No import records found",
+      "empty_filtered": "No imports match your current search and filters. Try adjusting them.",
+      "empty": "Import batches will appear here after files have been uploaded."
+    },
+    "columns": {
+      "number": "#",
+      "batch_file": "Batch / File",
+      "import_type": "Import Type",
+      "mode": "Mode",
+      "annual_period": "Annual Period",
+      "results": "Results",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "types": {
+      "master": "Master Traders",
+      "paid": "Renewal Payments"
+    },
+    "modes": {
+      "full": "Full Import",
+      "incremental": "Incremental"
+    },
+    "statuses": {
+      "VALIDATING": "Validating",
+      "PROCESSING": "Processing",
+      "COMPLETED": "Completed",
+      "FAILED": "Failed",
+      "CANCELLED": "Cancelled"
+    },
+    "results": {
+      "successful": "successful",
+      "failed": "failed",
+      "total": "total",
+      "skipped": "Skipped",
+      "pending": "rows are still pending processing."
+    },
+    "filters": {
+      "type": "Import Type",
+      "all_types": "All import types",
+      "mode": "Import Mode",
+      "all_modes": "All import modes",
+      "status": "Status",
+      "all_statuses": "All statuses",
+      "search": "Search batch or annual period..."
+    },
+    "actions": {
+      "view_details": "View details",
+      "try_again": "Try again",
+      "close": "Close"
+    },
+    "errors": {
+      "load_title": "Unable to load import records",
+      "load_fallback": "An unexpected error occurred while loading imports."
+    },
+    "details": {
+      "title": "Import Details",
+      "description": "Review the information and processing results for this import batch.",
+      "batch_number": "Batch Number",
+      "file_name": "File Name",
+      "import_type": "Import Type",
+      "import_mode": "Import Mode",
+      "annual_period": "Annual Period",
+      "imported_by": "Imported By",
+      "total_rows": "Total Rows",
+      "imported_at": "Imported At",
+      "completed_at": "Completed At",
+      "calendar_timezone": "Ethiopian calendar · Addis Ababa time",
+      "file_upload": "File Upload",
+      "file_size": "File Size",
+      "upload_status": "Upload Status",
+      "uploaded_chunks": "Uploaded Chunks",
+      "upload_progress": "Upload Progress",
+      "checksum": "SHA-256 Checksum",
+      "processing_results": "Processing Results",
+      "total": "Total",
+      "successful": "Successful",
+      "failed": "Failed",
+      "skipped": "Skipped",
+      "pending_message": "{count} rows are still pending processing.",
+      "unknown_file": "Unknown file",
+      "unknown_user": "Unknown user",
+      "no_period": "—",
+      "no_value": "—"
+    },
+    "messages": {
+      "validating": "The uploaded file is currently being validated. Valid rows will be processed automatically after validation and staging finish.",
+      "processing": "This import is being processed automatically. The processing counters update as rows are handled.",
+      "completed": "Import processing has completed.",
+      "failed_title": "Import failed",
+      "failed_fallback": "Review the import error and correct the source file before importing again.",
+      "cancelled": "This import batch was cancelled.",
+      "paid_import": "This import marks license renewal fees as paid only for matching traders in this annual period. Traders missing from the file remain unchanged.",
+      "additional_error": "Additional error information"
+    },
+    "create": {
+      "title": "New Import",
+      "description": "Register traders and update license renewal payment confirmations.",
+      "back_to_imports": "Back to imports",
+      "loading_periods": "Loading annual periods...",
+      "try_again": "Try Again",
+      "period_error": {
+        "title": "Unable to load annual periods."
       },
-      "records": {
-        "title": "Import Batches",
-        "updating": "Updating...",
-        "matching_one": "matching record",
-        "matching_other": "matching records",
-        "description": "Search, filter, and sort previous imports by batch, file, type, mode, period, or status.",
-        "server_filters": "Filters are applied by the server.",
-        "clear_filters": "Clear filters",
-        "loading": "Loading import records...",
-        "empty_title": "No import records found",
-        "empty_filtered": "No imports match your current search and filters. Try adjusting them.",
-        "empty": "Import batches will appear here after files have been uploaded."
+      "no_active_period": {
+        "title": "No active annual period",
+        "description": "An active annual period is required before importing trader records. Activate an annual period first.",
+        "link": "View annual periods"
       },
-      "columns": {
-        "number": "#",
-        "batch_file": "Batch / File",
-        "import_type": "Import Type",
-        "mode": "Mode",
+      "workflow": {
+        "title": "Annual Import Workflow",
+        "description": "The Trade Office provides the master trader list and the official renewal payment lists separately.",
+        "register": {
+          "title": "1. Register Traders",
+          "description": "Import the master trader list. New annual trader memberships start as UNPAID. Existing PAID records are preserved during master re-imports."
+        },
+        "payment": {
+          "title": "2. Confirm Renewal Payments",
+          "description": "Import official PAID lists. Matching traders are marked as having paid their renewal fee. Missing TINs remain unchanged."
+        },
+        "notice": "The system does not process payments. Renewal payment status is updated only through official Trade Office imports."
+      },
+      "configuration": {
+        "title": "Import Configuration",
+        "description": "Select the annual period, import type, and mode.",
         "annual_period": "Annual Period",
-        "results": "Results",
-        "status": "Status",
-        "actions": "Actions"
+        "payment_deadline": "Renewal payment deadline",
+        "not_set": "Not set",
+        "import_type": "Import Type",
+        "import_mode": "Import Mode"
       },
       "types": {
-        "master": "Master Traders",
-        "paid": "Paid Traders"
+        "master": {
+          "title": "Master Traders",
+          "description": "Register traders and update permanent trader information using the official master list."
+        },
+        "paid": {
+          "title": "Renewal Payments",
+          "description": "Confirm license renewal fee payments using official PAID lists."
+        }
       },
       "modes": {
-        "full": "Full Import",
-        "incremental": "Incremental"
+        "incremental": "Incremental",
+        "full": "Full"
       },
-      "statuses": {
-        "VALIDATING": "Validating",
-        "PROCESSING": "Processing",
-        "COMPLETED": "Completed",
-        "FAILED": "Failed",
-        "CANCELLED": "Cancelled"
+      "mode_descriptions": {
+        "full": "Treat the uploaded file as a complete official list. Missing records are not automatically changed.",
+        "incremental": "Only records included in the uploaded file will be processed. Missing records remain unchanged."
       },
-      "results": {
-        "successful": "successful",
-        "failed": "failed",
-        "total": "total",
-        "skipped": "Skipped",
-        "pending": "rows are still pending processing."
+      "rules": {
+        "title": "Import Rules",
+        "master": {
+          "tin": "TIN is the primary trader identifier.",
+          "new_memberships": "New annual memberships start as UNPAID.",
+          "paid_preserved": "Existing PAID confirmations are preserved.",
+          "missing_unchanged": "Missing traders are not automatically removed."
+        },
+        "paid": {
+          "matching_tin": "Only matching existing TINs are updated.",
+          "mark_paid": "Matching traders are marked as Renewal Paid.",
+          "unmatched": "Unmatched TINs are reported in the import results.",
+          "missing_unchanged": "Missing traders retain their current payment status."
+        }
       },
-      "filters": {
-        "type": "Import Type",
-        "all_types": "All import types",
-        "mode": "Import Mode",
-        "all_modes": "All import modes",
-        "status": "Status",
-        "all_statuses": "All statuses",
-        "search": "Search batch or annual period..."
+      "upload": {
+        "title": "Upload File",
+        "description": "Supported formats: XLSX and CSV. There is no client-side file-size limit.",
+        "drop_title": "Drag and drop your file here",
+        "supported_formats": "XLSX or CSV",
+        "browse_files": "Browse Files",
+        "remove_file": "Remove selected file",
+        "keep_page_open": "Keep this page open while the upload and automatic import processing run.",
+        "session_id": "Upload session",
+        "session_restored": "A previous upload session was restored. You can continue the upload or discard the session.",
+        "discard_session": "Discard upload session",
+        "discard_session_description": "Cancel this server-side upload session and delete its uploaded chunks. This action cannot be undone.",
+        "discarding_session": "Discarding upload session...",
+        "session_active": "An upload session is active.",
+        "session_cancelled": "The upload session was cancelled successfully.",
+        "session_discard_failed": "Unable to cancel the upload session. Your session has been preserved so you can try again.",
+        "upload_in_progress": "Wait for the current upload to finish before discarding the session.",
+        "no_session": "There is no active upload session to discard."
       },
-      "actions": {
-        "view_details": "View details",
-        "try_again": "Try again",
-        "close": "Close"
+      "upload_status": {
+        "initializing": "Initializing upload...",
+        "uploading_chunks": "Uploading chunk {current} of {total}",
+        "assembling": "Assembling uploaded file...",
+        "completing": "Completing upload...",
+        "validating": "Validating imported records...",
+        "processing": "Processing valid records automatically...",
+        "starting_processing": "Starting automatic import processing...",
+        "completed": "Import completed successfully.",
+        "failed": "Import operation failed."
+      },
+      "validation": {
+        "unsupported_format": "Only Excel (.xlsx) and CSV (.csv) files are supported.",
+        "empty_file": "The selected file is empty."
       },
       "errors": {
-        "load_title": "Unable to load import records",
-        "load_fallback": "An unexpected error occurred while loading imports."
+        "unexpected": "An unexpected error occurred. Please try again.",
+        "operation_failed_title": "Import operation failed",
+        "assembly_failed": "Upload assembly failed: {status}",
+        "assembly_timeout": "Upload assembly is taking longer than expected. Return to the imports page and check the upload.",
+        "processing_failed": "Import processing failed: {status}",
+        "processing_timeout": "Import processing is taking longer than expected. You can check its progress from the imports page.",
+        "upload_session_unavailable": "This upload session is {status}. Remove the file and start a new upload.",
+        "missing_batch_id": "The file was assembled, but the server did not return an import batch ID. Check the upload assembly service.",
+        "discard_session_failed": "The upload session could not be cancelled. Your current session has been preserved. Please try again.",
+        "discard_session_unavailable": "This upload session can no longer be cancelled because it is already being assembled or processed."
       },
-      "details": {
-        "title": "Import Details",
-        "description": "Review the information and processing results for this import batch.",
-        "batch_number": "Batch Number",
-        "file_name": "File Name",
-        "import_type": "Import Type",
-        "import_mode": "Import Mode",
-        "annual_period": "Annual Period",
-        "imported_by": "Imported By",
-        "total_rows": "Total Rows",
-        "imported_at": "Imported At",
-        "completed_at": "Completed At",
-        "calendar_timezone": "Ethiopian calendar · Addis Ababa time",
-        "file_upload": "File Upload",
-        "file_size": "File Size",
-        "upload_status": "Upload Status",
-        "uploaded_chunks": "Uploaded Chunks",
-        "upload_progress": "Upload Progress",
-        "checksum": "SHA-256 Checksum",
-        "processing_results": "Processing Results",
-        "total": "Total",
-        "successful": "Successful",
-        "failed": "Failed",
-        "skipped": "Skipped",
-        "pending_message": "{count} rows are still pending processing.",
-        "unknown_file": "Unknown file",
-        "unknown_user": "Unknown user",
-        "no_period": "—",
-        "no_value": "—"
+      "actions": {
+        "cancel": "Cancel",
+        "processing": "Processing...",
+        "import_completed": "Import Completed",
+        "upload_and_import": "Upload and Import",
+        "view_imports": "View Imports",
+        "discard_session": "Discard Session",
+        "discarding_session": "Discarding..."
       },
-      "messages": {
-        "validating": "The uploaded file is currently being validated. Valid rows will be processed automatically after validation and staging finish.",
-        "processing": "This import is being processed automatically. The processing counters update as rows are handled.",
-        "completed": "Import processing has completed.",
-        "failed_title": "Import failed",
-        "failed_fallback": "Review the import error and correct the source file before importing again.",
-        "cancelled": "This import batch was cancelled.",
-        "paid_import": "A PAID import updates payment status only for matching traders in this annual period. Traders missing from the file remain unchanged.",
-        "additional_error": "Additional error information"
+      "batch": {
+        "processing_title": "Processing import records",
+        "validating_title": "Validating import records",
+        "preparing_title": "Preparing import",
+        "batch_id": "Batch",
+        "batch_number": "Batch number",
+        "failed_title": "Import {status}",
+        "failed_description": "The import could not be completed. Check the batch details for more information.",
+        "statistics": {
+          "total": "Total",
+          "valid": "Valid",
+          "processed": "Processed",
+          "failed": "Failed"
+        }
       },
-          "create": {
-            "title": "New Import",
-            "description": "Register traders and update annual payment confirmations.",
-            "back_to_imports": "Back to imports",
-            "loading_periods": "Loading annual periods...",
-            "try_again": "Try Again",
-            "period_error": {
-              "title": "Unable to load annual periods."
-            },
-            "no_active_period": {
-              "title": "No active annual period",
-              "description": "An active annual period is required before importing trader records. Activate an annual period first.",
-              "link": "View annual periods"
-            },
-            "workflow": {
-              "title": "Annual Import Workflow",
-              "description": "The Trade Office provides the master trader list and official payment confirmation lists separately.",
-              "register": {
-                "title": "1. Register Traders",
-                "description": "Import the master trader list. New annual trader memberships start as UNPAID. Existing PAID records are preserved during master re-imports."
-              },
-              "payment": {
-                "title": "2. Confirm Payments",
-                "description": "Import official PAID lists. Matching annual trader records become PAID. Missing TINs remain unchanged."
-              },
-              "notice": "The system does not process payments. Payment status is updated only through official Trade Office imports. Traders absent from a PAID import are not automatically changed."
-            },
-            "configuration": {
-              "title": "Import Configuration",
-              "description": "Select the annual period, import type, and mode.",
-              "annual_period": "Annual Period",
-              "payment_deadline": "Payment deadline",
-              "not_set": "Not set",
-              "import_type": "Import Type",
-              "import_mode": "Import Mode"
-            },
-            "types": {
-              "master": {
-                "title": "Master Traders",
-                "description": "Register traders and update permanent trader information using the official master list."
-              },
-              "paid": {
-                "title": "Paid Traders",
-                "description": "Confirm payment using official PAID trader lists."
-              }
-            },
-            "modes": {
-              "incremental": "Incremental",
-              "full": "Full"
-            },
-            "mode_descriptions": {
-              "full": "Treat the uploaded file as a complete official list. Missing records are not automatically changed.",
-              "incremental": "Only records included in the uploaded file will be processed. Missing records remain unchanged."
-            },
-            "rules": {
-              "title": "Import Rules",
-              "master": {
-                "tin": "TIN is the primary trader identifier.",
-                "new_memberships": "New annual memberships start as UNPAID.",
-                "paid_preserved": "Existing PAID confirmations are preserved.",
-                "missing_unchanged": "Missing traders are not automatically removed."
-              },
-              "paid": {
-                "matching_tin": "Only matching existing TINs are updated.",
-                "mark_paid": "Matching annual trader records become PAID.",
-                "unmatched": "Unmatched TINs are reported in the import results.",
-                "missing_unchanged": "Missing traders retain their current payment status."
-              }
-            },
-            "upload": {
-              "title": "Upload File",
-              "description": "Supported formats: XLSX and CSV. There is no client-side file-size limit.",
-              "drop_title": "Drag and drop your file here",
-              "supported_formats": "XLSX or CSV",
-              "browse_files": "Browse Files",
-              "remove_file": "Remove selected file",
-              "keep_page_open": "Keep this page open while the upload and automatic import processing run.",
-              "session_id": "Upload session"
-            },
-            "upload_status": {
-              "initializing": "Initializing upload...",
-              "uploading_chunks": "Uploading chunk {current} of {total}",
-              "assembling": "Assembling uploaded file...",
-              "completing": "Completing upload...",
-              "validating": "Validating imported records...",
-              "processing": "Processing valid records automatically...",
-              "starting_processing": "Starting automatic import processing...",
-              "completed": "Import completed successfully.",
-              "failed": "Import operation failed."
-            },
-            "validation": {
-              "unsupported_format": "Only Excel (.xlsx) and CSV (.csv) files are supported.",
-              "empty_file": "The selected file is empty."
-            },
-            "errors": {
-              "unexpected": "An unexpected error occurred. Please try again.",
-              "operation_failed_title": "Import operation failed",
-              "assembly_failed": "Upload assembly failed: {status}",
-              "assembly_timeout": "Upload assembly is taking longer than expected. Return to the imports page and check the upload.",
-              "processing_failed": "Import processing failed: {status}",
-              "processing_timeout": "Import processing is taking longer than expected. You can check its progress from the imports page.",
-              "upload_session_unavailable": "This upload session is {status}. Remove the file and start a new upload.",
-              "missing_batch_id": "The file was assembled, but the server did not return an import batch ID. Check the upload assembly service."
-            },
-            "actions": {
-              "cancel": "Cancel",
-              "processing": "Processing...",
-              "import_completed": "Import Completed",
-              "upload_and_import": "Upload and Import",
-              "view_imports": "View Imports"
-            },
-            "batch": {
-              "processing_title": "Processing import records",
-              "validating_title": "Validating import records",
-              "preparing_title": "Preparing import",
-              "batch_id": "Batch",
-              "batch_number": "Batch number",
-              "failed_title": "Import {status}",
-              "failed_description": "The import could not be completed. Check the batch details for more information.",
-              "statistics": {
-                "total": "Total",
-                "valid": "Valid",
-                "processed": "Processed",
-                "failed": "Failed"
-              }
-            },
-            "statuses": {
-              "FAILED": "failed",
-              "CANCELLED": "cancelled"
-            },
-            "status_messages": {
-              "validating": "The system is validating the uploaded records.",
-              "processing": "Validated records are being processed automatically.",
-              "completed": "All valid records have finished processing.",
-              "failed": "The import could not be completed. Review the error details.",
-              "cancelled": "This import was cancelled.",
-              "preparing": "The import is being prepared."
-            }
-          }
-        },    
-
-
-
-
-
+      "statuses": {
+        "FAILED": "failed",
+        "CANCELLED": "cancelled"
+      },
+      "status_messages": {
+        "validating": "The system is validating the uploaded records.",
+        "processing": "Validated records are being processed automatically.",
+        "completed": "All valid records have finished processing.",
+        "failed": "The import could not be completed. Review the error details.",
+        "cancelled": "This import was cancelled.",
+        "preparing": "The import is being prepared."
+      }
+    }
+  },
   "administrative_units": {
     "title": "Administrative Units",
     "description": "Manage the City, Subcity, and Wereda hierarchy in one place.",
@@ -666,7 +669,7 @@
   },
   "campaignPeriods": {
     "title": "Annual Periods",
-    "description": "Manage annual trader registration and payment-status periods.",
+    "description": "Manage annual trade license renewal and payment periods.",
     "create": "Create Annual Period",
     "edit": "Edit Annual Period",
     "current": "Current Period",
@@ -691,12 +694,12 @@
     },
     "information": {
       "title": "Annual Period Information",
-      "description": "Each trader has one payment status per annual period. A new period starts with an unknown payment status, independent of previous years."
+      "description": "Each trader has one renewal payment status per annual period. A new period starts as Unpaid, independent of previous years."
     }
   },
   "campaigns": {
     "title": "SMS Campaigns",
-    "description": "Create, manage, and monitor official SMS communication campaigns.",
+    "description": "Manage SMS campaigns for license renewal reminders, deadlines, and official notices.",
     "create": "Create Campaign",
     "edit": "Edit Campaign",
     "view": "View Campaign",
@@ -723,9 +726,9 @@
     },
     "types": {
       "announcement": "Announcement",
-      "reminder": "Reminder",
-      "deadline": "Deadline Notification",
-      "penalty": "Penalty Notification"
+      "reminder": "Renewal Payment Reminder",
+      "deadline": "Renewal Deadline Notice",
+      "penalty": "Late Renewal Penalty Notice"
     },
     "statuses": {
       "draft": "Draft",
@@ -744,9 +747,9 @@
       "all_traders": "All Eligible Traders",
       "by_location": "Filter by Administrative Unit",
       "by_license_status": "Filter by License Status",
-      "by_payment_status": "Filter by Payment Status",
-      "paid": "Paid",
-      "unpaid": "Unpaid",
+      "by_payment_status": "Filter by Renewal Payment Status",
+      "paid": "Renewal Paid",
+      "unpaid": "Renewal Unpaid",
       "excluded": "Excluded Recipients",
       "selected": "Selected Recipients",
       "total": "Total Recipients",
@@ -775,19 +778,19 @@
     },
     "information": {
       "title": "Campaign Information",
-      "description": "Campaigns are communication tools. Payment status is maintained separately by authorized officers and is not automatically verified by SMS delivery."
+      "description": "Renewal payment status comes from official payment imports. SMS delivery does not confirm payment."
     }
   },
   "paymentStatuses": {
-    "title": "Annual Trader Status",
-    "description": "Maintain the manually confirmed payment status of traders for each annual period.",
+    "title": "License Renewal Payment Status",
+    "description": "View the renewal payment status of traders for each annual period.",
     "search": "Search by trader name or TIN...",
     "period": "Annual Period",
-    "status": "Payment Status",
+    "status": "Renewal Payment Status",
     "mark_paid": "Mark as Paid",
     "mark_unpaid": "Mark as Unpaid",
-    "paid_at": "Marked Paid At",
-    "marked_by": "Marked By",
+    "paid_at": "Payment Confirmed At",
+    "marked_by": "Imported By",
     "notes": "Administrative Notes",
     "statuses": {
       "paid": "Paid",
@@ -798,12 +801,12 @@
       "updated": "Trader payment status updated successfully.",
       "paid": "Trader marked as paid.",
       "unpaid": "Trader marked as unpaid.",
-      "no_records": "No payment status records found.",
+      "no_records": "No renewal payment records found.",
       "confirmation": "Confirm that the trader's payment has been verified before updating this status."
     },
     "information": {
-      "title": "Manual Payment Status",
-      "description": "This system does not process or verify payments. Authorized officers manually update payment status based on official confirmation. A new annual period starts with an unknown status."
+      "title": "Official Payment Imports",
+      "description": "This system does not process payments. Statuses are updated only through official Trade Office payment imports."
     }
   },
   "templates": {
@@ -830,7 +833,7 @@
       "tin": "Tax Identification Number",
       "phone_number": "Phone Number",
       "campaign_period": "Annual Period",
-      "deadline": "Deadline Date"
+      "deadline": "Renewal Payment Deadline"
     },
     "messages": {
       "created": "SMS template created successfully.",
@@ -908,7 +911,7 @@
   },
   "reports": {
     "title": "Reports",
-    "description": "Access and analyze trader records, campaign activity, payment-status records, and SMS delivery performance.",
+    "description": "Analyze trader records, license renewal payments, campaign activity, and SMS delivery.",
     "report_directory": "Report Directory",
     "search_reports": "Search reports...",
     "clear_filters": "Clear Filters",
@@ -925,8 +928,8 @@
     "campaign_report_description": "Analyze campaign activity, target recipients, submitted messages, and delivery performance.",
     "delivery_report": "SMS Delivery Report",
     "delivery_report_description": "Review submitted, delivered, pending, and failed SMS messages across communication campaigns.",
-    "payment_status_report": "Trader Payment Status Report",
-    "payment_status_report_description": "Review manually maintained paid, unpaid, and unknown trader statuses for selected annual periods.",
+    "payment_status_report": "License Renewal Payment Report",
+    "payment_status_report_description": "Review paid and unpaid license renewals for selected annual periods.",
     "administrative_report": "Administrative Distribution Report",
     "administrative_report_description": "Analyze trader distribution and communication activity across city, subcity, and wereda administrative units.",
     "import_report": "Trader Import Report",

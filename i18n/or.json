@@ -1,117 +1,114 @@
 
 {
   "system": {
-    "title": "Bulchiinsa Ergaa SMS Daldaltootaa Adaamaa",
-    "full_title": "Sirna Bulchiinsa Ergaa SMS Waajjira Daldalaa Magaalaa Adaamaa",
+    "title": "Adama Trade SMS",
+    "full_title": "Sirna Bulchiinsa Ergaa SMS Haaromsa Hayyama Daldalaa Magaalaa Adaamaa",
     "organization": "Waajjira Daldalaa Magaalaa Adaamaa"
   },
-
-    "nav": {
-      "user": {
-        "settings": "Qindaa'ina",
-        "notifications": "Beeksisa",
-        "logout": "Ba'i"
-      }
-    },
+  "nav": {
+    "user": {
+      "settings": "Qindaa'inoota",
+      "notifications": "Beeksisawwan",
+      "logout": "Ba'i"
+    }
+  },
   "landing": {
     "banner": {
-      "message": "Baga gara Sirna Bulchiinsa Ergaa SMS Waajjira Daldalaa Magaalaa Adaamaa dhuftan.",
-      "feedback": "Yaada nuuf kenni"
+      "message": "Sirna Bulchiinsa Ergaa SMS Daldalaa Magaalaa Adaamaatti baga nagaan dhuftan.",
+      "feedback": "Yaada keessan nuuf qoodaa"
     },
     "navbar": {
-      "logo": "Daldala Adaamaa SMS",
+      "logo": "Adama Trade SMS",
       "services": "Tajaajiloota",
       "about": "Waa'ee Keenya",
-      "contact": "Nu Quunnamaa",
+      "contact": "Nu Qunnamaa",
       "sign_in": "Seeni",
       "office_system": "Sirna Waajjiraa"
     },
     "hero": {
-      "badge": "Quunnamtii dijitaalaa daldaltoota Magaalaa Adaamaatiif",
-      "title": "Bulchiinsa Quunnamtii Daldaltootaa Ammayyaa",
-      "description": "Odeeffannoo daldaltootaa bulchi, duula ergaa SMS qindeessi, beeksisoota barbaachisoo dabarsi, akkasumas geejjiba ergaa hordofi.",
+      "badge": "Daldaltoota Magaalaa Adaamaatiif qunnamtii dijitaalaa",
+      "title": "Qunnamtii Haaromsa Hayyama Daldalaa",
+      "description": "Odeeffannoo daldaltootaa bulchuu, kaffaltii haaromsa hayyama daldalaa hordofuu, yaadachiisa haaromsaa erguu fi geejjibsa ergaawwan karaa waltajjii giddugaleessaa tokkoon to'achuu.",
       "office_button": "Sirna Bulchiinsaa Seeni"
     },
     "features": {
       "title": "Dandeettiilee Sirnichaa",
-      "description": "Sirna giddugaleessa ta'e kan quunnamtii fi gahumsa bulchiinsaa fooyyessuuf qophaa'e.",
+      "description": "Waltajjii giddugaleessaa qunnamtii fi gahumsa bulchiinsaa fooyyessuuf qophaa'e.",
       "traders": {
         "title": "Bulchiinsa Daldaltootaa",
-        "description": "Lakkoofsa Eenyummaa Gibiraa (TIN) adda ta'e fayyadamuun odeeffannoo daldaltootaa galmeessi, galchi, fooyyessi fi bulchi."
+        "description": "Lakkoofsa Eenyummaa Gibiraa (TIN) adda ta'e fayyadamuun odeeffannoo daldaltootaa galmeessuu, galchuu, haaromsuu fi bulchuu."
       },
       "campaigns": {
-        "title": "Bulchiinsa Duula Ergaa SMS",
-        "description": "Beeksisoota, yaadachiisota, beeksisa yeroo xumuraa fi ergaawwan daldaltootaaf qophaa'an uumuu fi bulchi."
+        "title": "Bulchiinsa Duula SMS",
+        "description": "Beeksisa haaromsa hayyama daldalaa, yaadachiisa kaffaltii, yeroo xumuraa fi beeksisa adabbii uumuu fi bulchuu."
       },
       "communication": {
-        "title": "Quunnamtii Ofumaan Raawwatamu",
-        "description": "Ergaa SMS yeroo murtaa'e irratti erguuf qindeessi; odeeffannoo barbaachisaa daldaltootaaf dabarsi."
+        "title": "Qunnamtii Ofumaan Raawwatamu",
+        "description": "Waa'ee kaffaltii haaromsa hayyama daldalaa fi yeroo xumuraa yaadachiisa SMS dursee saganteessuu."
       },
       "monitoring": {
-        "title": "Hordoffii Geejjiba Ergaa",
-        "description": "Ergaa SMS gara dhaabbata ergaa ergame, geejjibame, kufe fi bu'aa quunnamtii hordofi."
+        "title": "Hordoffii Geejjibsa Ergaawwan",
+        "description": "Ergaawwan SMS dhiyaatan, haala geejjibsa isaanii, kufaatii fi raawwii qunnamtii hordofuu."
       },
-      "soon": "Dandeettiileen dabalataa suutuma suutaan ni dabalamu."
+      "soon": "Dandeettiileen dabalataa suuta suutaan ni dabalamu."
     },
     "about": {
-      "title": "Quunnamtii Dijitaalaa Bulchiinsa Daldalaa Fooyyessuuf",
-      "description": "Sirni Bulchiinsa Ergaa SMS Daldaltoota Magaalaa Adaamaa odeeffannoo daldaltootaa fi quunnamtii SMS mootummaa bulchuuf sirna giddugaleessa ta'e dhiyeessa. Adeemsa bulchiinsaa iftoomina qabu, duula quunnamtii qindaa'e fi hordoffii geejjiba ergaa amanamaa ni deeggera."
+      "title": "Bulchiinsa Daldalaa Fooyya'aaf Qunnamtii Dijitaalaa",
+      "description": "Sirnichi odeeffannoo daldaltootaa, haala kaffaltii haaromsa hayyama daldalaa fi qunnamtii SMS mootummaa bulchuuf waltajjii giddugaleessaa ni kenna."
     },
     "footer": {
-      "copyright": "Waajjira Daldalaa Magaalaa Adaamaa. Mirgi hundi seeraan eegamaadha.",
-      "report_issue": "Rakkoo gabaasi ykn yaada fooyya'iinsaa kenni"
+      "copyright": "Waajjira Daldalaa Magaalaa Adaamaa. Mirgi hundi seeraan eegama.",
+      "report_issue": "Rakkoo gabaasaa ykn amaloota dabaluu yaada dhiyeessaa"
     }
   },
   "auth": {
-    "welcome": "Baga Deebitee Dhuftan",
-    "description": "Sirna Bulchiinsa Ergaa SMS Waajjira Daldalaa Magaalaa Adaamaa fayyadamuuf seeni.",
+    "welcome": "Baga Deebitanii Dhuftan",
+    "description": "Sirna Bulchiinsa Ergaa SMS Daldalaa Magaalaa Adaamaa fayyadamuuf seenaa.",
     "fields": {
       "email": "Teessoo Imeelii",
-      "password": "Jecha Darbii"
+      "password": "Jecha Iccitii"
     },
     "actions": {
       "login": "Nageenyaan Seeni",
       "logging_in": "Seenaa jira...",
       "logout": "Ba'i",
-      "forgot_password": "Jecha Darbii Dagatte?"
+      "forgot_password": "Jecha Iccitii Dagattanii?"
     },
     "messages": {
-      "login_success": "Baga deebitee dhuftan!",
-      "login_failed": "Seenuun hin danda'amne. Maaloo odeeffannoo seensaa kee mirkaneessi.",
-      "logout_success": "Sirnicha keessaa milkaa'inaan baateetta.",
-      "session_expired": "Yeroon seensaa kee xumurameera. Maaloo irra deebi'ii seeni."
+      "login_success": "Baga nagaan deebitan!",
+      "login_failed": "Seenuun hin danda'amne. Maaloo odeeffannoo seensaa keessan mirkaneessaa.",
+      "logout_success": "Sirnaan keessaa baataniittu.",
+      "session_expired": "Yeroon seensaa keessanii xumurameera. Maaloo irra deebi'aa seenaa."
     }
   },
- 
   "navigation": {
     "dashboard": "Daashboordii",
     "trader_management": "Bulchiinsa Daldaltootaa",
     "all_traders": "Daldaltoota Hunda",
     "annual_periods": "Yeroowwan Waggaa",
-    "annual_traders": "Haala Daldaltoota Waggaa",
-    "data_imports": "Galmee Odeeffannoo",
-    "import_history": "Seenaa Galmee Odeeffannoo",
-    "new_import": "Odeeffannoo Haaraa Galchi",
-    "sms_management": "Bulchiinsa Ergaa SMS",
-    "sms_campaigns": "Duula Ergaa SMS",
-    "sms_templates": "Qabiyyee Dursee Qophaa'e SMS",
-    "sms_recipients": "Fudhattoota Ergaa SMS",
-    "sms_monitoring": "Hordoffii Dhaqqabummaa Ergaa",
-    "notification_settings": "Qindaa'ina Beeksisaa",
+    "annual_traders": "Haala Daldaltootaa Waggaa",
+    "data_imports": "Galchiiwwan Odeeffannoo",
+    "import_history": "Seenaa Galchii",
+    "new_import": "Galchii Haaraa",
+    "sms_management": "Bulchiinsa SMS",
+    "sms_campaigns": "Duula SMS",
+    "sms_templates": "Qabiyyee SMS",
+    "sms_recipients": "Fudhattoota SMS",
+    "sms_monitoring": "Hordoffii Geejjibsa Ergaawwan",
+    "notification_settings": "Qindaa'inoota Beeksisaa",
     "reports": "Gabaasawwan",
     "administration": "Bulchiinsa",
     "users": "Fayyadamtoota",
     "roles_and_permissions": "Gahee fi Hayyama",
-    "audit_logs": "Galmee Hordoffii",
-    "system_settings": "Qindaa'ina Sirnichaa",
-    "profile": "Piroofaayila Koo",
+    "audit_logs": "Galmeewwan Hordoffii",
+    "system_settings": "Qindaa'inoota Sirnaa",
+    "profile": "Piroofaayilii Koo",
     "notifications": "Beeksisawwan"
   },
- 
   "dashboard": {
     "title": "Daashboordii",
-    "description": "Cuunfaa galmee daldaltootaa, galmee waggaa, kaffaltiiwwanii fi sochii ergaa SMS.",
-    "welcome": "Baga nagaan dhuftan, {name}",
+    "description": "Cuunfaa daldaltootaa, haaromsa hayyama daldalaa, kaffaltii haaromsaa fi sochii SMS.",
+    "welcome": "Baga deebite, {name}",
     "overview": "Cuunfaa Sirnichaa",
     "today": "Har'a",
     "this_week": "Torban Kana",
@@ -119,89 +116,88 @@
     "this_year": "Waggaa Kana",
     "select_period": "Yeroo waggaa filadhu",
     "cards": {
-      "total_traders": "Waliigala Daldaltootaa",
-      "total_traders_description": "Galmee daldaltootaa isa bu'uuraa",
+      "total_traders": "Daldaltoota Waliigalaa",
+      "total_traders_description": "Galmeewwan daldaltootaa bu'uuraa",
       "annual_traders": "Daldaltoota Waggaa",
-      "annual_traders_description": "Yeroo waggaa filatame keessatti kan galmaa'an",
-      "paid_traders": "Daldaltoota Kaffalan",
-      "paid_traders_description": "Kaffaltiin isaanii mirkanaa'eera",
-      "messages_sent": "Ergaawwan SMS Dhaqqabsiifaman",
-      "messages_sent_description": "Sirna ergaa SMS tiin fudhatama argatan",
+      "annual_traders_description": "Yeroo filatame keessatti hayyama daldalaa haaromsuu kan qaban",
+      "paid_traders": "Kaffaltiin Haaromsaa Raawwatame",
+      "paid_traders_description": "Kaffaltiin haaromsaa mirkanaa'e",
+      "messages_sent": "SMS Dhiyaatan",
+      "messages_sent_description": "Karra SMS'n fudhataman",
       "active_traders": "Daldaltoota Sochii Qaban",
-      "total_campaigns": "Waliigala Duula Ergaa",
-      "active_campaigns": "Duula Ergaa Hojii Irra Jiran",
-      "messages_delivered": "Ergaawwan Dhaqqaban",
-      "pending_messages": "Ergaawwan Eegaa Jiran",
+      "total_campaigns": "Duula Waliigalaa",
+      "active_campaigns": "Duula Sochii Qaban",
+      "messages_delivered": "Ergaawwan Ga'an",
+      "pending_messages": "Ergaawwan Eegan",
       "failed_messages": "Ergaawwan Hin Milkoofne"
     },
     "charts": {
-      "sms_activity": "Sochii Ergaa SMS",
-      "sms_activity_description": "Yeroo garaagaraatti ergaa SMS erguu fi dhaqqabuu ilaalchisee cuunfaa.",
-      "campaign_performance": "Raawwii Duula Ergaa",
-      "campaign_performance_description": "Sochii duula ergaa fi bu'aawwan qunnamtii walbira qabaa.",
+      "sms_activity": "Sochii Qunnamtii SMS",
+      "sms_activity_description": "Cuunfaa ergaawwan SMS dhiyaatanii fi geejjibsa isaanii yeroo keessatti.",
+      "campaign_performance": "Raawwii Duulaa",
+      "campaign_performance_description": "Sochii duulaa fi bu'aa qunnamtii walbira qabuun ilaalaa.",
       "trader_distribution": "Raabsa Daldaltootaa",
-      "trader_distribution_description": "Raabsa daldaltoota galmaa'anii kutaa bulchiinsaa garaagaraa keessatti argaman.",
-      "delivery_status": "Haala Dhaqqabummaa Ergaa",
-      "delivery_status_description": "Raabsa ergaawwan SMS haala dhaqqabummaa isaanii irratti hundaa'uun."
+      "trader_distribution_description": "Raabsa daldaltoota galmaa'anii qaamolee bulchiinsaa gidduutti.",
+      "delivery_status": "Haala Geejjibsa Ergaawwan",
+      "delivery_status_description": "Raabsa ergaawwan SMS haala geejjibsa isaaniitiin."
     },
     "recent_campaigns": {
-      "title": "Duula Ergaa Dhiheenya",
-      "description": "Duula ergaa SMS dhiheenya uumamanii fi raawwataman.",
-      "view_all": "Duula Ergaa Hunda Ilaali",
-      "empty_title": "Ammaaf duulli ergaa hin jiru",
-      "empty_description": "Duula ergaa SMS keessan asitti ni mul'atu."
+      "title": "Duula Dhiheenya Raawwataman",
+      "description": "Duula SMS dhiheenya uumamanii fi raawwataman.",
+      "view_all": "Duula Hunda Ilaali",
+      "empty_title": "Ammaaf duulli hin jiru",
+      "empty_description": "Duulli SMS keessan asitti ni mul'atu."
     },
     "recent_activity": {
-      "title": "Sochii Dhiheenya",
+      "title": "Sochii Dhiheenyaa",
       "description": "Sochiiwwan bulchiinsaa fi qunnamtii dhiheenya raawwataman.",
-      "empty_title": "Sochiin dhiheenya hin jiru",
-      "empty_description": "Sochiin sirnichaa asitti ni mul'ata."
+      "empty_title": "Sochiin dhiheenyaa hin jiru",
+      "empty_description": "Sochiileen sirnichaa asitti ni mul'atu."
     },
     "workflow": {
-      "title": "Qajeelfama Adeemsa Hojii",
-      "description": "Galmee daldaltootaa waggaa, haaromsa odeeffannoo kaffaltii fi beeksisa SMS bulchuuf tarkaanfiiwwan barbaachisoo hordofaa.",
+      "title": "Akkamitti Jalqabna",
+      "description": "Haaromsa hayyamaa, haaromsa kaffaltii fi yaadachiisa SMS bulchuuf tarkaanfiiwwan barbaachisoo hordofaa.",
       "step": "Tarkaanfii {number}",
       "annual_period": {
-        "title": "Yeroo Waggaa",
-        "description": "Yeroo haaromsa hayyama daldalaa waggaa uumiitii hojii irra oolchi."
+        "title": "Yeroo Haaromsaa",
+        "description": "Yeroo haaromsa hayyama waggaa uumuu fi hojii irra oolchuu."
       },
       "master_import": {
-        "title": "Galmee Bu'uuraa Daldaltootaa Galchi",
-        "description": "Yeroo waggaa filatameef galmee daldaltootaa mootummaa irraa dhufe galchi."
+        "title": "Daldaltoota Bu'uuraa Galchuu",
+        "description": "Yeroo waggaa filatameef galmeewwan daldaltootaa mootummaa galchuu."
       },
       "payment_import": {
-        "title": "Odeeffannoo Kaffaltii Haaromsi",
-        "description": "Haala kaffaltii haaromsuuf odeeffannoo daldaltoota kaffalan kan mootummaa irraa mirkanaa'e galchi."
+        "title": "Kaffaltii Haaromsaa Galchuu",
+        "description": "Tarreewwan mootummaa daldaltoota kaffaltii haaromsa hayyama isaanii kaffalanii galchuu."
       },
       "sms_campaigns": {
-        "title": "Duula Ergaa SMS",
-        "description": "Yaadachiisa kaffaltii fi beeksisa adabbii ofumaan uumaman hordofi."
+        "title": "Duula SMS",
+        "description": "Yaadachiisa kaffaltii haaromsaa ofumaan ergamu fi beeksisa adabbii haaromsa yeroo isaa darbe hordofuu."
       },
       "reports": {
         "title": "Gabaasawwan",
-        "description": "Cuunfaa waggaa, adeemsa kaffaltii fi bu'aa ergaa SMS ilaali."
+        "description": "Istaatistiksii waggaa, adeemsa kaffaltii fi bu'aa ergaawwan SMS dhiyaatanii qorachuu."
       },
-      "important": "Barbaachisaa: Yaadachiisa kaffaltii SMS erguu dura odeeffannoo haala kaffaltii mootummaa irraa dhufe isa haaraa galchi. Haalli kaffaltii karaa galmee odeeffannoo ofumaan haaromfama; harkaan hin jijjiiramu."
+      "important": "Barbaachisaa: Yaadachiisa erguu dura galmeewwan kaffaltii haaromsaa mootummaa isa haaraa galchaa. Haalli kaffaltii galchii qofaan haaromfama; harkaan hin jijjiiramu."
     }
   },
- 
   "traders": {
     "title": "Daldaltoota Hunda",
-    "description": "Galmee bu'uuraa keessatti daldaltoota galmaa'an hunda ilaalaa fi barbaadaa.",
+    "description": "Galmeewwan daldaltootaa bu'uuraa hunda ilaalaa fi barbaadaa.",
     "registered_traders": "daldaltoota galmaa'an",
-    "records_title": "Galmee Daldaltootaa",
+    "records_title": "Galmeewwan Daldaltootaa",
     "matching_records": "galmeewwan walsiman",
     "search_description": "Daldaltoota maqaa abbaa qabeenyaa, TIN, maqaa daldalaa ykn lakkoofsa bilbilaatiin barbaadaa.",
-    "search_placeholder": "Maqaa, TIN, daldala ykn bilbilaan barbaadi...",
-    "loading": "Odeeffannoon daldaltootaa fe'amaa jira...",
-    "error_title": "Galmee daldaltootaa fe'uun hin danda'amne.",
-    "unexpected_error": "Dogoggorri hin eegamne uumameera.",
-    "try_again": "Irra deebi'ii yaali",
-    "empty_title": "Daldalaan hin argamne",
-    "empty_search": "Galmeen daldalaa barbaacha amma goote waliin walsimu hin jiru.",
-    "empty_records": "Yeroo ammaa galmeen daldaltootaa galmaa'e hin jiru.",
+    "search_placeholder": "Maqaa, TIN, daldala ykn bilbila barbaadi...",
+    "loading": "Daldaltoota fe'aa jira...",
+    "error_title": "Galmeewwan daldaltootaa fe'uun hin danda'amne.",
+    "unexpected_error": "Dogoggorri hin eegamne uumame.",
+    "try_again": "Irra deebi'i",
+    "empty_title": "Daldaltoonni hin argamne",
+    "empty_search": "Galmeen daldalaa barbaacha amma gootan waliin wal hin simu.",
+    "empty_records": "Yeroo ammaa galmeen daldalaa galmaa'e hin jiru.",
     "clear_search": "Barbaacha qulqulleessi",
-    "owner_not_provided": "Maqaan abbaa qabeenyaa hin ibsamne",
+    "owner_not_provided": "Abbaan qabeenyaa hin ibsamne",
     "columns": {
       "number": "#",
       "trader": "Daldalaa",
@@ -213,110 +209,109 @@
     },
     "actions": {
       "for_trader": "Gochaalee {name} irratti",
-      "view_details": "Odeeffannoo Bal'aa Ilaali"
+      "view_details": "Bal'ina Ilaali"
     }
   },
-
   "annual_periods": {
     "title": "Yeroowwan Waggaa",
-    "description": "Yeroowwan waggaa bulchaa, adeemsa kaffaltii hordofaa, akkasumas sagantaalee beeksisa SMS qindeessaa.",
+    "description": "Yeroowwan haaromsa hayyama waggaa bulchuu, kaffaltii haaromsaa hordofuu fi sagantaa yaadachiisa SMS qindeessuu.",
     "create_period": "Yeroo Waggaa Uumi",
-    "loading": "Yeroowwan waggaa fe'amaa jiru...",
+    "loading": "Yeroowwan waggaa fe'aa jira...",
     "status": {
-      "draft": "Qaboo",
-      "active": "Hojii Irra",
+      "draft": "Qophii",
+      "active": "Hojii Irra Jira",
       "closed": "Cufame",
-      "archived": "Kuusaa Keessa Galfame"
+      "archived": "Kuusame"
     },
     "deadline": {
-      "overdue": "Guyyoota {count} dabarseera",
-      "due_today": "Guyyaan xumuraa har'a",
-      "days_left": "Guyyoonni {count} hafeera"
+      "overdue": "Guyyaa {count}n darbe",
+      "due_today": "Guyyaa har'aa xumurama",
+      "days_left": "Guyyaan {count} hafe"
     },
     "progress": {
       "no_records": "Galmeen daldaltootaa hin jiru",
-      "paid_count": "{count} kaffalaniiru",
-      "aria_label": "Adeemsa kaffaltii {name}"
+      "paid_count": "Kaffaltiin haaromsaa {count} raawwatame",
+      "aria_label": "Adeemsa kaffaltii haaromsaa {name}"
     },
     "actions": {
-      "for_period": "Gochaalee {name}",
+      "for_period": "Gochaalee {name} irratti",
       "period_actions": "Gochaalee Yeroo",
-      "view_details": "Odeeffannoo Bal'aa Ilaali",
+      "view_details": "Bal'ina Ilaali",
       "edit_period": "Yeroo Gulaali",
       "activate_period": "Yeroo Hojii Irra Oolchi",
       "close_period": "Yeroo Cufi",
-      "archive_period": "Yeroo Kuusaa Keessa Galchi"
+      "archive_period": "Yeroo Kuusi"
     },
     "form": {
-      "optional": "Dirqama miti",
-      "annual_year": "Waggaa Galmee",
+      "optional": "Dirqama Hin Taane",
+      "annual_year": "Waggaa",
       "annual_year_hint": "Waggaa jalqabaa yeroo waggaa.",
       "year_placeholder": "Fakkeenyaaf 2019",
       "period_name": "Maqaa Yeroo",
       "name_placeholder": "Fakkeenyaaf 2019/2020",
       "start_date": "Guyyaa Jalqabaa",
-      "start_date_hint": "Guyyaa banumsaa (Lakkoofsa Guyyaa Itoophiyaa).",
+      "start_date_hint": "Guyyaa baniinsaa (Lakkoofsa Itoophiyaa).",
       "start_date_placeholder": "Guyyaa jalqabaa filadhu",
-      "end_date": "Guyyaa Xumuraa / Daangaa Kaffaltii",
-      "end_date_hint": "Guyyaa kaffaltii xumuraa. Guyyaa jalqabaa dura ta'uu hin qabu.",
+      "end_date": "Guyyaa Xumuraa Kaffaltii Haaromsaa",
+      "end_date_hint": "Guyyaa dhumaa kaffaltiin haaromsa hayyamaa kaffalamuu qabu (Lakkoofsa Itoophiyaa). Guyyaan kun guyyaa jalqabaa waliin walqixa ykn isa booda ta'uu qaba.",
       "end_date_placeholder": "Guyyaa xumuraa filadhu",
       "description": "Ibsa",
       "description_placeholder": "Ibsa galchi...",
       "create_title": "Yeroo Waggaa Uumi",
       "edit_title": "Yeroo Waggaa Gulaali",
-      "create_description": "Galmee daldaltootaa galchuu fi beeksisa SMS qindeessuuf yeroo waggaa haaraa uumi.",
-      "edit_description": "Odeeffannoo yeroo waggaa qaboo ta'e haaromsi.",
-      "draft_notice": "Yeroowwan haaraan qaboo ta'anii jalqabu. Yeroo itti fayyadamuuf qophaa'u hojii irra oolchi.",
+      "create_description": "Galchiiwwan haaromsa hayyamaa fi yaadachiisa SMS'f yeroo waggaa haaraa uumi.",
+      "edit_description": "Odeeffannoo yeroo waggaa qophii jiru haaromsi.",
+      "draft_notice": "Yeroowwan haaraan akka qophii ta'aniin jalqabu. Yeroon itti fayyadamuuf qophaa'u hojii irra oolchi.",
       "creating": "Uumaa jira...",
       "saving": "Olkaa'aa jira...",
       "create_button": "Yeroo Uumi",
       "save_button": "Jijjiirama Olkaa'i"
     },
     "details": {
-      "title": "Odeeffannoo Yeroo Waggaa",
-      "description": "Qindaa'ina yeroo waggaa fi istaatistiksii kaffaltii.",
+      "title": "Bal'ina Yeroo Waggaa",
+      "description": "Qindaa'inoota yeroo haaromsaa fi istaatistiksii kaffaltii.",
       "year": "Waggaa: {year}",
       "start_date": "Guyyaa Jalqabaa",
-      "payment_deadline": "Guyyaa Kaffaltii Xumuraa",
+      "payment_deadline": "Guyyaa Xumuraa Kaffaltii Haaromsaa",
       "description_label": "Ibsa",
       "statistics_title": "Istaatistiksii Yeroo Waggaa",
-      "total_traders": "Daldaltoota Waggaa Waliigalaa",
-      "active_traders": "Daldaltoota Waggaa Hojii Irra Jiran",
-      "paid_traders": "Kaffalan",
-      "unpaid_traders": "Hin Kaffalle",
-      "statistics_unavailable": "Istaatistiksiin yeroo waggaa deebii kana keessatti hin argamne.",
+      "total_traders": "Daldaltoota waggaa waliigalaa",
+      "active_traders": "Daldaltoota waggaa hojii irra jiran",
+      "paid_traders": "Kaffaltiin Haaromsaa Raawwatame",
+      "unpaid_traders": "Kaffaltiin Haaromsaa Hin Raawwatamne",
+      "statistics_unavailable": "Istaatistiksiin yeroo waggaa deebii kana keessatti hin argamu.",
       "sms_period_title": "Yeroo SMS Waggaa",
-      "sms_period_description": "Yeroon kun galmee odeeffannoo galchuu fi sagantaa beeksisa SMS keessatti daangaa guyyaa waggaa murteessa. Yeroo hojii irra oolchuun ykn cufuun ofumaan ergaa SMS hin ergisiisu."
+      "sms_period_description": "Yeroon kun odeeffannoo guyyaa waggaa galchiiwwanii fi sagantaa beeksisa SMS keessatti fayyadamu ni kenna. Yeroo hojii irra oolchuun ykn cufuun qofti ergaa SMS hin ergu."
     },
     "confirm": {
       "activate": {
-        "title": "Yeroo Waggaa Hojii Irra Oolchi",
-        "description": "Yeroo waggaa kana hojii irra oolchuu akka barbaaddu mirkaneessi.",
-        "warning": "Yeroo tokko keessatti yeroo waggaa tokko qofa hojii irra jiraachuu danda'a. Yeroo biraa hojii irra oolchuu dura yeroo amma hojii irra jiru cufamuu qaba. Yeroo hojii irra oolchuun ofumaan ergaa SMS hin ergisiisu.",
+        "title": "Yeroo Waggaa Hojii Irra Oolchuu",
+        "description": "Yeroo waggaa kana hojii irra oolchuu akka barbaaddan mirkaneessaa.",
+        "warning": "Yeroo waggaa tokko qofti yeroo tokko keessatti hojii irra jiraachuu danda'a. Yeroo amma hojii irra jiru kan biraa hojii irra oolchuu dura cufamuu qaba. Yeroo hojii irra oolchuun ofumaan ergaa SMS hin ergu.",
         "confirm": "Yeroo Hojii Irra Oolchi",
         "pending": "Hojii irra oolchaa jira..."
       },
       "close": {
-        "title": "Yeroo Waggaa Cufi",
-        "description": "Yeroo waggaa kana cufuu akka barbaaddu mirkaneessi.",
-        "warning": "Yeroo kana cufuun qindaa'ina yeroo irratti jijjiirama dabalataa ni dhorka. Galmeewwan seenaa fi seenaa duula SMS ni eegamu. Sirni guyyaan kaffaltii xumuraa erga darbee booda qofa cufuu ni hayyama.",
+        "title": "Yeroo Waggaa Cufuu",
+        "description": "Yeroo waggaa kana cufuu akka barbaaddan mirkaneessaa.",
+        "warning": "Yeroo kana cufuun qindaa'inoota yeroo isaa irratti jijjiirama dabalataa ni dhorka. Galmeewwan seenaafi seenaa duula SMS ni eegamu. Sarvariin guyyaan xumuraa kaffaltii erga darbee booda qofa cufamuu ni hayyama.",
         "confirm": "Yeroo Cufi",
-        "pending": "Cufamaa jira...",
-        "deadline_warning": "Guyyaan kaffaltii xumuraa hanga ammaatti hin dabarre. Guyyaan xumuraa hanga darbutti sirni gaaffii kana hin fudhatu."
+        "pending": "Cufaa jira...",
+        "deadline_warning": "Guyyaan xumuraa kaffaltii ammallee hin darbine. Sarvariin hanga guyyaan xumuraa darbutti gaaffii kana ni dida."
       },
       "archive": {
-        "title": "Yeroo Waggaa Kuusaa Keessa Galchi",
-        "description": "Yeroo cufame kana kuusaa keessa galchuu akka barbaaddu mirkaneessi.",
-        "warning": "Yeroowwan kuusaa keessa galfaman ragaa seenaa fi gabaasaaf ni eegamu. Galmeewwan isaanii hin haqaman.",
-        "confirm": "Kuusaa Keessa Galchi",
-        "pending": "Kuusaa keessa galchaa jira..."
+        "title": "Yeroo Waggaa Kuusuu",
+        "description": "Yeroo cufame kana kuusuu akka barbaaddan mirkaneessaa.",
+        "warning": "Yeroowwan kuusaman wabii seenaa fi gabaasaaf ni eegamu. Galmeewwan isaanii hin haqaman.",
+        "confirm": "Yeroo Kuusi",
+        "pending": "Kuusaa jira..."
       }
     },
     "validation": {
-      "required": "Maaloo dirreewwan barbaachisoo hunda guuti.",
-      "year": "Maaloo waggaa sirrii galchi.",
-      "dates": "Maaloo guyyoota sirrii filadhu.",
-      "deadline": "Guyyaan kaffaltii xumuraa guyyaa jalqabaa dura ta'uu hin danda'u."
+      "required": "Maaloo dirreewwan barbaachisoo hunda guutaa.",
+      "year": "Maaloo waggaa sirrii galchaa.",
+      "dates": "Maaloo guyyaawwan sirrii filadhaa.",
+      "deadline": "Guyyaan xumuraa kaffaltii haaromsaa guyyaa jalqabaa dura ta'uu hin danda'u."
     },
     "filters": {
       "status": "Haala",
@@ -325,9 +320,9 @@
     "columns": {
       "annual_period": "Yeroo Waggaa",
       "start_date": "Guyyaa Jalqabaa",
-      "payment_deadline": "Daangaa Kaffaltii",
+      "payment_deadline": "Guyyaa Xumuraa Kaffaltii",
       "total_traders": "Daldaltoota Waliigalaa",
-      "payment_progress": "Adeemsa Kaffaltii",
+      "payment_progress": "Adeemsa Kaffaltii Haaromsaa",
       "status": "Haala",
       "actions": "Gochaalee"
     },
@@ -336,83 +331,82 @@
       "all_periods": "Yeroowwan waggaa hunda",
       "active_periods": "Yeroowwan Hojii Irra Jiran",
       "currently_active": "Yeroowwan yeroo ammaa hojii irra jiran",
-      "draft_periods": "Yeroowwan Qaboo",
-      "not_activated": "Hanga ammaatti hojii irra hin oolle",
+      "draft_periods": "Yeroowwan Qophii",
+      "not_activated": "Amma iyyuu hojii irra hin oolle",
       "closed_periods": "Yeroowwan Cufaman",
       "completed_periods": "Yeroowwan waggaa xumuraman"
     },
     "records": {
-      "title": "Galmee Yeroowwan Waggaa",
-      "description": "Yeroowwan waggaa barbaadi, calali, akkasumas adeemsa kaffaltii hordofi.",
+      "title": "Galmeewwan Yeroo Waggaa",
+      "description": "Yeroowwan waggaa barbaaduu fi calaluu akkasumas adeemsa kaffaltii hordofuu.",
       "matching_records": "Galmeewwan {count} walsiman",
       "updating": "Haaromsaa jira...",
       "search_placeholder": "Maqaa yeroo ykn waggaa barbaadi...",
-      "saving_changes": "Jijjiiramni yeroo waggaa olkaa'amaa jira..."
+      "saving_changes": "Jijjiiramoota yeroo waggaa olkaa'aa jira..."
     },
     "empty": {
-      "title": "Yeroon waggaa hin argamne",
-      "filtered": "Yeroon waggaa barbaacha ykn calallii amma waliin walsimu hin jiru.",
-      "no_records": "Yeroo ammaa yeroon waggaa hin jiru."
+      "title": "Yeroowwan waggaa hin argamne",
+      "filtered": "Yeroowwan waggaa barbaacha ykn calallii amma filattaniin wal hin siman.",
+      "no_records": "Yeroo ammaa yeroowwan waggaa hin jiran."
     },
     "errors": {
       "load_title": "Yeroowwan waggaa fe'uun hin danda'amne",
-      "unexpected": "Dogoggorri hin eegamne uumameera. Maaloo irra deebi'ii yaali."
+      "unexpected": "Rakkoon tokko uumameera. Maaloo irra deebi'aa yaalaa."
     },
     "common": {
       "cancel": "Dhiisi",
       "close": "Cufi",
       "try_again": "Irra Deebi'ii Yaali",
-      "clear_filters": "Calallii Qulqulleessi"
+      "clear_filters": "Calalliiwwan Qulqulleessi"
     }
   },
-
   "imports": {
-    "title": "Seenaa Galmee Odeeffannoo",
-    "description": "Galmee daldaltootaa fi kaffaltii akkasumas bu'aa adeemsa isaanii ilaali.",
-    "new_import": "Galmee Haaraa",
+    "title": "Seenaa Galchii",
+    "description": "Galchiiwwan daldaltootaa fi kaffaltii haaromsaa akkasumas bu'aawwan adeemsa isaanii qoradhaa.",
+    "new_import": "Galchii Haaraa",
     "summary": {
-      "total": "Waliigala Galmeewwan",
-      "total_description": "Galmeewwan galmee ulaagaalee waliin walsiman hunda",
+      "total": "Galchiiwwan Waliigalaa",
+      "total_description": "Tuuta galchii walsiman hunda",
       "completed": "Xumurame",
       "failed": "Hin Milkoofne",
-      "in_progress": "Adeemsa Irra Jira",
+      "in_progress": "Adeemsarra Jira",
       "on_this_page": "Fuula kana irratti",
-      "in_progress_description": "Fuula kana irratti mirkaneessaa ykn hojjechaa jiran"
+      "in_progress_description": "Fuula kana irratti mirkaneessaa ykn adeemsisaa jira"
     },
     "records": {
-      "title": "Tuuta Galmee",
+      "title": "Tuuta Galchii",
       "updating": "Haaromsaa jira...",
       "matching_one": "galmee walsimu",
       "matching_other": "galmeewwan walsiman",
-      "description": "Galmeewwan duraanii lakkoofsa tuutaa, faayila, gosa, haala, bara ykn sadarkaa irratti hundaa'uun barbaadi, calali fi tartiibessi.",
-      "server_filters": "Calalliwwan sarvarii irratti hojii irra oolu.",
-      "clear_filters": "Calalliwwan Haqi",
-      "loading": "Galmeewwan galmee fe'aa jira...",
-      "empty_title": "Galmeen hin argamne",
-      "empty_filtered": "Galmeen barbaacha fi calalliwwan amma filataman waliin walsimu hin jiru. Calalliwwan jijjiiri.",
-      "empty": "Faayiloonni erga fe'amanii booda tuutni galmee asitti mul'ata."
+      "description": "Galchiiwwan duraanii tuuta, faayila, gosa, haala itti galfame, yeroo ykn haala isaaniitiin barbaadaa, calalaa fi tartiibessaa.",
+      "server_filters": "Calalliiwwan sarvariin hojiirra oolu.",
+      "clear_filters": "Calalliiwwan Qulqulleessi",
+      "loading": "Galmeewwan galchii fe'aa jira...",
+      "empty_title": "Galmeewwan galchii hin argamne",
+      "empty_filtered": "Galchiiwwan barbaacha fi calallii amma filattaniin wal hin siman. Maaloo filannoowwan keessan jijjiiraa.",
+      "empty": "Faayiloonni erga fe'amanii booda tuutni galchii asitti ni mul'ata."
     },
     "columns": {
-      "number": "Lakk.",
+      "number": "#",
       "batch_file": "Tuuta / Faayila",
-      "import_type": "Gosa Galmee",
-      "mode": "Haala",
-      "annual_period": "Bara Waggaa",
-      "results": "Bu'aa",
-      "status": "Sadarkaa",
+      "import_type": "Gosa Galchii",
+      "mode": "Haala Galchii",
+      "annual_period": "Yeroo Waggaa",
+      "results": "Bu'aawwan",
+      "status": "Haala",
       "actions": "Gochaalee"
     },
     "types": {
-      "master": "Tarree Daldaltootaa Ijoo",
-      "paid": "Daldaltoota Kaffalan"
+      "master": "Daldaltoota Bu'uuraa",
+      "paid": "Kaffaltiiwwan Haaromsaa"
     },
     "modes": {
-      "full": "Galmee Guutuu",
-      "incremental": "Galmee Dabalataa"
+      "full": "Galchii Guutuu",
+      "incremental": "Dabalataa"
     },
     "statuses": {
       "VALIDATING": "Mirkaneessaa Jira",
-      "PROCESSING": "Hojjechaa Jira",
+      "PROCESSING": "Adeemsisaa Jira",
       "COMPLETED": "Xumurame",
       "FAILED": "Hin Milkoofne",
       "CANCELLED": "Haqame"
@@ -421,211 +415,210 @@
       "successful": "milkaa'an",
       "failed": "hin milkoofne",
       "total": "waliigala",
-      "skipped": "Darban",
-      "pending": "sarara adeemsi isaanii akka xumuramu eegaa jiru."
+      "skipped": "Darbame",
+      "pending": "sararaawwan ammallee adeemsifamuu eegaa jiru."
     },
     "filters": {
-      "type": "Gosa Galmee",
-      "all_types": "Gosoota galmee hunda",
-      "mode": "Haala Galmee",
-      "all_modes": "Haalota galmee hunda",
-      "status": "Sadarkaa",
-      "all_statuses": "Sadarkaalee hunda",
-      "search": "Lakkoofsa tuutaa ykn bara waggaa barbaadi..."
+      "type": "Gosa Galchii",
+      "all_types": "Gosa galchii hunda",
+      "mode": "Haala Galchii",
+      "all_modes": "Haala galchii hunda",
+      "status": "Haala",
+      "all_statuses": "Haala hunda",
+      "search": "Tuuta galchii ykn yeroo waggaa barbaadi..."
     },
     "actions": {
       "view_details": "Bal'ina Ilaali",
-      "try_again": "Irra Deebi'i",
+      "try_again": "Irra deebi'i",
       "close": "Cufi"
     },
     "errors": {
-      "load_title": "Galmeewwan fe'uun hin danda'amne",
-      "load_fallback": "Galmeewwan yeroo fe'an dogoggorri hin beekamne uumame."
+      "load_title": "Galmeewwan galchii fe'uun hin danda'amne",
+      "load_fallback": "Galchiiwwan fe'uu irratti dogoggorri hin eegamne uumame."
     },
     "details": {
-      "title": "Bal'ina Galmee",
-      "description": "Odeeffannoo fi bu'aa adeemsa tuuta galmee kanaa ilaali.",
+      "title": "Bal'ina Galchii",
+      "description": "Odeeffannoo fi bu'aawwan adeemsa tuuta galchii kanaa qoradhaa.",
       "batch_number": "Lakkoofsa Tuutaa",
       "file_name": "Maqaa Faayilaa",
-      "import_type": "Gosa Galmee",
-      "import_mode": "Haala Galmee",
-      "annual_period": "Bara Waggaa",
-      "imported_by": "Kan Galmeesse",
-      "total_rows": "Waliigala Sararoota",
-      "imported_at": "Yeroo Galmeeffame",
+      "import_type": "Gosa Galchii",
+      "import_mode": "Haala Galchii",
+      "annual_period": "Yeroo Waggaa",
+      "imported_by": "Kan Galche",
+      "total_rows": "Sararaawwan Waliigalaa",
+      "imported_at": "Yeroo Galfame",
       "completed_at": "Yeroo Xumurame",
-      "calendar_timezone": "Lakkoofsa bara Itoophiyaa · Sa'aatii Finfinnee",
-      "file_upload": "Fe'iinsa Faayilaa",
+      "calendar_timezone": "Lakkoofsa Itoophiyaa · Yeroo Finfinnee",
+      "file_upload": "Faayila Fe'uu",
       "file_size": "Hammamtaa Faayilaa",
-      "upload_status": "Sadarkaa Fe'iinsaa",
-      "uploaded_chunks": "Kutaa Fe'aman",
-      "upload_progress": "Adeemsa Fe'iinsaa",
-      "checksum": "Koodii Mirkaneessaa SHA-256",
-      "processing_results": "Bu'aa Hojii",
+      "upload_status": "Haala Fe'umsaa",
+      "uploaded_chunks": "Kutaa Faayilaa Fe'ame",
+      "upload_progress": "Adeemsa Fe'umsaa",
+      "checksum": "Mirkaneessa SHA-256",
+      "processing_results": "Bu'aawwan Adeemsa",
       "total": "Waliigala",
       "successful": "Milkaa'an",
       "failed": "Hin Milkoofne",
-      "skipped": "Darban",
-      "pending_message": "Sararoonni {count} ammallee adeemsi isaanii akka xumuramu eegaa jiru.",
+      "skipped": "Darbaman",
+      "pending_message": "Sararaawwan {count} ammallee adeemsifamuu eegaa jiru.",
       "unknown_file": "Faayila Hin Beekamne",
       "unknown_user": "Fayyadamaa Hin Beekamne",
       "no_period": "—",
       "no_value": "—"
     },
     "messages": {
-      "validating": "Faayilli fe'ame yeroo ammaa mirkanaa'aa jira. Erga mirkaneessi fi qophiin xumuramanii booda sararoonni sirrii ofumaan ni hojjetamu.",
-      "processing": "Galmeen kun ofumaan hojjetamaa jira. Yeroo sararoonni hojjetaman lakkoofsi adeemsa ni haaromfama.",
-      "completed": "Adeemsi galmee xumurameera.",
-      "failed_title": "Galmeen hin milkoofne",
-      "failed_fallback": "Dogoggora galmee ilaali; irra deebi'uu kee dura faayila madda sirreessi.",
-      "cancelled": "Tuutni galmee kun haqameera.",
-      "paid_import": "Galmeen PAID bara waggaa kana keessatti daldaltoota walsiman qofaaf sadarkaa kaffaltii haaromsa. Daldaltoonni faayila keessatti hin argamne akkuma jiranitti turu.",
-      "additional_error": "Odeeffannoo Dogoggoraa Dabalataa"
+      "validating": "Faayilli fe'ame yeroo ammaa mirkanaa'aa jira. Sararaawwan sirrii ta'an mirkaneessi fi qophii booda ofumaan ni adeemsifamu.",
+      "processing": "Galchi kun ofumaan adeemsifamaa jira. Lakkoofsi adeemsa yeroo sararaawwan hojjetamanitti ni haaromfama.",
+      "completed": "Adeemsi galchii xumurameera.",
+      "failed_title": "Galchi hin milkoofne",
+      "failed_fallback": "Maaloo dogoggora galchii qoradhaa; faayila madda sirreessitanii irra deebi'aa galchaa.",
+      "cancelled": "Tuutni galchii kun haqameera.",
+      "paid_import": "Galchi kun daldaltoota yeroo waggaa kana keessatti walsiman qofaaf kaffaltii haaromsa hayyama daldalaa kaffalame jedhee mallatteessa. Daldaltoonni faayila keessatti hin argamne haalli isaanii hin jijjiiramu.",
+      "additional_error": "Odeeffannoo dogoggoraa dabalataa"
     },
-        "create": {
-          "title": "Galmee Haaraa Galchuu",
-          "description": "Daldaltoota galmeessuu fi mirkaneessa kaffaltii waggaa haaromsuu.",
-          "back_to_imports": "Gara galmee galchuutti deebi'i",
-          "loading_periods": "Yeroo waggaa fe'aa jira...",
-          "try_again": "Irra deebi'ii yaali",
-          "period_error": {
-            "title": "Yeroo waggaa fe'uun hin danda'amne."
-          },
-          "no_active_period": {
-            "title": "Yeroon waggaa hojii irra jiru hin jiru",
-            "description": "Galmee daldaltootaa galchuuf dura yeroo waggaa hojii irra jiru qabaachuun barbaachisaadha. Jalqaba yeroo waggaa tokko hojii irra oolchi.",
-            "link": "Yeroo waggaa ilaali"
-          },
-          "workflow": {
-            "title": "Adeemsa Galmee Waggaa",
-            "description": "Waajjirri Daldalaa tarree daldaltoota waliigalaa fi tarreewwan mirkaneessa kaffaltii mootummaa adda addaan dhiyeessa.",
-            "register": {
-              "title": "1. Daldaltoota Galmeessuu",
-              "description": "Tarree daldaltoota waliigalaa galchi. Miseensonni waggaa haaraan UNPAID ta'u. Galmeewwan duraan PAID ta'an yeroo tarreen waliigalaa irra deebi'amee galfamu ni eegamu."
-            },
-            "payment": {
-              "title": "2. Kaffaltii Mirkaneessuu",
-              "description": "Tarreewwan PAID mootummaa galchi. Galmeewwan daldaltootaa waggaa wal-siman PAID ta'u. TIN faayila keessatti hin argamne hin jijjiiramu."
-            },
-            "notice": "Sirnichi kaffaltii hin raawwatu. Haalli kaffaltii kan haaromfamu galmee mootummaa Waajjira Daldalaa qofaan. Daldaltoonni faayila PAID keessatti hin argamne ofumaan hin jijjiiraman."
-          },
-          "configuration": {
-            "title": "Qindaa'ina Galmee",
-            "description": "Yeroo waggaa, gosa galmee fi haala galmee filadhu.",
-            "annual_period": "Yeroo Waggaa",
-            "payment_deadline": "Guyyaa dhumaa kaffaltii",
-            "not_set": "Hin murtoofne",
-            "import_type": "Gosa Galmee",
-            "import_mode": "Haala Galmee"
-          },
-          "types": {
-            "master": {
-              "title": "Tarree Daldaltoota Waliigalaa",
-              "description": "Tarree waliigalaa mootummaa fayyadamuun daldaltoota galmeessi fi odeeffannoo isaanii dhaabbataa haaromsi."
-            },
-            "paid": {
-              "title": "Daldaltoota Kaffalan",
-              "description": "Tarree daldaltoota PAID mootummaa fayyadamuun kaffaltii mirkaneessi."
-            }
-          },
-          "modes": {
-            "incremental": "Dabalataa",
-            "full": "Guutuu"
-          },
-          "mode_descriptions": {
-            "full": "Faayila olkaa'ame akka tarree mootummaa guutuutti fudhadhu. Galmeewwan faayila keessatti hin argamne ofumaan hin jijjiiraman.",
-            "incremental": "Galmeewwan faayila olkaa'ame keessatti argaman qofa irratti hojjetama. Galmeewwan hin argamne akkuma jiraniitti turu."
-          },
-          "rules": {
-            "title": "Seerota Galmee",
-            "master": {
-              "tin": "TIN eenyummaa daldalaa adda baasuuf furtuu ijoodha.",
-              "new_memberships": "Miseensonni waggaa haaraan UNPAID ta'u.",
-              "paid_preserved": "Mirkaneessiin kaffaltii PAID duraan jiru ni eegama.",
-              "missing_unchanged": "Daldaltoonni faayila keessatti hin argamne ofumaan hin haqaman."
-            },
-            "paid": {
-              "matching_tin": "TIN galmee jiru waliin wal-siman qofa haaromfamu.",
-              "mark_paid": "Galmeewwan daldaltootaa waggaa wal-siman PAID ta'u.",
-              "unmatched": "TIN wal hin simne bu'aa galmee keessatti ni gabaafamu.",
-              "missing_unchanged": "Daldaltoonni faayila keessatti hin argamne haala kaffaltii isaanii amma jiru ni eegu."
-            }
-          },
-          "upload": {
-            "title": "Faayila Olkaa'uu",
-            "description": "Bifa faayilaa deeggaraman: XLSX fi CSV. Fuula kana irratti daangaan guddina faayilaa hin jiru.",
-            "drop_title": "Faayila kee asitti harkisiitii gadi dhiisi",
-            "supported_formats": "XLSX yookaan CSV",
-            "browse_files": "Faayila Filadhu",
-            "remove_file": "Faayila filatame haqi",
-            "keep_page_open": "Faayilichi fi adeemsi galmee ofumaan hanga xumuramutti fuula kana banaa tursiisi.",
-            "session_id": "ID yeroo olkaa'uu"
-          },
-          "upload_status": {
-            "initializing": "Olkaa'uu qopheessaa jira...",
-            "uploading_chunks": "Kutaa {current} keessaa {total} olkaa'aa jira",
-            "assembling": "Faayila olkaa'ame walitti qabaa jira...",
-            "completing": "Olkaa'uun faayilaa xumuramaa jira...",
-            "validating": "Galmeewwan galfaman mirkaneessaa jira...",
-            "processing": "Galmeewwan sirrii ofumaan hojjechaa jira...",
-            "starting_processing": "Adeemsa galmee ofumaan jalqabaa jira...",
-            "completed": "Galmeen milkaa'inaan xumurameera.",
-            "failed": "Adeemsi galmee hin milkoofne."
-          },
-          "validation": {
-            "unsupported_format": "Faayiloonni Excel (.xlsx) fi CSV (.csv) qofa ni deeggaramu.",
-            "empty_file": "Faayilli filatame duwwaadha."
-          },
-          "errors": {
-            "unexpected": "Dogoggorri hin eegamne uumameera. Maaloo irra deebi'ii yaali.",
-            "operation_failed_title": "Adeemsi galmee hin milkoofne",
-            "assembly_failed": "Faayila walitti qabuu hin dandeenye: {status}",
-            "assembly_timeout": "Faayila walitti qabuun yeroo eegame caalaa fudhataa jira. Gara fuula galmee deebi'ii haala isaa ilaali.",
-            "processing_failed": "Adeemsi galmee hin milkoofne: {status}",
-            "processing_timeout": "Adeemsi galmee yeroo eegame caalaa fudhataa jira. Gara fuula galmee deemuun haala isaa hordofuu dandeessa.",
-            "upload_session_unavailable": "Yeroon olkaa'uu kun {status} irra jira. Faayila kana haqiitii olkaa'uu haaraa jalqabi.",
-            "missing_batch_id": "Faayilli walitti qabameera, garuu sarvariin import batch ID hin deebifne. Tajaajila walitti qabuu faayilaa ilaali."
-          },
-          "actions": {
-            "cancel": "Dhiisi",
-            "processing": "Hojjechaa jira...",
-            "import_completed": "Galmeen Xumurameera",
-            "upload_and_import": "Olkaa'ii Galchi",
-            "view_imports": "Galmeewwan Ilaali"
-          },
-          "batch": {
-            "processing_title": "Galmeewwan galfaman hojjechaa jira",
-            "validating_title": "Galmeewwan galfaman mirkaneessaa jira",
-            "preparing_title": "Galmee qopheessaa jira",
-            "batch_id": "Batch",
-            "batch_number": "Lakkoofsa Batch",
-            "failed_title": "Galmeen {status}",
-            "failed_description": "Galmee xumuruu hin dandeenye. Odeeffannoo dabalataaf bal'ina batch ilaali.",
-            "statistics": {
-              "total": "Waliigala",
-              "valid": "Sirrii",
-              "processed": "Kan hojjetame",
-              "failed": "Kan hin milkoofne"
-            }
-          },
-          "statuses": {
-            "FAILED": "hin milkoofne",
-            "CANCELLED": "haqame"
-          },
-          "status_messages": {
-            "validating": "Sirnichi galmeewwan olkaa'aman mirkaneessaa jira.",
-            "processing": "Galmeewwan mirkanaa'an ofumaan hojjetamaa jiru.",
-            "completed": "Galmeewwan sirrii hundi hojjetamanii xumuramaniiru.",
-            "failed": "Galmee xumuruu hin dandeenye. Bal'ina dogoggoraa ilaali.",
-            "cancelled": "Galmeen kun haqameera.",
-            "preparing": "Galmeen qophaa'aa jira."
-          }
+    "create": {
+      "title": "Galchii Haaraa",
+      "description": "Daldaltoota galmeessuu fi mirkaneessa kaffaltii haaromsa hayyama daldalaa haaromsuu.",
+      "back_to_imports": "Gara Galchiiwwanitti Deebi'i",
+      "loading_periods": "Yeroowwan waggaa fe'aa jira...",
+      "try_again": "Irra Deebi'ii Yaali",
+      "period_error": {
+        "title": "Yeroowwan waggaa fe'uun hin danda'amne."
+      },
+      "no_active_period": {
+        "title": "Yeroon waggaa hojii irra jiru hin jiru",
+        "description": "Galmeewwan daldaltootaa galchuu dura yeroon waggaa hojii irra jiru barbaachisa. Jalqaba yeroo waggaa tokko hojii irra oolchaa.",
+        "link": "Yeroowwan Waggaa Ilaali"
+      },
+      "workflow": {
+        "title": "Adeemsa Galchii Waggaa",
+        "description": "Waajjirri Daldalaa tarree daldaltootaa bu'uuraa fi tarreewwan kaffaltii haaromsaa mootummaa addaan kenna.",
+        "register": {
+          "title": "1. Daldaltoota Galmeessuu",
+          "description": "Tarree daldaltootaa bu'uuraa galchaa. Miseensonni daldaltootaa waggaa haaraan akka UNPAID ta'anii jalqabu. Galmeewwan duraan PAID ta'an yeroo deebi'anii galfaman ni eegamu."
+        },
+        "payment": {
+          "title": "2. Kaffaltii Haaromsaa Mirkaneessuu",
+          "description": "Tarreewwan PAID mootummaa galchaa. Daldaltoonni walsiman kaffaltii haaromsa isaanii kaffalaniiru jedhanii mallatteeffamu. TINwwan faayila keessatti hin argamne haalli isaanii hin jijjiiramu."
+        },
+        "notice": "Sirnichi kaffaltii hin raawwatu. Haalli kaffaltii haaromsaa galchiiwwan mootummaa Waajjira Daldalaa qofaan haaromfama."
+      },
+      "configuration": {
+        "title": "Qindaa'ina Galchii",
+        "description": "Yeroo waggaa, gosa galchii fi haala galchii filadhaa.",
+        "annual_period": "Yeroo Waggaa",
+        "payment_deadline": "Guyyaa xumuraa kaffaltii haaromsaa",
+        "not_set": "Hin Qindaa'in",
+        "import_type": "Gosa Galchii",
+        "import_mode": "Haala Galchii"
+      },
+      "types": {
+        "master": {
+          "title": "Daldaltoota Bu'uuraa",
+          "description": "Tarree bu'uuraa mootummaa fayyadamuun daldaltoota galmeessuu fi odeeffannoo dhaabbataa isaanii haaromsuu."
+        },
+        "paid": {
+          "title": "Kaffaltiiwwan Haaromsaa",
+          "description": "Tarreewwan PAID mootummaa fayyadamuun kaffaltii haaromsa hayyama daldalaa mirkaneessuu."
         }
+      },
+      "modes": {
+        "incremental": "Dabalataa",
+        "full": "Guutuu"
+      },
+      "mode_descriptions": {
+        "full": "Faayila fe'ame akka tarree mootummaa guutuutti ilaalaa. Galmeewwan hin jirre ofumaan hin jijjiiraman.",
+        "incremental": "Galmeewwan faayila fe'ame keessatti argaman qofa adeemsifamu. Galmeewwan hin jirre haalli isaanii hin jijjiiramu."
+      },
+      "rules": {
+        "title": "Seerota Galchii",
+        "master": {
+          "tin": "TIN eenyummaa daldaltootaa isa jalqabaa dha.",
+          "new_memberships": "Miseensonni waggaa haaraan akka UNPAID ta'anii jalqabu.",
+          "paid_preserved": "Mirkaneessi kaffaltii PAID duraan jiru ni eegama.",
+          "missing_unchanged": "Daldaltoonni hin jirre ofumaan hin haqaman."
+        },
+        "paid": {
+          "matching_tin": "TINwwan duraan jiran waliin walsiman qofa haaromfamu.",
+          "mark_paid": "Daldaltoonni walsiman akka kaffaltii haaromsaa raawwatanitti mallatteeffamu.",
+          "unmatched": "TINwwan wal hin simne bu'aa galchii keessatti gabaafamu.",
+          "missing_unchanged": "Daldaltoonni hin jirre haala kaffaltii isaanii amma jiru ni eegu."
+        }
+      },
+      "upload": {
+        "title": "Faayila Fe'uu",
+        "description": "Bifa faayilaa deeggaraman: XLSX fi CSV. Daangaan hammamtaa faayilaa gama maamilaa hin jiru.",
+        "drop_title": "Faayila keessan asitti harkisaa dhiisaa",
+        "supported_formats": "XLSX ykn CSV",
+        "browse_files": "Faayiloota Sakatta'i",
+        "remove_file": "Faayila filatame Haqi",
+        "keep_page_open": "Yeroo fe'umsaa fi adeemsi galchii ofumaan raawwatamu fuula kana banaa tursiisaa.",
+        "session_id": "Walgahii Fe'umsaa"
+      },
+      "upload_status": {
+        "initializing": "Fe'uu jalqabsiisaa jira...",
+        "uploading_chunks": "Kutaa {current} kan {total} fe'aa jira",
+        "assembling": "Faayila fe'ame walitti qabaa jira...",
+        "completing": "Fe'uu xumuraa jira...",
+        "validating": "Galmeewwan galfaman mirkaneessaa jira...",
+        "processing": "Galmeewwan sirrii ta'an ofumaan adeemsisaa jira...",
+        "starting_processing": "Adeemsa galchii ofumaan jalqabaa jira...",
+        "completed": "Galchi milkaa'inaan xumurameera.",
+        "failed": "Hojii galchii hin milkoofne."
+      },
+      "validation": {
+        "unsupported_format": "Faayiloonni Excel (.xlsx) fi CSV (.csv) qofa ni deeggaramu.",
+        "empty_file": "Faayilli filatame duwwaa dha."
+      },
+      "errors": {
+        "unexpected": "Dogoggorri hin eegamne uumame. Maaloo irra deebi'aa yaalaa.",
+        "operation_failed_title": "Hojii galchii hin milkoofne",
+        "assembly_failed": "Walitti qabinsi fe'umsaa hin milkoofne: {status}",
+        "assembly_timeout": "Walitti qabinsi fe'umsaa yeroo eegame caalaa fudhataa jira. Gara fuula galchii deebi'aa fe'umsicha ilaalaa.",
+        "processing_failed": "Adeemsi galchii hin milkoofne: {status}",
+        "processing_timeout": "Adeemsi galchii yeroo eegame caalaa fudhataa jira. Adeemsa isaa fuula galchii irraa hordofuu dandeessu.",
+        "upload_session_unavailable": "Walgahiin fe'umsaa kun {status} dha. Faayila haqaa fe'uu haaraa jalqabaa.",
+        "missing_batch_id": "Faayilli walitti qabameera, garuu sarvariin ID tuuta galchii hin deebisne. Tajaajila walitti qabinsa fe'umsaa ilaalaa."
+      },
+      "actions": {
+        "cancel": "Dhiisi",
+        "processing": "Adeemsisaa jira...",
+        "import_completed": "Galchi Xumurameera",
+        "upload_and_import": "Fe'i fi Galchi",
+        "view_imports": "Galchiiwwan Ilaali"
+      },
+      "batch": {
+        "processing_title": "Galmeewwan galchii adeemsisaa jira",
+        "validating_title": "Galmeewwan galchii mirkaneessaa jira",
+        "preparing_title": "Galchii qopheessaa jira",
+        "batch_id": "Tuuta",
+        "batch_number": "Lakkoofsa tuutaa",
+        "failed_title": "Galchi {status}",
+        "failed_description": "Galchi xumuramuu hin dandeenye. Odeeffannoo dabalataaf bal'ina tuutaa ilaalaa.",
+        "statistics": {
+          "total": "Waliigala",
+          "valid": "Sirrii",
+          "processed": "Adeemsifame",
+          "failed": "Hin Milkoofne"
+        }
+      },
+      "statuses": {
+        "FAILED": "hin milkoofne",
+        "CANCELLED": "haqame"
+      },
+      "status_messages": {
+        "validating": "Sirnichi galmeewwan fe'aman mirkaneessaa jira.",
+        "processing": "Galmeewwan mirkanaa'an ofumaan adeemsifamaa jiru.",
+        "completed": "Galmeewwan sirrii ta'an hundi adeemsifamanii xumuramaniiru.",
+        "failed": "Galchi xumuramuu hin dandeenye. Bal'ina dogoggoraa qoradhaa.",
+        "cancelled": "Galchi kun haqameera.",
+        "preparing": "Galchi qophaa'aa jira."
+      }
+    }
   },
-
   "administrative_units": {
-    "title": "Kutaa Bulchiinsaa",
-    "description": "Caasaalee Magaalaa, Kutaa Magaalaa fi Aanaa bakka tokko keessatti bulchi.",
+    "title": "Qaamolee Bulchiinsaa",
+    "description": "Sadarkaa Magaalaa, Kutaa Magaalaa fi Aanaa bakka tokkotti bulchuu.",
     "city": "Magaalaa",
     "subcity": "Kutaa Magaalaa",
     "wereda": "Aanaa",
@@ -635,10 +628,10 @@
     "level": "Sadarkaa Bulchiinsaa",
     "parent": "Kutaa Bulchiinsaa Olaanaa",
     "add_unit": "Kutaa Bulchiinsaa Dabaluu",
-    "edit_unit": "Kutaa Bulchiinsaa Fooyyessuu",
+    "edit_unit": "Kutaa Bulchiinsaa Gulaaluu",
     "view_unit": "Kutaa Bulchiinsaa Ilaaluu",
     "delete_unit": "Kutaa Bulchiinsaa Haquu",
-    "search": "Kutaalee bulchiinsaa barbaadi...",
+    "search": "Qaamolee bulchiinsaa barbaadi...",
     "all_levels": "Sadarkaa Hunda",
     "select_level": "Sadarkaa Bulchiinsaa Filadhu",
     "select_parent": "Kutaa Olaanaa Filadhu",
@@ -650,65 +643,65 @@
     "children": "Kutaalee Jala Jiran",
     "messages": {
       "created": "Kutaan bulchiinsaa milkaa'inaan uumameera.",
-      "updated": "Kutaan bulchiinsaa milkaa'inaan fooyya'eera.",
+      "updated": "Kutaan bulchiinsaa milkaa'inaan haaromfameera.",
       "deleted": "Kutaan bulchiinsaa milkaa'inaan haqameera.",
-      "no_units": "Kutaan bulchiinsaa hin argamne.",
+      "no_units": "Qaamoleen bulchiinsaa hin argamne.",
       "invalid_parent": "Kutaan olaanaa filatame sadarkaa bulchiinsaa kanaaf sirrii miti.",
-      "cannot_delete": "Kutaan kun kutaalee jala jiran ykn galmee walqabatan waan qabuuf haqamuu hin danda'u."
+      "cannot_delete": "Kutaan kun kutaalee jala jiran ykn galmeewwan walqabatan waan qabuuf haqamuu hin danda'u."
     },
     "information": {
-      "title": "Caasaa Bulchiinsaa",
-      "description": "Magaalaan kutaalee magaalaa hedduu qabaachuu dandeessi; kutaan magaalaa immoo aanaalee hedduu qabaachuu danda'a. Sadarkaaleen hundi gabatee tokko keessatti bulchamu."
+      "title": "Sadarkaa Bulchiinsaa",
+      "description": "Magaalaan tokko Kutaalee Magaalaa hedduu qabaachuu dandeessi; Kutaan Magaalaa tokkoon tokkoon isaas Aanaalee hedduu qabaachuu danda'a. Sadarkaaleen hundi gabatee qaamolee bulchiinsaa tokko keessatti bulfamu."
     }
   },
   "campaignPeriods": {
-    "title": "Yeroo Duulaa",
-    "description": "Yeroo waggaa waggaan itti quunnamtiin daldaltootaa fi haalli kaffaltii bulchamu qindeessi.",
-    "create": "Yeroo Duulaa Uumi",
-    "edit": "Yeroo Duulaa Fooyyessi",
+    "title": "Yeroowwan Waggaa",
+    "description": "Yeroowwan haaromsa hayyama daldalaa fi kaffaltii waggaa bulchuu.",
+    "create": "Yeroo Waggaa Uumi",
+    "edit": "Yeroo Waggaa Gulaali",
     "current": "Yeroo Ammaa",
-    "year": "Waggaa",
+    "year": "Waggaa Yeroo",
     "name": "Maqaa Yeroo",
     "start_date": "Guyyaa Jalqabaa",
     "end_date": "Guyyaa Xumuraa",
     "description_field": "Ibsa",
     "status": "Haala Yeroo",
     "statuses": {
-      "draft": "Qaboo",
+      "draft": "Qophii",
       "active": "Hojii Irra Jira",
       "completed": "Xumurame",
-      "archived": "Kuufame"
+      "archived": "Kuusame"
     },
     "messages": {
-      "created": "Yeroon duulaa milkaa'inaan uumameera.",
-      "updated": "Yeroon duulaa milkaa'inaan fooyya'eera.",
-      "activated": "Yeroon duulaa hojii irra ooleera.",
-      "completed": "Yeroon duulaa xumurameera.",
-      "no_periods": "Yeroon duulaa hin argamne."
+      "created": "Yeroon waggaa milkaa'inaan uumameera.",
+      "updated": "Yeroon waggaa milkaa'inaan haaromfameera.",
+      "activated": "Yeroon waggaa milkaa'inaan hojii irra ooleera.",
+      "completed": "Yeroon waggaa milkaa'inaan xumurameera.",
+      "no_periods": "Yeroowwan waggaa hin argamne."
     },
     "information": {
       "title": "Odeeffannoo Yeroo Waggaa",
-      "description": "Daldalaan tokko yeroo duulaa waggaa tokko keessatti galmee haala kaffaltii tokko qaba. Haalli kun duulaawwan yeroo waggaa sana keessa jiran hundaaf ni hojjeta."
+      "description": "Daldalaan tokko yeroo waggaa tokkoon tokkoon keessatti haala kaffaltii haaromsaa tokko qaba. Yeroon haaraan waggoota darban irraa adda ta'ee akka Unpaid ta'ee jalqaba."
     }
   },
   "campaigns": {
-    "title": "Duula Ergaa SMS",
-    "description": "Duula quunnamtii SMS mootummaa uumi, bulchi fi hordofi.",
+    "title": "Duula SMS",
+    "description": "Duula SMS yaadachiisa haaromsa hayyama daldalaa, yeroo xumuraa fi beeksisa mootummaa bulchuu.",
     "create": "Duula Uumi",
-    "edit": "Duula Fooyyessi",
+    "edit": "Duula Gulaali",
     "view": "Duula Ilaali",
     "delete": "Duula Haqi",
     "duplicate": "Duula Garagalchi",
     "send": "Duula Ergi",
     "schedule": "Duula Saganteessi",
-    "cancel": "Duula Haqi",
+    "cancel": "Duula Dhiisi",
     "search": "Duula barbaadi...",
-    "clear_filters": "Calallii Haqi",
+    "clear_filters": "Calalliiwwan Qulqulleessi",
     "fields": {
       "name": "Maqaa Duulaa",
       "code": "Koodii Duulaa",
       "type": "Gosa Duulaa",
-      "period": "Yeroo Duulaa",
+      "period": "Yeroo Waggaa",
       "subject": "Mata Duree",
       "message": "Ergaa SMS",
       "description": "Ibsa",
@@ -716,100 +709,100 @@
       "end_date": "Guyyaa Xumuraa",
       "scheduled_at": "Guyyaa fi Yeroo Saganteeffame",
       "created_by": "Kan Uume",
-      "target_recipients": "Fudhattoota Ergaa"
+      "target_recipients": "Fudhattoota Kaayyoo"
     },
     "types": {
       "announcement": "Beeksisa",
-      "reminder": "Yaadachiisa",
-      "deadline": "Beeksisa Yeroo Xumuraa",
-      "penalty": "Beeksisa Adabbii"
+      "reminder": "Yaadachiisa Kaffaltii Haaromsaa",
+      "deadline": "Beeksisa Guyyaa Xumuraa Haaromsaa",
+      "penalty": "Beeksisa Adabbii Haaromsa Yeroo Darbee"
     },
     "statuses": {
-      "draft": "Qaboo",
+      "draft": "Qophii",
       "scheduled": "Saganteeffame",
-      "queued": "Tarree Eegaa Jira",
-      "processing": "Hojjetamaa Jira",
+      "queued": "Tarree Keessa Jira",
+      "processing": "Adeemsifamaa Jira",
       "sending": "Ergamaa Jira",
       "completed": "Xumurame",
-      "partially_completed": "Gariin Xumurame",
+      "partially_completed": "Gartokkoon Xumurame",
       "failed": "Hin Milkoofne",
       "cancelled": "Haqame"
     },
     "recipients": {
       "title": "Fudhattoota Duulaa",
-      "description": "Daldaltoota ergaa kana fudhachuu qaban filadhu.",
-      "all_traders": "Daldaltoota Ulaagaa Guutan Hunda",
-      "by_location": "Kutaa Bulchiinsaatiin Calali",
-      "by_license_status": "Haala Hayyama Daldalaatiin Calali",
-      "by_payment_status": "Haala Kaffaltiitiin Calali",
-      "paid": "Kaffaleera",
-      "unpaid": "Hin Kaffalle",
-      "excluded": "Fudhattoota Keessaa Baafaman",
+      "description": "Daldaltoota qunnamtii kana argachuu qaban filadhaa.",
+      "all_traders": "Daldaltoota Ulaagaalee Guutan Hunda",
+      "by_location": "Qaama Bulchiinsaatiin Calali",
+      "by_license_status": "Haala Hayyamaatiin Calali",
+      "by_payment_status": "Haala Kaffaltii Haaromsaatiin Calali",
+      "paid": "Kaffaltiin Haaromsaa Raawwatame",
+      "unpaid": "Kaffaltiin Haaromsaa Hin Raawwatamne",
+      "excluded": "Fudhattoota Alatti Hambifaman",
       "selected": "Fudhattoota Filataman",
       "total": "Fudhattoota Waliigalaa",
       "search": "Fudhattoota barbaadi...",
-      "empty": "Ulaagaa filatame kanaan fudhattoonni hin argamne."
+      "empty": "Fudhattoonni ulaagaalee filataman waliin walsiman hin jiran."
     },
     "statistics": {
       "total_recipients": "Fudhattoota Waliigalaa",
-      "submitted": "Gara Dhaabbataatti Ergame",
-      "delivered": "Geejjibame",
+      "submitted": "Dhiyaate",
+      "delivered": "Ga'e",
       "pending": "Eegaa Jira",
       "failed": "Hin Milkoofne",
-      "delivery_rate": "Sadarkaa Geejjibaa"
+      "delivery_rate": "Sadarkaa Geejjibsa"
     },
     "messages": {
       "created": "Duulli milkaa'inaan uumameera.",
-      "updated": "Duulli milkaa'inaan fooyya'eera.",
+      "updated": "Duulli milkaa'inaan haaromfameera.",
       "scheduled": "Duulli milkaa'inaan saganteeffameera.",
-      "sent": "Duulli ergaa akka ergamuuf gara sirnaatti dabarfameera.",
+      "sent": "Duulli akka ergamuuf dhiyaateera.",
       "cancelled": "Duulli milkaa'inaan haqameera.",
       "no_campaigns": "Duulli hin argamne.",
-      "message_required": "Ergaan SMS barbaachisaadha.",
-      "no_recipients": "Maaloo yoo xiqqaate fudhataa tokko filadhu.",
-      "cannot_edit": "Duulli kun kana booda fooyya'uu hin danda'u.",
-      "send_confirmation": "Duula kana fudhattoota filatamaniif erguuf mirkaneessuu barbaaddaa?"
+      "message_required": "Ergaan SMS barbaachisaa dha.",
+      "no_recipients": "Yoo xiqqaate fudhataa tokko filadhaa.",
+      "cannot_edit": "Duulli kun kana booda gulaalamuu hin danda'u.",
+      "send_confirmation": "Duula kana fudhattoota filatamaniif erguu akka barbaaddan mirkaneeffattanii?"
     },
     "information": {
       "title": "Odeeffannoo Duulaa",
-      "description": "Duulli meeshaa quunnamtii ti. Haalli kaffaltii addatti hojjettoota hayyama qaban qofaan kan fooyya'u yoo ta'u, geejjibni SMS kaffaltii ofumaan hin mirkaneessu."
+      "description": "Haalli kaffaltii haaromsaa galchiiwwan kaffaltii mootummaa irraa argama. Ergaan SMS geejjibamuun kaffaltiin raawwatamuu isaa hin mirkaneessu."
     }
   },
   "paymentStatuses": {
-    "title": "Bulchiinsa Haala Kaffaltii Daldaltootaa",
-    "description": "Haala kaffaltii daldaltootaa yeroo duulaa tokkoof harkaan mirkanaa'e bulchi.",
+    "title": "Haala Kaffaltii Haaromsa Hayyama Daldalaa",
+    "description": "Haala kaffaltii haaromsa daldaltootaa yeroo waggaa tokkoon tokkoon keessatti ilaalaa.",
     "search": "Maqaa daldalaa ykn TIN barbaadi...",
-    "period": "Yeroo Duulaa",
-    "status": "Haala Kaffaltii",
-    "mark_paid": "Kaffaleera Jedhi",
-    "mark_unpaid": "Hin Kaffalle Jedhi",
-    "paid_at": "Yeroo Kaffaleera Jedhame",
-    "marked_by": "Kan Mirkaneesse",
+    "period": "Yeroo Waggaa",
+    "status": "Haala Kaffaltii Haaromsaa",
+    "mark_paid": "Kaffalame Jedhii Mallatteessi",
+    "mark_unpaid": "Hin Kaffalamne Jedhii Mallatteessi",
+    "paid_at": "Yeroo Kaffaltiin Mirkanaa'e",
+    "marked_by": "Kan Galche",
     "notes": "Yaadannoo Bulchiinsaa",
     "statuses": {
-      "paid": "Kaffaleera",
-      "unpaid": "Hin Kaffalle",
-      "not_recorded": "Hin Galmoofne"
+      "paid": "Kaffalame",
+      "unpaid": "Hin Kaffalamne",
+      "not_recorded": "Hin Beekamne"
     },
     "messages": {
-      "updated": "Haalli kaffaltii daldalaa milkaa'inaan fooyya'eera.",
-      "paid": "Daldalaan kaffaleera jedhamee galmaa'eera.",
-      "unpaid": "Daldalaan hin kaffalle jedhamee galmaa'eera.",
-      "no_records": "Galmeen haala kaffaltii hin argamne.",
-      "confirmation": "Haala kana fooyyessuu kee dura kaffaltiin daldalaa mirkanaa'uu isaa mirkaneessi."
+      "updated": "Haalli kaffaltii daldalaa milkaa'inaan haaromfameera.",
+      "paid": "Daldalaan kaffaltii raawwate jedhamee mallatteeffameera.",
+      "unpaid": "Daldalaan kaffaltii hin raawwanne jedhamee mallatteeffameera.",
+      "no_records": "Galmeewwan kaffaltii haaromsaa hin argamne.",
+      "confirmation": "Haala kana haaromsuu dura kaffaltiin daldalaa mirkanaa'uu isaa mirkaneessaa."
     },
     "information": {
-      "title": "Haala Kaffaltii Harkaan Galmaa'u",
-      "description": "Sirni kun kaffaltii hin raawwatu ykn hin mirkaneessu. Hojjettoonni hayyama qaban ragaa mootummaa irratti hundaa'uun haala kaffaltii harkaan fooyyessu. Haalli kun duulaawwan yeroo waggaa filatame hunda irratti hojjeta."
+      "title": "Galchiiwwan Kaffaltii Mootummaa",
+      "description": "Sirnichi kaffaltii hin raawwatu. Haalli kaffaltii galchiiwwan kaffaltii mootummaa Waajjira Daldalaa qofaan haaromfama."
     }
   },
   "templates": {
-    "title": "Qabiyyee Ergaa SMS",
-    "description": "Qabiyyee ergaa SMS irra deebi'amee fayyadamuuf gargaaru uumi fi bulchi.",
+    "title": "Qabiyyee SMS",
+    "description": "Qabiyyee ergaa SMS irra deebi'anii fayyadamuuf gargaaran uumuu fi bulchuu.",
     "create": "Qabiyyee Uumi",
-    "edit": "Qabiyyee Fooyyessi",
+    "edit": "Qabiyyee Gulaali",
     "delete": "Qabiyyee Haqi",
-    "preview": "Ergaa Dursee Ilaali",
+    "preview": "Duraan Ergaa Ilaali",
     "fields": {
       "name": "Maqaa Qabiyyee",
       "code": "Koodii Qabiyyee",
@@ -820,27 +813,27 @@
       "is_active": "Hojii Irra Jira"
     },
     "variables": {
-      "title": "Jijjiiramoota Fayyadamuu Dandeessu",
-      "description": "Ergaa dhuunfachuuf bakka bu'oota deeggaraman fayyadami.",
+      "title": "Jijjiiramoota Jiran",
+      "description": "Ergaa dhuunfachuuf bakka bu'oota deeggaraman fayyadamaa.",
       "trader_name": "Maqaa Daldalaa",
       "business_name": "Maqaa Daldalaa",
       "tin": "Lakkoofsa Eenyummaa Gibiraa",
       "phone_number": "Lakkoofsa Bilbilaa",
-      "campaign_period": "Yeroo Duulaa",
-      "deadline": "Guyyaa Xumuraa"
+      "campaign_period": "Yeroo Waggaa",
+      "deadline": "Guyyaa Xumuraa Kaffaltii Haaromsaa"
     },
     "messages": {
       "created": "Qabiyyeen SMS milkaa'inaan uumameera.",
-      "updated": "Qabiyyeen SMS milkaa'inaan fooyya'eera.",
+      "updated": "Qabiyyeen SMS milkaa'inaan haaromfameera.",
       "deleted": "Qabiyyeen SMS milkaa'inaan haqameera.",
       "no_templates": "Qabiyyeen SMS hin argamne."
     }
   },
   "schedules": {
-    "title": "Ergaa Saganteeffaman",
-    "description": "Sagantaa duulaa SMS fi hojiiwwan quunnamtii bulchi.",
+    "title": "Ergaawwan Saganteeffaman",
+    "description": "Duula SMS fi sochiiwwan qunnamtii saganteeffaman bulchuu.",
     "create": "Sagantaa Uumi",
-    "edit": "Sagantaa Fooyyessi",
+    "edit": "Sagantaa Gulaali",
     "schedule_now": "Duula Saganteessi",
     "scheduled_at": "Guyyaa fi Yeroo Saganteeffame",
     "timezone": "Naannoo Yeroo",
@@ -848,96 +841,96 @@
     "statuses": {
       "pending": "Eegaa Jira",
       "scheduled": "Saganteeffame",
-      "processing": "Hojjetamaa Jira",
+      "processing": "Adeemsifamaa Jira",
       "completed": "Xumurame",
       "failed": "Hin Milkoofne",
       "cancelled": "Haqame"
     },
     "messages": {
       "created": "Sagantaan milkaa'inaan uumameera.",
-      "updated": "Sagantaan milkaa'inaan fooyya'eera.",
+      "updated": "Sagantaan milkaa'inaan haaromfameera.",
       "cancelled": "Sagantaan milkaa'inaan haqameera.",
-      "no_schedules": "Ergaan saganteeffame hin argamne."
+      "no_schedules": "Ergaawwan saganteeffaman hin argamne."
     }
   },
   "delivery": {
-    "title": "Hordoffii Geejjiba SMS",
-    "description": "Ergaa gara dhaabbata SMS ergame, mirkaneessa geejjibaa fi ergaa hin milkoofne hordofi.",
-    "search": "Lakkoofsa bilbilaa, daldalaa ykn ergaa barbaadi...",
+    "title": "Hordoffii Geejjibsa SMS",
+    "description": "Ergaawwan gara karra SMStti dhiyaatan, mirkaneessa geejjibsa fi ergaawwan hin milkoofne hordofuu.",
+    "search": "Lakkoofsa bilbilaa, daldalaa ykn ergaan barbaadi...",
     "refresh": "Haala Haaromsi",
-    "export": "Galmee Geejjibaa Baasi",
+    "export": "Galmeewwan Geejjibsa Baasi",
     "fields": {
       "trader": "Daldalaa",
-      "phone_number": "Bilbila Fudhataa",
+      "phone_number": "Bilbila Fudhatamaa",
       "message": "Ergaa",
       "campaign": "Duula",
-      "gateway_reference": "Lakkoofsa Wabii Dhaabbata Ergaa",
-      "submitted_at": "Yeroo Gara Dhaabbataatti Ergame",
-      "delivered_at": "Yeroo Geejjibame",
-      "status": "Haala Geejjibaa",
+      "gateway_reference": "Wabii Karra SMS",
+      "submitted_at": "Yeroo Dhiyaate",
+      "delivered_at": "Yeroo Ga'e",
+      "status": "Haala Geejjibsa",
       "failure_reason": "Sababa Hin Milkoofne"
     },
     "statuses": {
-      "queued": "Tarree Eegaa Jira",
-      "submitted": "Gara Dhaabbataatti Ergame",
-      "delivered": "Geejjibame",
+      "queued": "Tarree Keessa Jira",
+      "submitted": "Gara Karra SMS Dhiyaate",
+      "delivered": "Ga'eera",
       "failed": "Hin Milkoofne",
       "rejected": "Didame",
       "unknown": "Hin Beekamne"
     },
     "statistics": {
-      "total": "Ergaa Waliigalaa",
-      "queued": "Tarree Eegaa Jira",
-      "submitted": "Gara Dhaabbataatti Ergame",
-      "delivered": "Geejjibame",
+      "total": "Ergaawwan Waliigalaa",
+      "queued": "Tarree Keessa Jiru",
+      "submitted": "Dhiyaatan",
+      "delivered": "Ga'an",
       "failed": "Hin Milkoofne",
-      "delivery_rate": "Sadarkaa Geejjibaa"
+      "delivery_rate": "Sadarkaa Geejjibsa"
     },
     "messages": {
-      "no_logs": "Galmeen geejjibaa hin argamne.",
-      "refresh_success": "Haalli geejjibaa milkaa'inaan haaromfameera.",
-      "refresh_failed": "Haala geejjibaa haaromsuun hin danda'amne."
+      "no_logs": "Galmeewwan geejjibsa hin argamne.",
+      "refresh_success": "Haalli geejjibsa milkaa'inaan haaromfameera.",
+      "refresh_failed": "Haala geejjibsa haaromsuun hin danda'amne."
     },
     "information": {
-      "title": "Gara Dhaabbataatti Erguu fi Geejjibuu",
-      "description": "Ergaan gara dhaabbata SMS ergame jechuun dhaabbatichi fudhateera jechuu dha. Ergaan geejjibame jechuun mirkaneessi geejjibaa argameera jechuu dha. Haalli lamaan kun wal hin fakkaatan."
+      "title": "Dhiyeessuu fi Geejjibuu",
+      "description": "Ergaan dhiyaate karra SMS'n fudhatama argateera jechuudha. Ergaan geejjibame immoo mirkaneessa geejjibsa argateera jechuudha. Haalli lamaan kun wal jijjiiranii hin fayyadaman."
     }
   },
   "reports": {
-    "title": "Gabaasota",
-    "description": "Galmee daldaltootaa, sochii duulaa, haala kaffaltii fi raawwii geejjiba SMS xiinxali.",
-    "report_directory": "Tarree Gabaasotaa",
-    "search_reports": "Gabaasota barbaadi...",
-    "clear_filters": "Calallii Haqi",
+    "title": "Gabaasawwan",
+    "description": "Galmeewwan daldaltootaa, kaffaltii haaromsa hayyama daldalaa, sochii duulaa fi geejjibsa SMS xiinxaluu.",
+    "report_directory": "Tarree Gabaasawwan",
+    "search_reports": "Gabaasawwan barbaadi...",
+    "clear_filters": "Calalliiwwan Qulqulleessi",
     "view_report": "Gabaasa Ilaali",
     "export_report": "Gabaasa Baasi",
-    "all_reports": "Gabaasota Hunda",
+    "all_reports": "Gabaasawwan Hunda",
     "traders": "Daldaltoota",
-    "campaigns": "Duulaawwan",
-    "communication": "Quunnamtii",
+    "campaigns": "Duula",
+    "communication": "Qunnamtii",
     "administration": "Bulchiinsa",
     "trader_report": "Gabaasa Daldaltootaa",
-    "trader_report_description": "Daldaltoota galmaa'an, odeeffannoo daldalaa, haala hayyamaa fi raabsa bulchiinsaa ilaali.",
+    "trader_report_description": "Daldaltoota galmaa'an, odeeffannoo daldalaa, haala hayyamaa fi raabsa bulchiinsaa qoradhaa.",
     "campaign_report": "Gabaasa Raawwii Duulaa",
-    "campaign_report_description": "Sochii duulaa, fudhattoota, ergaa gara dhaabbataatti ergamee fi raawwii geejjibaa xiinxali.",
-    "delivery_report": "Gabaasa Geejjiba SMS",
-    "delivery_report_description": "Ergaa gara dhaabbataatti ergame, geejjibame, eegaa jiru fi hin milkoofne ilaali.",
-    "payment_status_report": "Gabaasa Haala Kaffaltii Daldaltootaa",
-    "payment_status_report_description": "Haala kaffaltii daldaltootaa harkaan galmaa'e yeroo duulaa filatameef ilaali.",
+    "campaign_report_description": "Sochii duulaa, fudhattoota kaayyoo, ergaawwan dhiyaatan fi raawwii geejjibsa xiinxalaa.",
+    "delivery_report": "Gabaasa Geejjibsa SMS",
+    "delivery_report_description": "Ergaawwan SMS dhiyaatan, geejjibaman, eegaa jiran fi hin milkoofne duula qunnamtii keessatti qoradhaa.",
+    "payment_status_report": "Gabaasa Kaffaltii Haaromsa Hayyama Daldalaa",
+    "payment_status_report_description": "Haaromsa hayyama daldalaa kaffalame fi hin kaffalamne yeroowwan waggaa filataman keessatti qoradhaa.",
     "administrative_report": "Gabaasa Raabsa Bulchiinsaa",
-    "administrative_report_description": "Raabsa daldaltootaa fi sochii quunnamtii Magaalaa, Kutaa Magaalaa fi Aanaa keessatti xiinxali.",
-    "import_report": "Gabaasa Galmee Daldaltootaa",
-    "import_report_description": "Galmee odeeffannoo daldaltootaa, bu'aa mirkaneessaa, galmee milkaa'e fi galmee didame ilaali.",
+    "administrative_report_description": "Raabsa daldaltootaa fi sochii qunnamtii sadarkaalee magaalaa, kutaa magaalaa fi aanaa keessatti xiinxalaa.",
+    "import_report": "Gabaasa Galchii Daldaltootaa",
+    "import_report_description": "Galchiiwwan odeeffannoo daldaltootaa, bu'aawwan mirkaneessaa, galmeewwan milkaa'an fi galmeewwan didaman qoradhaa.",
     "audit_report": "Gabaasa Sochii Hordoffii",
-    "audit_report_description": "Gochaalee bulchiinsaa fi sochiiwwan sirnaa barbaachisoo ilaali.",
-    "no_reports_found": "Gabaasni Hin Argamne",
-    "no_reports_found_description": "Gabaasni barbaacha ykn ramaddii filatame waliin walsimu hin jiru. Maaloo jecha barbaachaa biraa fayyadami ykn calallii haqi."
+    "audit_report_description": "Gochaalee bulchiinsaa fi sochiiwwan sirnaa barbaachisoo qoradhaa.",
+    "no_reports_found": "Gabaasawwan Hin Argamne",
+    "no_reports_found_description": "Gabaasawwan barbaacha ykn ramaddii filatame waliin walsiman hin jiran. Jecha biraa barbaadaa ykn calalliiwwan qulqulleessaa."
   },
   "users": {
     "title": "Bulchiinsa Fayyadamtootaa",
-    "description": "Fayyadamtoota sirnichaa fi hayyama bulchiinsaa isaanii bulchi.",
+    "description": "Fayyadamtoota sirnichaa fi hayyama bulchiinsaa isaanii bulchuu.",
     "create": "Fayyadamaa Uumi",
-    "edit": "Fayyadamaa Fooyyessi",
+    "edit": "Fayyadamaa Gulaali",
     "view": "Fayyadamaa Ilaali",
     "delete": "Fayyadamaa Haqi",
     "search": "Fayyadamtoota barbaadi...",
@@ -948,7 +941,7 @@
       "role": "Gahee Ramadame",
       "administrative_unit": "Kutaa Bulchiinsaa",
       "status": "Haala Herregaa",
-      "last_login": "Seensa Dhumaa"
+      "last_login": "Yeroo Dhumarratti Seene"
     },
     "statuses": {
       "active": "Hojii Irra Jira",
@@ -958,64 +951,64 @@
     },
     "messages": {
       "created": "Fayyadamaan milkaa'inaan uumameera.",
-      "updated": "Fayyadamaan milkaa'inaan fooyya'eera.",
+      "updated": "Fayyadamaan milkaa'inaan haaromfameera.",
       "deleted": "Fayyadamaan milkaa'inaan haqameera.",
-      "no_users": "Fayyadamaan hin argamne."
+      "no_users": "Fayyadamtoonni hin argamne."
     }
   },
   "roles": {
     "title": "Bulchiinsa Gahee",
-    "description": "Gahee fayyadamtootaa fi hayyama isaanii bulchi.",
+    "description": "Gahee fayyadamtootaa fi hayyamoota isaanii ramadaman bulchuu.",
     "create": "Gahee Uumi",
-    "edit": "Gahee Fooyyessi",
+    "edit": "Gahee Gulaali",
     "delete": "Gahee Haqi",
     "name": "Maqaa Gahee",
     "description_field": "Ibsa",
-    "permissions": "Hayyama Ramadame",
-    "assign_permissions": "Hayyama Ramadi",
+    "permissions": "Hayyamoota Ramadaman",
+    "assign_permissions": "Hayyamoota Ramadi",
     "messages": {
       "created": "Gaheen milkaa'inaan uumameera.",
-      "updated": "Gaheen milkaa'inaan fooyya'eera.",
+      "updated": "Gaheen milkaa'inaan haaromfameera.",
       "deleted": "Gaheen milkaa'inaan haqameera.",
       "no_roles": "Gaheen hin argamne."
     }
   },
   "settings": {
-    "title": "Qindaa'ina Sirnaa",
-    "description": "Filannoo sirnaa fi qindaa'ina quunnamtii bulchi.",
+    "title": "Qindaa'inoota Sirnaa",
+    "description": "Filannoo sirnichaa fi qindaa'inoota qunnamtii qindeessuu.",
     "general": {
-      "title": "Qindaa'ina Waliigalaa",
-      "description": "Odeeffannoo bu'uuraa sirnichaa bulchi.",
-      "system_name": "Maqaa Sirnaa",
+      "title": "Qindaa'inoota Waliigalaa",
+      "description": "Odeeffannoo bu'uuraa sirnichaa bulchuu.",
+      "system_name": "Maqaa Sirnichaa",
       "organization": "Dhaabbata",
       "timezone": "Naannoo Yeroo",
       "default_language": "Afaan Durtii"
     },
     "sms_gateway": {
-      "title": "Qindaa'ina Dhaabbata SMS",
-      "description": "Walqunnamtii dhaabbata SMS alaa qindeessi.",
-      "provider": "Dhaabbata Tajaajila SMS",
-      "base_url": "URL Dhaabbataa",
-      "sender_id": "Maqaa Ergaa Ergaa",
-      "username": "Maqaa Fayyadamaa Dhaabbataa",
-      "password": "Jecha Darbii Dhaabbataa",
-      "connection_status": "Haala Walqunnamtii",
-      "test_connection": "Walqunnamtii Qori",
-      "connected": "Walqabateera",
-      "disconnected": "Wal irraa Citeera",
-      "testing": "Walqunnamtii Qoraa Jira..."
+      "title": "Qindaa'inoota Karra SMS",
+      "description": "Walitti hidhamiinsa karra SMS alaa qindeessuu.",
+      "provider": "Dhiyeessaa Karra SMS",
+      "base_url": "URL Karra SMS",
+      "sender_id": "ID Ergaa",
+      "username": "Maqaa Fayyadamaa Karra SMS",
+      "password": "Jecha Iccitii Karra SMS",
+      "connection_status": "Haala Walitti Hidhamiinsaa",
+      "test_connection": "Walitti Hidhamiinsa Qori",
+      "connected": "Walitti Hidhameera",
+      "disconnected": "Walitti Hin Hidhamiin",
+      "testing": "Walitti Hidhamiinsa Qoraa jira..."
     },
     "messages": {
-      "saved": "Qindaa'inni milkaa'inaan olkaa'ameera.",
-      "save_failed": "Qindaa'ina olkaa'uun hin danda'amne.",
-      "connection_success": "Walqunnamtiin dhaabbata SMS milkaa'eera.",
-      "connection_failed": "Dhaabbata SMS waliin walqunnamuun hin danda'amne."
+      "saved": "Qindaa'inoonni milkaa'inaan olkaa'amaniiru.",
+      "save_failed": "Qindaa'inoota olkaa'uun hin danda'amne.",
+      "connection_success": "Walitti hidhamiinsi karra SMS milkaa'eera.",
+      "connection_failed": "Karra SMS waliin walitti hidhachuun hin danda'amne."
     }
   },
   "auditLogs": {
-    "title": "Galmee Hordoffii",
-    "description": "Gochaalee fayyadamtootaa fi sochiiwwan sirnaa barbaachisoo ilaali.",
-    "search": "Galmee hordoffii barbaadi...",
+    "title": "Galmeewwan Hordoffii",
+    "description": "Gochaalee fayyadamtootaa fi sochiiwwan sirnaa barbaachisoo qoradhaa.",
+    "search": "Galmeewwan hordoffii barbaadi...",
     "fields": {
       "user": "Fayyadamaa",
       "action": "Gocha",
@@ -1023,32 +1016,32 @@
       "description": "Ibsa",
       "ip_address": "Teessoo IP",
       "timestamp": "Guyyaa fi Yeroo",
-      "old_values": "Gatiiwwan Duraa",
+      "old_values": "Gatiiwwan Duraanii",
       "new_values": "Gatiiwwan Haaraa"
     },
     "messages": {
-      "no_logs": "Galmeen hordoffii hin argamne."
+      "no_logs": "Galmeewwan hordoffii hin argamne."
     }
   },
   "profile": {
     "title": "Piroofaayilii Koo",
-    "description": "Odeeffannoo herrega kee ilaali fi fooyyessi.",
+    "description": "Odeeffannoo herrega keessanii ilaalaa fi haaromsaa.",
     "personal_information": "Odeeffannoo Dhuunfaa",
-    "change_password": "Jecha Darbii Jijjiiri",
+    "change_password": "Jechi Iccitii Jijjiiri",
     "name": "Maqaa Guutuu",
     "email": "Teessoo Imeelii",
     "phone": "Lakkoofsa Bilbilaa",
     "role": "Gahee",
     "administrative_unit": "Kutaa Bulchiinsaa",
-    "current_password": "Jecha Darbii Ammaa",
-    "new_password": "Jecha Darbii Haaraa",
-    "confirm_password": "Jecha Darbii Haaraa Mirkaneessi",
-    "update_profile": "Piroofaayilii Fooyyessi",
-    "update_password": "Jecha Darbii Fooyyessi",
+    "current_password": "Jecha Iccitii Ammaa",
+    "new_password": "Jecha Iccitii Haaraa",
+    "confirm_password": "Jecha Iccitii Haaraa Mirkaneessi",
+    "update_profile": "Piroofaayilii Haaromsi",
+    "update_password": "Jecha Iccitii Haaromsi",
     "messages": {
-      "profile_updated": "Piroofaayiliin milkaa'inaan fooyya'eera.",
-      "password_updated": "Jecha darbii milkaa'inaan fooyya'eera.",
-      "password_mismatch": "Mirkaneessi jecha darbii haaraa waliin wal hin simne."
+      "profile_updated": "Piroofaayiliin milkaa'inaan haaromfameera.",
+      "password_updated": "Jechi iccitii milkaa'inaan haaromfameera.",
+      "password_mismatch": "Mirkaneessi jecha iccitii haaraa wal hin simu."
     }
   },
   "common": {
@@ -1056,8 +1049,8 @@
     "search": "Barbaadi",
     "filter": "Calali",
     "filters": "Calalliiwwan",
-    "apply_filters": "Calallii Fayyadami",
-    "clear": "Haqi",
+    "apply_filters": "Calalliiwwan Hojiirra Oolchi",
+    "clear": "Qulqulleessi",
     "reset": "Deebisi",
     "save": "Olkaa'i",
     "saving": "Olkaa'aa jira...",
@@ -1065,18 +1058,18 @@
     "close": "Cufi",
     "confirm": "Mirkaneessi",
     "delete": "Haqi",
-    "edit": "Fooyyessi",
+    "edit": "Gulaali",
     "view": "Ilaali",
     "create": "Uumi",
-    "update": "Fooyyessi",
+    "update": "Haaromsi",
     "submit": "Dhiyeessi",
     "export": "Baasi",
     "import": "Galchi",
-    "download": "Buufadhu",
-    "upload": "Olkaa'i",
+    "download": "Buusi",
+    "upload": "Fe'i",
     "refresh": "Haaromsi",
     "loading": "Fe'aa jira...",
-    "processing": "Hojjetamaa jira...",
+    "processing": "Adeemsisaa jira...",
     "no_data": "Odeeffannoon hin jiru.",
     "no_results": "Bu'aan hin argamne.",
     "select_option": "Filannoo filadhu",
@@ -1085,7 +1078,7 @@
     "yes": "Eeyyee",
     "no": "Lakki",
     "enabled": "Dandeessifame",
-    "disabled": "Dhaabame",
+    "disabled": "Dandeessifamuu Dide",
     "active": "Hojii Irra Jira",
     "inactive": "Hojii Irra Hin Jiru",
     "success": "Milkaa'ina",
@@ -1093,9 +1086,9 @@
     "warning": "Akeekkachiisa",
     "information": "Odeeffannoo",
     "required": "Barbaachisaa",
-    "optional": "Filannoo",
+    "optional": "Dirqama Hin Taane",
     "from": "Irraa",
-    "to": "Gara",
+    "to": "Hanga",
     "date": "Guyyaa",
     "time": "Yeroo",
     "status": "Haala",
@@ -1105,12 +1098,12 @@
     "previous": "Kan Duraa",
     "next": "Kan Itti Aanu",
     "page": "Fuula",
-    "of": "Keessaa",
-    "showing": "Galmee {from}–{to} keessaa {total} agarsiisaa jira",
+    "of": "kan",
+    "showing": "Galmeewwan {from}–{to} keessaa {total} agarsiisaa jira",
     "select_all": "Hunda Filadhu",
     "selected": "{count} filatame",
     "copy": "Garagalchi",
-    "copied": "Gara kuusaa waraqaatti garagalfameera.",
+    "copied": "Kuusaawwan yeroo gabaabaaf keessatti garagalfameera.",
     "back": "Duubatti",
     "continue": "Itti Fufi",
     "details": "Bal'ina",
@@ -1119,26 +1112,26 @@
     "unknown": "Hin Beekamne"
   },
   "validation": {
-    "required": "{field} barbaachisaadha.",
-    "email": "Maaloo teessoo imeelii sirrii galchi.",
+    "required": "{field} barbaachisaa dha.",
+    "email": "Maaloo teessoo imeelii sirrii galchaa.",
     "min_length": "{field} yoo xiqqaate qubee {min} qabaachuu qaba.",
     "max_length": "{field} qubee {max} caaluu hin qabu.",
-    "invalid_phone": "Maaloo lakkoofsa bilbilaa sirrii galchi.",
-    "invalid_tin": "Maaloo lakkoofsa TIN sirrii galchi.",
-    "password_mismatch": "Mirkaneessi jecha darbii waliin wal hin simne.",
+    "invalid_phone": "Maaloo lakkoofsa bilbilaa sirrii galchaa.",
+    "invalid_tin": "Maaloo TIN sirrii galchaa.",
+    "password_mismatch": "Mirkaneessi jecha iccitii wal hin simu.",
     "invalid_date_range": "Guyyaan xumuraa guyyaa jalqabaa booda ta'uu qaba.",
-    "file_required": "Maaloo faayila filadhu.",
-    "invalid_file": "Gosti faayila filatame hin deeggaramu."
+    "file_required": "Maaloo faayila filadhaa.",
+    "invalid_file": "Bifti faayila filatame hin deeggaramu."
   },
   "errors": {
-    "general": "Rakkoon uumameera. Maaloo irra deebi'ii yaali.",
-    "network": "Server waliin walqunnamuun hin danda'amne. Intarneetii kee mirkaneessi.",
-    "unauthorized": "Gocha kana raawwachuuf hayyama hin qabdu.",
-    "forbidden": "Qabeenya kana argachuuf hayyama hin qabdu.",
+    "general": "Rakkoon tokko uumameera. Maaloo irra deebi'aa yaalaa.",
+    "network": "Sarvarii waliin wal qunnamuun hin danda'amne. Walitti hidhamiinsa interneetii keessan ilaalaa.",
+    "unauthorized": "Gocha kana raawwachuuf hayyama hin qabdan.",
+    "forbidden": "Qabeenya kana argachuuf hayyama hin qabdan.",
     "not_found": "Qabeenyi barbaadame hin argamne.",
-    "server": "Dogoggorri server uumameera. Maaloo yeroo booda irra deebi'ii yaali.",
-    "session_expired": "Yeroon seensaa kee xumurameera. Maaloo irra deebi'ii seeni.",
-    "validation": "Maaloo odeeffannoo galchite sirreessi.",
+    "server": "Dogoggorri sarvarii uumameera. Maaloo yeroo booda irra deebi'aa yaalaa.",
+    "session_expired": "Yeroon seensaa keessanii xumurameera. Maaloo irra deebi'aa seenaa.",
+    "validation": "Maaloo odeeffannoo galchitan ilaalaa.",
     "duplicate": "Galmeen kun duraan jira."
   }
 }

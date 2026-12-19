@@ -5,7 +5,7 @@
 |--------------------------------------------------------------------------
 */
 
-export type ImportType = "MASTER" | "PAID";
+export type ImportType = "MASTER" | "PAID" | "UNPAID";
 
 export type ImportMode = "FULL" | "INCREMENTAL";
 
@@ -63,6 +63,14 @@ export const IMPORT_UPLOAD_CONFIG = {
   UPLOAD_CONCURRENCY: 1,
 
   MAX_CHUNK_RETRIES: 3,
+
+  POLL_INITIAL_INTERVAL: 2000,
+
+  POLL_MAX_INTERVAL: 10000,
+
+  POLL_MAX_ATTEMPTS: 900,
+
+  POLL_MAX_CONSECUTIVE_ERRORS: 5,
 } as const;
 
 /*
@@ -74,7 +82,16 @@ export const IMPORT_UPLOAD_CONFIG = {
 export interface ImportStatistics {
   total_rows: number;
 
+  /**
+   * Number of rows that passed validation.
+   * Duplicate TINs are included.
+   */
   valid_rows: number;
+
+  /**
+   * Number of distinct normalized TINs among valid rows.
+   */
+  unique_valid_traders: number;
 
   invalid_rows: number;
 
@@ -86,16 +103,19 @@ export interface ImportStatistics {
 
   skipped_rows: number;
 
-  pending_rows: number;
+  /**
+   * Include these when returned by ImportBatchResource.
+   */
+  pending_rows?: number;
 
-  validation_progress: number;
+  validation_progress?: number;
 
-  processing_progress: number;
+  processing_progress?: number;
 }
 
 /*
 |--------------------------------------------------------------------------
-| Annual Period
+| Import Annual Period
 |--------------------------------------------------------------------------
 */
 
@@ -199,6 +219,30 @@ export interface CompleteImportUploadRequest {
 
 /*
 |--------------------------------------------------------------------------
+| Import Upload Statistics
+|--------------------------------------------------------------------------
+*/
+
+export interface ImportUploadStatistics {
+  total_rows: number;
+
+  valid_rows: number;
+
+  unique_valid_traders: number | null;
+
+  invalid_rows: number;
+
+  processed_rows: number;
+
+  successful_rows: number;
+
+  failed_rows: number;
+
+  skipped_rows: number;
+}
+
+/*
+|--------------------------------------------------------------------------
 | Import Upload Resource
 |--------------------------------------------------------------------------
 */
@@ -229,7 +273,7 @@ export interface ImportUpload {
   total_chunks: number;
 
   /**
-   * Number of chunks successfully uploaded.
+   * Number of successfully uploaded chunks.
    * Null if the chunk count was not loaded.
    */
   uploaded_chunks: number | null;
@@ -244,7 +288,21 @@ export interface ImportUpload {
    */
   upload_progress: number | null;
 
+  /**
+   * File upload status.
+   */
   status: ImportUploadStatus;
+
+  /**
+   * Associated import batch processing status.
+   */
+  import_batch_status?: ImportStatus | null;
+
+  /**
+   * Import statistics.
+   * Null when no import batch is loaded.
+   */
+  import_statistics?: ImportUploadStatistics | null;
 
   error_message: string | null;
 
@@ -403,11 +461,17 @@ export interface ImportRowFilters {
 
 export interface PaginationMeta {
   current_page: number;
+
   per_page: number;
+
   total: number;
+
   last_page: number;
+
   from?: number | null;
+
   to?: number | null;
+
   has_more?: boolean;
 }
 

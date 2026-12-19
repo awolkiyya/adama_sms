@@ -3,6 +3,7 @@ import {
   LayoutDashboard,
   Users,
   CalendarDays,
+  UserRoundCheck,
   FileSpreadsheet,
   Megaphone,
   Settings,
@@ -36,6 +37,15 @@ export const NAV_ITEMS: NavItem[] = [
     icon: CalendarDays,
     permission: {
       resource: "annual_periods",
+      action: "view",
+    },
+  },
+  {
+    title: "annual_traders",
+    url: "/dashboard/annual-traders",
+    icon: UserRoundCheck,
+    permission: {
+      resource: "annual_traders",
       action: "view",
     },
   },

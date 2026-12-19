@@ -1,6 +1,5 @@
-export type PaymentStatus = "PAID" | "UNPAID";
 
-export type RegistrationStatus = "ACTIVE" | "REMOVED";
+export type PaymentStatus = "PAID" | "UNPAID";
 
 export type AnnualPeriodStatus =
   | "DRAFT"
@@ -9,26 +8,42 @@ export type AnnualPeriodStatus =
   | "ARCHIVED";
 
 // ======================================================
+// TRADER LICENSE
+// ======================================================
+
+export interface TraderLicense {
+  id: string;
+  license_number: string;
+  business_name: string | null;
+  city: string | null;
+  subcity: string | null;
+  wereda: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+// ======================================================
 // TRADER
 // ======================================================
 
 export interface Trader {
   id: string;
   tin: string;
-  business_name: string;
   owner_name: string | null;
-  phone_number: string;
+  phone_number: string | null;
 
-  // Business location
-  city: string | null;
-  subcity: string | null;
-  wereda: string | null;
+  // Number of licenses associated with this trader
+  license_count: number;
+
+  // Number of annual registrations
+  annual_traders_count: number;
+
+  // Trader licenses
+  licenses?: TraderLicense[];
 
   last_imported_at: string | null;
   created_at: string;
   updated_at: string;
-
-  annual_traders_count: number;
 }
 
 // ======================================================
@@ -45,6 +60,18 @@ export interface TraderAnnualPeriod {
 }
 
 // ======================================================
+// ANNUAL TRADER LICENSE
+// ======================================================
+
+export interface AnnualTraderLicense {
+  id: string;
+  trader_license_id: string;
+  license_number: string | null;
+  business_name: string | null;
+  payment_status: PaymentStatus;
+}
+
+// ======================================================
 // TRADER ANNUAL REGISTRATION
 // ======================================================
 
@@ -52,10 +79,9 @@ export interface TraderAnnualRegistration {
   id: string;
   annual_period_id: string;
   annual_period: TraderAnnualPeriod | null;
-  registration_status: RegistrationStatus;
-  payment_status: PaymentStatus;
-  joined_at: string | null;
-  removed_at: string | null;
+
+  // Licenses and their payment statuses for this period
+  licenses: AnnualTraderLicense[] | null;
 }
 
 // ======================================================
@@ -63,6 +89,7 @@ export interface TraderAnnualRegistration {
 // ======================================================
 
 export interface TraderDetails extends Trader {
+  licenses: TraderLicense[];
   annual_traders: TraderAnnualRegistration[];
 }
 
@@ -73,7 +100,6 @@ export interface TraderDetails extends Trader {
 export interface TraderSummary {
   total_traders: number;
   total_annual_registrations: number;
-  active_annual_registrations: number;
   paid_annual_registrations: number;
   unpaid_annual_registrations: number;
 }
@@ -84,24 +110,23 @@ export interface TraderSummary {
 
 export interface TraderFilters {
   // Global search:
-  // TIN, business name, owner name, phone number,
-  // city, subcity, and wereda.
+  // TIN, license number, business name, owner name,
+  // phone number, city, subcity, and wereda.
   search?: string;
 
-  // Annual registration filters
+  // License count range filters
+  min_license_count?: number;
+  max_license_count?: number;
+
+  // Annual license filters
   annual_period_id?: string;
   payment_status?: PaymentStatus;
-  registration_status?: RegistrationStatus;
 
-  // Sorting
+  // Sorting: traders table columns only
   sort_by?:
     | "tin"
-    | "business_name"
     | "owner_name"
     | "phone_number"
-    | "city"
-    | "subcity"
-    | "wereda"
     | "last_imported_at"
     | "created_at";
 
