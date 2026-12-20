@@ -1,4 +1,3 @@
-
 import type { AnnualPeriod } from "@/types/annual-period";
 
 /* =========================================================
@@ -22,9 +21,10 @@ export type DashboardSelectedPeriod = DashboardAnnualPeriod | null;
 
 export interface DashboardStatistics {
   total_traders: number;
+  total_licenses: number;
   annual_traders: number;
-  paid_traders: number;
-  unpaid_traders: number;
+  annual_renewed: number;
+  annual_not_renewed: number;
   sms_submitted: number;
 }
 

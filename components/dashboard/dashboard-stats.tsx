@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -6,8 +5,10 @@ import { useTranslations } from "next-intl";
 
 import {
   Users,
-  UserCheck,
-  CircleDollarSign,
+  FileText,
+  UserRound,
+  BadgeCheck,
+  CircleX,
   MessageSquare,
   ArrowUpRight,
 } from "lucide-react";
@@ -101,16 +102,28 @@ const statStyles = [
     accent: "bg-blue-500",
   },
   {
-    icon: UserCheck,
+    icon: FileText,
+    iconColor: "text-indigo-600 dark:text-indigo-400",
+    iconBackground: "bg-indigo-50 dark:bg-indigo-500/10",
+    accent: "bg-indigo-500",
+  },
+  {
+    icon: UserRound,
     iconColor: "text-violet-600 dark:text-violet-400",
     iconBackground: "bg-violet-50 dark:bg-violet-500/10",
     accent: "bg-violet-500",
   },
   {
-    icon: CircleDollarSign,
+    icon: BadgeCheck,
     iconColor: "text-emerald-600 dark:text-emerald-400",
     iconBackground: "bg-emerald-50 dark:bg-emerald-500/10",
     accent: "bg-emerald-500",
+  },
+  {
+    icon: CircleX,
+    iconColor: "text-rose-600 dark:text-rose-400",
+    iconBackground: "bg-rose-50 dark:bg-rose-500/10",
+    accent: "bg-rose-500",
   },
   {
     icon: MessageSquare,
@@ -133,14 +146,24 @@ export function DashboardStats({
       description: t("cards.total_traders_description"),
     },
     {
+      title: t("cards.total_licenses"),
+      value: statistics?.total_licenses ?? 0,
+      description: t("cards.total_licenses_description"),
+    },
+    {
       title: t("cards.annual_traders"),
       value: statistics?.annual_traders ?? 0,
       description: t("cards.annual_traders_description"),
     },
     {
-      title: t("cards.paid_traders"),
-      value: statistics?.paid_traders ?? 0,
-      description: t("cards.paid_traders_description"),
+      title: t("cards.annual_renewed"),
+      value: statistics?.annual_renewed ?? 0,
+      description: t("cards.annual_renewed_description"),
+    },
+    {
+      title: t("cards.annual_not_renewed"),
+      value: statistics?.annual_not_renewed ?? 0,
+      description: t("cards.annual_not_renewed_description"),
     },
     {
       title: t("cards.messages_sent"),
@@ -150,7 +173,7 @@ export function DashboardStats({
   ];
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
       {stats.map((stat, index) => {
         const style = statStyles[index];
         const Icon = style.icon;
