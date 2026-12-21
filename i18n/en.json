@@ -117,19 +117,22 @@
     "select_period": "Select annual period",
     "cards": {
       "total_traders": "Total Traders",
-      "total_traders_description": "Master trader records",
+      "total_traders_description": "Unique traders registered in the master database",
+    
+      "total_licenses": "Total Trade Licenses",
+      "total_licenses_description": "All trade licenses registered in the system",
+    
       "annual_traders": "Annual Traders",
-      "annual_traders_description": "Due for license renewal in selected period",
-      "paid_traders": "Renewal Paid",
-      "paid_traders_description": "Renewal payment confirmed",
+      "annual_traders_description": "Traders included in the selected annual period",
+    
+      "annual_renewed": "Renewed Licenses",
+      "annual_renewed_description": "Trade licenses renewed for the selected annual period",
+    
+      "annual_not_renewed": "Not Renewed Licenses",
+      "annual_not_renewed_description": "Trade licenses not yet renewed for the selected annual period",
+    
       "messages_sent": "SMS Submitted",
-      "messages_sent_description": "Accepted by SMS gateway",
-      "active_traders": "Active Traders",
-      "total_campaigns": "Total Campaigns",
-      "active_campaigns": "Active Campaigns",
-      "messages_delivered": "Messages Delivered",
-      "pending_messages": "Pending Messages",
-      "failed_messages": "Failed Messages"
+      "messages_sent_description": "Messages accepted by the SMS gateway"
     },
     "charts": {
       "sms_activity": "SMS Communication Activity",

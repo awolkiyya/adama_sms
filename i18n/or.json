@@ -117,19 +117,22 @@
     "select_period": "Yeroo waggaa filadhu",
     "cards": {
       "total_traders": "Daldaltoota Waliigalaa",
-      "total_traders_description": "Galmeewwan daldaltootaa bu'uuraa",
-      "annual_traders": "Daldaltoota Waggaa",
-      "annual_traders_description": "Yeroo filatame keessatti hayyama daldalaa haaromsuu kan qaban",
-      "paid_traders": "Kaffaltiin Haaromsaa Raawwatame",
-      "paid_traders_description": "Kaffaltiin haaromsaa mirkanaa'e",
-      "messages_sent": "SMS Dhiyaatan",
-      "messages_sent_description": "Karra SMS'n fudhataman",
-      "active_traders": "Daldaltoota Sochii Qaban",
-      "total_campaigns": "Duula Waliigalaa",
-      "active_campaigns": "Duula Sochii Qaban",
-      "messages_delivered": "Ergaawwan Ga'an",
-      "pending_messages": "Ergaawwan Eegan",
-      "failed_messages": "Ergaawwan Hin Milkoofne"
+      "total_traders_description": "Daldaltoota galmee bu'uuraa keessatti galmaa'an",
+    
+      "total_licenses": "Hayyama Daldalaa Waliigalaa",
+      "total_licenses_description": "Hayyama daldalaa sirna keessatti galmaa'an hunda",
+    
+      "annual_traders": "Daldaltoota Bara Kanaa",
+      "annual_traders_description": "Daldaltoota bara haaromsa hayyamaa filatame keessatti hammataman",
+    
+      "annual_renewed": "Hayyama Haaromfaman",
+      "annual_renewed_description": "Hayyama daldalaa bara filatameef haaromfaman",
+    
+      "annual_not_renewed": "Hayyama Hin Haaromfamne",
+      "annual_not_renewed_description": "Hayyama daldalaa bara filatameef hanga ammaatti hin haaromfamne",
+    
+      "messages_sent": "Ergaa SMS Dhaqqabsiifame",
+      "messages_sent_description": "Ergaa karaa SMS Gateway fudhatama argatan"
     },
     "charts": {
       "sms_activity": "Sochii Qunnamtii SMS",

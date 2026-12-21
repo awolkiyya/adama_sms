@@ -117,19 +117,22 @@
     "select_period": "ዓመታዊ ወቅት ይምረጡ",
     "cards": {
       "total_traders": "ጠቅላላ ነጋዴዎች",
-      "total_traders_description": "በዋናው የነጋዴዎች መዝገብ ያሉ",
-      "annual_traders": "ዓመታዊ ነጋዴዎች",
-      "annual_traders_description": "በተመረጠው ወቅት ፈቃዳቸውን ማደስ የሚጠበቅባቸው",
-      "paid_traders": "የእድሳት ክፍያ የፈጸሙ",
-      "paid_traders_description": "የእድሳት ክፍያቸው የተረጋገጠ",
-      "messages_sent": "የተላኩ ኤስኤምኤሶች",
-      "messages_sent_description": "በኤስኤምኤስ ማስተላለፊያ ስርዓት ተቀባይነት ያገኙ",
-      "active_traders": "ንቁ ነጋዴዎች",
-      "total_campaigns": "ጠቅላላ ዘመቻዎች",
-      "active_campaigns": "ንቁ ዘመቻዎች",
-      "messages_delivered": "የደረሱ መልዕክቶች",
-      "pending_messages": "በመጠባበቅ ላይ ያሉ መልዕክቶች",
-      "failed_messages": "ያልተሳኩ መልዕክቶች"
+      "total_traders_description": "በዋናው የነጋዴዎች መዝገብ የተመዘገቡ ነጋዴዎች",
+    
+      "total_licenses": "ጠቅላላ የንግድ ፈቃዶች",
+      "total_licenses_description": "በስርዓቱ የተመዘገቡ ሁሉም የንግድ ፈቃዶች",
+    
+      "annual_traders": "የዘመኑ ነጋዴዎች",
+      "annual_traders_description": "በተመረጠው የዓመት ፈቃድ እድሳት ወቅት የተካተቱ ነጋዴዎች",
+    
+      "annual_renewed": "የታደሱ የንግድ ፈቃዶች",
+      "annual_renewed_description": "ለተመረጠው ዓመት የታደሱ የንግድ ፈቃዶች",
+    
+      "annual_not_renewed": "ያልታደሱ የንግድ ፈቃዶች",
+      "annual_not_renewed_description": "ለተመረጠው ዓመት እስካሁን ያልታደሱ የንግድ ፈቃዶች",
+    
+      "messages_sent": "የተላኩ የSMS መልዕክቶች",
+      "messages_sent_description": "በSMS Gateway ተቀባይነት ያገኙ መልዕክቶች"
     },
     "charts": {
       "sms_activity": "የኤስኤምኤስ ግንኙነት እንቅስቃሴ",
